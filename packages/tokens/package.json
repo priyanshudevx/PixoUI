@@ -1,0 +1,16 @@
+{
+  "name": "@pixoui/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    ".": "./src/foundation.css",
+    "./foundation.css": "./src/foundation.css",
+    "./tailwind.css": "./src/tailwind.css"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ]
+}

@@ -1,0 +1,286 @@
+/*
+ * PixoUI foundation tokens.
+ * Primitive values -> semantic roles. Switch with data-theme (light|dark),
+ * data-style (lively|quiet) and data-accent on the root element.
+ */
+:root {
+  /* primitives: neutral ramp */
+  --pixoui-neutral-0: #ffffff;
+  --pixoui-neutral-50: #fafafa;
+  --pixoui-neutral-100: #f7f7f7;
+  --pixoui-neutral-150: #f5f5f6;
+  --pixoui-neutral-200: #ebebed;
+  --pixoui-neutral-300: #c7c7cc;
+  --pixoui-neutral-500: #6e6e74;
+  --pixoui-neutral-700: #4d4d54;
+  --pixoui-neutral-900: #141416;
+  --pixoui-neutral-950: #0b0b0c;
+
+  /* semantic roles (light) */
+  --pixoui-background: #f7f7f7;
+  --pixoui-surface: #ffffff;
+  --pixoui-surface-raised: #ffffff;
+  --pixoui-surface-muted: #f5f5f6;
+  --pixoui-surface-soft: #f8f8f9;
+  --pixoui-field: #fafafa;
+  --pixoui-surface-inverted: #1c1d21;
+  --pixoui-foreground: #141416;
+  --pixoui-text-secondary: #4d4d54;
+  --pixoui-text-muted: #6e6e74;
+  --pixoui-text-faint: #c7c7cc;
+  --pixoui-border-subtle: rgba(20, 20, 22, 0.06);
+  --pixoui-border: rgba(20, 20, 22, 0.1);
+  --pixoui-border-strong: oklch(0 0 0 / 0.14);
+  --pixoui-fill-soft: rgba(20, 20, 22, 0.028);
+  --pixoui-control-hover: #ebebed;
+
+  /* accent (default blue) */
+  --pixoui-accent: oklch(0.6231 0.188 259.81);
+  --pixoui-accent-strong: oklch(0.5869 0.1749 259.58);
+  --pixoui-accent-subtle: oklch(0.9525 0.0212 259.19);
+  --pixoui-on-accent: #ffffff;
+  --pixoui-focus-ring: var(--pixoui-accent);
+
+  /* status */
+  --pixoui-success: oklch(0.53 0.13 150);
+  --pixoui-success-subtle: oklch(0.962 0.032 150);
+  --pixoui-warning: oklch(0.53 0.14 58);
+  --pixoui-warning-subtle: oklch(0.966 0.04 80);
+  --pixoui-danger: #e5383b;
+  --pixoui-danger-subtle: oklch(0.962 0.025 25);
+  --pixoui-info: oklch(0.55 0.16 250);
+  --pixoui-info-subtle: oklch(0.962 0.025 250);
+
+  /* type */
+  --pixoui-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --pixoui-font-mono: "Geist Mono", ui-monospace, monospace;
+  --pixoui-weight-regular: 390;
+  --pixoui-weight-medium: 490;
+  --pixoui-weight-mono: 410;
+  --pixoui-text-display: 36px;
+  --pixoui-leading-display: 40px;
+  --pixoui-tracking-display: -0.024em;
+  --pixoui-text-heading: 24px;
+  --pixoui-leading-heading: 30px;
+  --pixoui-tracking-heading: -0.018em;
+  --pixoui-text-subheading: 20px;
+  --pixoui-leading-subheading: 26px;
+  --pixoui-tracking-subheading: -0.014em;
+  --pixoui-text-title: 16px;
+  --pixoui-leading-title: 22px;
+  --pixoui-tracking-title: -0.008em;
+  --pixoui-text-body: 14px;
+  --pixoui-leading-body: 20px;
+  --pixoui-text-caption: 13px;
+  --pixoui-leading-caption: 18px;
+  --pixoui-tracking-caption: 0.002em;
+
+  /* spacing (4px base) */
+  --pixoui-space-1: 2px;
+  --pixoui-space-2: 4px;
+  --pixoui-space-3: 6px;
+  --pixoui-space-4: 8px;
+  --pixoui-space-5: 10px;
+  --pixoui-space-6: 12px;
+  --pixoui-space-7: 14px;
+  --pixoui-space-8: 16px;
+  --pixoui-space-10: 20px;
+  --pixoui-space-12: 24px;
+
+  /* motion */
+  --pixoui-ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+  --pixoui-ease-depart: cubic-bezier(0.7, 0, 0.84, 0);
+  --pixoui-ease-surface: cubic-bezier(0.22, 1, 0.36, 1);
+  --pixoui-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --pixoui-ease-tap: cubic-bezier(0, 0, 0.58, 1);
+  --pixoui-duration-press: 150ms;
+  --pixoui-duration-hover-in: 120ms;
+  --pixoui-duration-hover-out: 240ms;
+  --pixoui-duration-arrive: 240ms;
+  --pixoui-duration-leave: 180ms;
+  --pixoui-duration-pop: 160ms;
+  --pixoui-duration-fade: 240ms;
+  --pixoui-press-scale: 0.96;
+
+  /* style: lively (default) */
+  --pixoui-radius-control: 16px;
+  --pixoui-radius-panel: 18px;
+  --pixoui-radius-surface: 18px;
+  --pixoui-radius-button: 999px;
+  --pixoui-radius-field: 999px;
+  --pixoui-radius-floating: 16px;
+  --pixoui-radius-row: 12px;
+  --pixoui-control-xs: 24px;
+  --pixoui-control-sm: 28px;
+  --pixoui-control-md: 32px;
+  --pixoui-control-lg: 36px;
+  --pixoui-control-xl: 44px;
+  --pixoui-card-padding: 20px;
+  --pixoui-focus-offset: 2px;
+  --pixoui-shadow-resting:
+    0 1px 2px oklch(0 0 0 / 0.04), 0 2px 8px -2px oklch(0 0 0 / 0.06);
+  --pixoui-shadow-control:
+    inset 0 1px 0 oklch(1 0 0 / 0.22), 0 0 0 1px rgba(0, 0, 0, 0.045),
+    0 1px 1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+  --pixoui-shadow-raised:
+    0 0 0 1px rgba(0, 0, 0, 0.045), 0 16px 32px -8px rgba(23, 23, 26, 0.07);
+  --pixoui-shadow-floating:
+    0 0 0 0.5px rgba(20, 20, 22, 0.08), 0 1px 3px rgba(20, 20, 22, 0.06),
+    0 6px 16px -4px rgba(20, 20, 22, 0.1);
+}
+
+[data-theme="dark"] {
+  --pixoui-background: #0b0b0c;
+  --pixoui-surface: #161618;
+  --pixoui-surface-raised: #1c1c1f;
+  --pixoui-surface-muted: #1f1f22;
+  --pixoui-surface-soft: #1f1f22;
+  --pixoui-field: #111113;
+  --pixoui-surface-inverted: #f2f2f4;
+  --pixoui-foreground: #f2f2f4;
+  --pixoui-text-secondary: #b4b4bb;
+  --pixoui-text-muted: #8e8e93;
+  --pixoui-text-faint: #3a3a3e;
+  --pixoui-border-subtle: rgba(255, 255, 255, 0.07);
+  --pixoui-border: rgba(255, 255, 255, 0.12);
+  --pixoui-border-strong: oklch(1 0 0 / 0.14);
+  --pixoui-fill-soft: rgba(255, 255, 255, 0.045);
+  --pixoui-control-hover: #2c2c30;
+  --pixoui-accent-strong: oklch(0.7006 0.1455 259.49);
+  --pixoui-accent-subtle: oklch(0.2568 0.0495 260.64);
+  --pixoui-success: oklch(0.74 0.15 152);
+  --pixoui-success-subtle: oklch(0.29 0.05 152);
+  --pixoui-warning: oklch(0.8 0.14 78);
+  --pixoui-warning-subtle: oklch(0.3 0.05 78);
+  --pixoui-danger: #e5484d;
+  --pixoui-danger-subtle: oklch(0.29 0.06 24);
+  --pixoui-info: oklch(0.74 0.13 248);
+  --pixoui-info-subtle: oklch(0.29 0.05 248);
+  --pixoui-shadow-resting: 0 1px 2px oklch(0 0 0 / 0.3);
+  --pixoui-shadow-control:
+    inset 0 1px 0 oklch(1 0 0 / 0.07), 0 0 0 1px #343438,
+    0 1px 2px rgba(0, 0, 0, 0.35);
+  --pixoui-shadow-raised:
+    0 0 0 1px #262629, 0 16px 32px -8px rgba(0, 0, 0, 0.55);
+  --pixoui-shadow-floating:
+    0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+}
+
+[data-style="quiet"] {
+  --pixoui-background: #fafafa;
+  --pixoui-radius-control: 8px;
+  --pixoui-radius-panel: 10px;
+  --pixoui-radius-surface: 12px;
+  --pixoui-radius-button: 6px;
+  --pixoui-radius-field: 6px;
+  --pixoui-radius-floating: 10px;
+  --pixoui-radius-row: 6px;
+  --pixoui-control-xs: 22px;
+  --pixoui-control-sm: 26px;
+  --pixoui-control-md: 30px;
+  --pixoui-control-lg: 34px;
+  --pixoui-control-xl: 42px;
+  --pixoui-card-padding: 16px;
+  --pixoui-focus-offset: 1px;
+  --pixoui-press-scale: 0.98;
+  --pixoui-shadow-resting: none;
+  --pixoui-shadow-control: 0 0 0 0.5px var(--pixoui-border);
+  --pixoui-shadow-raised:
+    0 0 0 0.5px rgba(20, 20, 22, 0.07), 0 1px 1px -1px rgba(20, 20, 22, 0.1),
+    0 1px 2px rgba(20, 20, 22, 0.04);
+  --pixoui-shadow-floating:
+    0 0 0 0.5px rgba(20, 20, 22, 0.08), 0 12px 28px -8px rgba(20, 20, 22, 0.14);
+}
+[data-theme="dark"][data-style="quiet"] {
+  --pixoui-background: #0b0b0c;
+}
+
+/* accents: fill / strong / subtle (light values; dark strong+subtle below) */
+[data-accent="indigo"] {
+  --pixoui-accent: oklch(0.5564 0.2032 278.15);
+  --pixoui-accent-strong: oklch(0.5247 0.1901 277.95);
+  --pixoui-accent-subtle: oklch(0.9458 0.0228 288.66);
+}
+[data-accent="purple"] {
+  --pixoui-accent: oklch(0.6268 0.2325 303.9);
+  --pixoui-accent-strong: oklch(0.5899 0.2176 304.19);
+  --pixoui-accent-subtle: oklch(0.9534 0.0273 309.22);
+}
+[data-accent="pink"] {
+  --pixoui-accent: oklch(0.6572 0.2236 359.09);
+  --pixoui-accent-strong: oklch(0.6172 0.209 358.77);
+  --pixoui-accent-subtle: oklch(0.9512 0.0266 350.87);
+}
+[data-accent="orange"] {
+  --pixoui-accent: oklch(0.7236 0.1868 48.9);
+  --pixoui-accent-strong: oklch(0.6805 0.1753 48.84);
+  --pixoui-accent-subtle: oklch(0.9618 0.0228 56.96);
+}
+[data-accent="yellow"] {
+  --pixoui-accent: oklch(0.8541 0.1706 86.92);
+  --pixoui-accent-strong: oklch(0.6035 0.1237 84.92);
+  --pixoui-accent-subtle: oklch(0.9793 0.0273 90.9);
+  --pixoui-on-accent: oklch(0.2523 0.0516 92.15);
+}
+[data-accent="green"] {
+  --pixoui-accent: oklch(0.6713 0.1727 150.8);
+  --pixoui-accent-strong: oklch(0.6321 0.1617 150.87);
+  --pixoui-accent-subtle: oklch(0.9568 0.0239 159.15);
+}
+[data-accent="teal"] {
+  --pixoui-accent: oklch(0.6956 0.1211 183.67);
+  --pixoui-accent-strong: oklch(0.6555 0.1139 183.54);
+  --pixoui-accent-subtle: oklch(0.9586 0.0201 189.22);
+}
+[data-accent="ink"] {
+  --pixoui-accent: #1a1a1d;
+  --pixoui-accent-strong: oklch(0.2 0 0);
+  --pixoui-accent-subtle: oklch(0.955 0 0);
+}
+[data-theme="dark"][data-accent="indigo"] {
+  --pixoui-accent-strong: oklch(0.6504 0.1579 281.49);
+  --pixoui-accent-subtle: oklch(0.2399 0.0545 283.05);
+}
+[data-theme="dark"][data-accent="purple"] {
+  --pixoui-accent-strong: oklch(0.6995 0.1873 305.75);
+  --pixoui-accent-subtle: oklch(0.2558 0.0628 304.75);
+}
+[data-theme="dark"][data-accent="pink"] {
+  --pixoui-accent-strong: oklch(0.7114 0.1832 355.31);
+  --pixoui-accent-subtle: oklch(0.2589 0.0628 353.61);
+}
+[data-theme="dark"][data-accent="orange"] {
+  --pixoui-accent-strong: oklch(0.7724 0.1531 53.87);
+  --pixoui-accent-subtle: oklch(0.2792 0.0507 52.82);
+}
+[data-theme="dark"][data-accent="yellow"] {
+  --pixoui-accent-strong: oklch(0.8818 0.1547 90.42);
+  --pixoui-accent-subtle: oklch(0.3148 0.0514 89.01);
+}
+[data-theme="dark"][data-accent="green"] {
+  --pixoui-accent-strong: oklch(0.7337 0.1452 154.16);
+  --pixoui-accent-subtle: oklch(0.2654 0.0464 156.92);
+}
+[data-theme="dark"][data-accent="teal"] {
+  --pixoui-accent-strong: oklch(0.7511 0.1116 186.21);
+  --pixoui-accent-subtle: oklch(0.2725 0.0381 189.6);
+}
+[data-theme="dark"][data-accent="ink"] {
+  --pixoui-accent: #f2f2f4;
+  --pixoui-accent-strong: oklch(0.96 0 0);
+  --pixoui-accent-subtle: oklch(0.28 0 0);
+  --pixoui-on-accent: #141416;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pixoui-duration-press: 1ms;
+    --pixoui-duration-hover-in: 1ms;
+    --pixoui-duration-hover-out: 1ms;
+    --pixoui-duration-arrive: 150ms;
+    --pixoui-duration-leave: 1ms;
+    --pixoui-duration-pop: 1ms;
+    --pixoui-duration-fade: 150ms;
+    --pixoui-press-scale: 1;
+  }
+}

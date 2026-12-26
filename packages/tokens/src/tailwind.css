@@ -1,0 +1,30 @@
+/* Tailwind v4 mapping: semantic roles as utilities (bg-surface, text-muted…). */
+@theme inline {
+  --color-background: var(--pixoui-background);
+  --color-surface: var(--pixoui-surface);
+  --color-surface-raised: var(--pixoui-surface-raised);
+  --color-surface-muted: var(--pixoui-surface-muted);
+  --color-field: var(--pixoui-field);
+  --color-foreground: var(--pixoui-foreground);
+  --color-secondary: var(--pixoui-text-secondary);
+  --color-muted: var(--pixoui-text-muted);
+  --color-faint: var(--pixoui-text-faint);
+  --color-line: var(--pixoui-border);
+  --color-line-subtle: var(--pixoui-border-subtle);
+  --color-accent: var(--pixoui-accent);
+  --color-accent-strong: var(--pixoui-accent-strong);
+  --color-accent-subtle: var(--pixoui-accent-subtle);
+  --color-on-accent: var(--pixoui-on-accent);
+  --color-danger: var(--pixoui-danger);
+  --color-success: var(--pixoui-success);
+  --color-warning: var(--pixoui-warning);
+  --font-sans: var(--pixoui-font-sans);
+  --font-mono: var(--pixoui-font-mono);
+  --radius-control: var(--pixoui-radius-control);
+  --radius-panel: var(--pixoui-radius-panel);
+  --radius-button: var(--pixoui-radius-button);
+  --shadow-resting: var(--pixoui-shadow-resting);
+  --shadow-control: var(--pixoui-shadow-control);
+  --shadow-raised: var(--pixoui-shadow-raised);
+  --shadow-floating: var(--pixoui-shadow-floating);
+}

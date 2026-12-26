@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "pixoui",
+  "homepage": "https://github.com/priyanshudevx/PixoUI",
+  "items": [
+    {
+      "name": "foundation",
+      "type": "registry:style",
+      "title": "Foundation",
+      "description": "PixoUI token layer: colour roles, radii, type, shadows and motion for light/dark and lively/quiet.",
+      "files": [
+        {
+          "path": "packages/tokens/src/foundation.css",
+          "type": "registry:file",
+          "target": "styles/pixoui-foundation.css"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Primary action with variants, sizes and press feedback.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/button.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text field with label, hint, description and error states.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/input.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/input.tsx"
+        },
+        {
+          "path": "packages/ui/src/field.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/field.tsx"
+        }
+      ]
+    }
+  ]
+}
