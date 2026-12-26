@@ -55,6 +55,35 @@ First Playwright run on a machine needs the browser once:
 `pnpm exec playwright install chromium` (add `--with-deps` on Linux
 CI images without browser libraries).
 
+## Deploy on Cloudflare Pages
+
+The docs site is fully static, so production hosting is a Next.js
+static export on Cloudflare Pages (free plan, commercial use allowed,
+unlimited bandwidth). One-time setup in the Cloudflare dashboard:
+
+1. **Workers & Pages → Create → Pages → Connect to Git** and pick the
+   `priyanshudevx/PixoUI` repository (production branch: `main`).
+2. Build settings:
+   - **Framework preset:** None
+   - **Build command:**
+     `npx --yes pnpm@10.28.0 install --frozen-lockfile && npx --yes pnpm@10.28.0 deploy:build`
+   - **Build output directory:** `apps/docs/out`
+   - **Root directory:** leave empty (repo root)
+3. **Save and Deploy.** Every push to `main` then redeploys
+   automatically; pull requests get preview URLs.
+4. Custom domain later: project → **Custom domains → Set up a domain**
+   and follow the DNS prompts.
+
+Notes: Node is pinned by `.nvmrc` (22). `deploy:build` sets
+`NEXT_OUTPUT_EXPORT=1`, which switches `apps/docs/next.config.ts` to
+`output: "export"`; local `next start` and Playwright are unaffected.
+Headers and redirects ship from `apps/docs/public/_headers` and
+`_redirects` (registry JSON gets JSON content type, 1-hour cache and
+open CORS; hashed assets are immutable). After deploy, consumers point
+the `@pixoui` registry namespace at
+`https://<your-pages-domain>/r/{name}.json` and `llms.txt` is live at
+the site root.
+
 ## Layout
 
 ```

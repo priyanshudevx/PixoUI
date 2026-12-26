@@ -1,0 +1,2 @@
+# /r with no item name serves the registry index.
+/r /r/registry.json 200

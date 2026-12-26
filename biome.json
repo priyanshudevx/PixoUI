@@ -5,6 +5,7 @@
       "**",
       "!**/node_modules",
       "!**/.next",
+      "!**/out",
       "!**/.turbo",
       "!pnpm-lock.yaml",
       "!**/storybook-static",

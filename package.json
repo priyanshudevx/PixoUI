@@ -14,6 +14,7 @@
     "test:a11y": "playwright test e2e/a11y.spec.ts",
     "storybook": "pnpm --filter @pixoui/ui storybook",
     "build-storybook": "pnpm --filter @pixoui/ui build-storybook",
+    "deploy:build": "cd apps/docs && NEXT_OUTPUT_EXPORT=1 ./node_modules/.bin/next build",
     "registry:build": "node scripts/build-registry.mjs",
     "docs:llms": "node scripts/generate-llms.mjs"
   },

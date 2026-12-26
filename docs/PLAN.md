@@ -118,7 +118,15 @@ registry entry, and a visual check before it is called done.
   `apps/docs/public/r/`; it goes live when the docs app is deployed,
   then consumers point `@pixoui` at `https://<docs-host>/r/{name}.json`.
   Regenerate with `pnpm registry:build` after component changes.
+  Hosting decided 2026-12-26: Cloudflare Pages (free plan allows
+  commercial use; paid plans are planned, which rules out Vercel
+  Hobby). Repo is deploy-ready: static export via `pnpm deploy:build`
+  (`NEXT_OUTPUT_EXPORT=1`), `_headers`/`_redirects` in
+  `apps/docs/public/`, Node pinned in `.nvmrc`, dashboard steps in
+  README "Deploy on Cloudflare Pages". Actual deploy waits on
+  Priyanshu connecting his Cloudflare account.
 - MCP — not built yet. (Per-component docs pages and llms.txt are done; see Phase 3.7.)
 - Larger AI piece detail was unverified (public previews only); Batch 4
   built them as original designs from the inventory structure.
-- Product name review before any public launch.
+- Product name: PixoUI, decided final by Priyanshu on 2026-12-26
+  (closeness to the reference name was flagged and accepted).
