@@ -47,8 +47,9 @@ export default function DocsOverviewPage() {
           registry, for example{" "}
           <InlineCode>npx shadcn@latest add @pixoui/button</InlineCode>. Every
           component page has a live preview, the install command, a usage
-          snippet and the main props. Use the switch in the header to see each
-          preview in light/dark and lively/quiet.
+          snippet and the main props. Use the toggle in the header for
+          light/dark and the style switch in the sidebar for lively/quiet
+          previews.
         </Prose>
       </Section>
 

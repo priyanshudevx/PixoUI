@@ -59,11 +59,13 @@ test.describe("navigation", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await gotoStable(page, "/docs");
 
-    const menu = page.getByRole("button", { name: "Menu", exact: true });
+    const menu = page.getByRole("button", { name: "Open menu" });
     await expect(menu).toBeVisible();
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     await menu.click();
-    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      page.getByRole("button", { name: "Close menu" }),
+    ).toHaveAttribute("aria-expanded", "true");
 
     const search = page.locator(
       'input[aria-label="Filter documentation pages"]:visible',
@@ -305,6 +307,29 @@ test.describe("landing page", () => {
     await expect(
       page.getByText("Animated icons by PixilUI, MIT.").first(),
     ).toBeVisible();
+  });
+
+  test("footer columns link to real pages and icon groups deep-link", async ({
+    page,
+  }) => {
+    await gotoStable(page, "/");
+    const footer = page.getByRole("contentinfo");
+    await expect(
+      footer.getByRole("link", { name: "Chat composer", exact: true }),
+    ).toHaveAttribute("href", "/docs/components/chat-composer");
+    await expect(
+      footer.getByRole("link", { name: "llms.txt", exact: true }),
+    ).toHaveAttribute("href", "/llms.txt");
+    await expect(
+      footer.getByRole("link", { name: "GitHub", exact: true }),
+    ).toHaveAttribute("href", "https://github.com/priyanshudevx/PixoUI");
+    await expect(
+      footer.getByText(/Animated icons by PixilUI, MIT/),
+    ).toBeVisible();
+
+    await footer.getByRole("link", { name: "AI jobs", exact: true }).click();
+    await expect(page).toHaveURL(/\/docs\/icons#group=ai-jobs$/);
+    await expect(page.getByLabel("Icon group")).toHaveValue("ai-jobs");
   });
 
   test("copy install command copies the namespace command", async ({

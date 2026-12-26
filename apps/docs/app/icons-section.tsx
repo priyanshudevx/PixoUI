@@ -80,6 +80,20 @@ export function IconsSection() {
   const searchId = useId();
   const groupId = useId();
 
+  // Footer deep links (/docs/icons#group=ai-jobs) preselect a group.
+  useEffect(() => {
+    function applyHashGroup() {
+      const match = window.location.hash.match(/^#group=([a-z-]+)$/);
+      if (match && iconGroups.some((group) => group.slug === match[1])) {
+        setGroupSlug(match[1]);
+        setVisibleCount(PAGE_SIZE);
+      }
+    }
+    applyHashGroup();
+    window.addEventListener("hashchange", applyHashGroup);
+    return () => window.removeEventListener("hashchange", applyHashGroup);
+  }, []);
+
   const filtered = useMemo(
     () =>
       iconCatalog.filter(

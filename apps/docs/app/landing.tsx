@@ -13,7 +13,6 @@ import {
   IconCamera,
   IconChat,
   IconCheck,
-  IconClose,
   IconCode,
   IconComponents,
   IconDatabase,
@@ -22,7 +21,6 @@ import {
   IconHome,
   IconMagicWand,
   IconMail,
-  IconMenu,
   IconMoon,
   IconMusic,
   IconRobot,
@@ -89,14 +87,13 @@ import {
 } from "@pixoui/ui";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
+import { SiteFooter, SiteHeader } from "./site-chrome";
 import { ThemeStyleSwitch } from "./theme-switch";
 
-const GITHUB_URL = "https://github.com/priyanshudevx/PixoUI";
 const INSTALL_COMMAND = "npx shadcn@latest add @pixoui/foundation";
 
 const focusClasses =
   "focus-visible:outline-[length:var(--pixoui-focus-width)] focus-visible:outline-offset-[var(--pixoui-focus-offset)] focus-visible:outline-[var(--pixoui-focus-ring)]";
-const navLinkClasses = `rounded-[var(--pixoui-radius-control)] px-2 py-1 text-[var(--pixoui-text-secondary)] hover:text-[var(--pixoui-foreground)] ${focusClasses}`;
 const panelClasses =
   "rounded-[var(--pixoui-radius-panel)] bg-[var(--pixoui-surface)] shadow-[var(--pixoui-shadow-resting)] ring-1 ring-[var(--pixoui-border-subtle)]";
 const eyebrowClasses =
@@ -113,91 +110,6 @@ export function Landing() {
         <LandingPage />
       </TooltipProvider>
     </ToastProvider>
-  );
-}
-
-function Logo() {
-  return (
-    <span className="flex items-center gap-2 font-[var(--pixoui-weight-medium)]">
-      <span
-        aria-hidden="true"
-        className="flex size-7 items-center justify-center rounded-[var(--pixoui-radius-control)] bg-[var(--pixoui-accent)] text-[var(--pixoui-on-accent)]"
-      >
-        <IconMagicWand size={16} />
-      </span>
-      PixoUI
-    </span>
-  );
-}
-
-function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuId = useId();
-
-  const links = (
-    <>
-      <Link href="/docs" className={navLinkClasses}>
-        Docs
-      </Link>
-      <Link href="/docs" className={navLinkClasses}>
-        Components
-      </Link>
-      <Link href="/docs/icons" className={navLinkClasses}>
-        Icons
-      </Link>
-      <a href={GITHUB_URL} className={navLinkClasses}>
-        GitHub
-      </a>
-    </>
-  );
-
-  return (
-    <header className="sticky top-0 z-40 border-b border-[var(--pixoui-border-subtle)] bg-[var(--pixoui-background)]/85 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-        <Link
-          href="/"
-          aria-label="PixoUI home"
-          className={`rounded-[var(--pixoui-radius-control)] ${focusClasses}`}
-        >
-          <Logo />
-        </Link>
-        <nav
-          aria-label="Site"
-          className="ml-4 hidden items-center gap-1 md:flex"
-        >
-          {links}
-        </nav>
-        <div className="ml-auto hidden lg:block">
-          <ThemeStyleSwitch />
-        </div>
-        <Button asChild size="sm" className="ml-auto lg:ml-0">
-          <Link href="/docs/installation">Get started</Link>
-        </Button>
-        <IconButton
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls={menuId}
-          variant="secondary"
-          className="md:hidden"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <IconClose /> : <IconMenu />}
-        </IconButton>
-      </div>
-      {menuOpen ? (
-        <div
-          id={menuId}
-          className="border-t border-[var(--pixoui-border-subtle)] px-4 py-3 md:hidden"
-        >
-          <nav aria-label="Mobile" className="flex flex-col items-start gap-1">
-            {links}
-          </nav>
-          <div className="mt-3">
-            <ThemeStyleSwitch />
-          </div>
-        </div>
-      ) : null}
-    </header>
   );
 }
 
@@ -1171,50 +1083,10 @@ function FinalCta() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="border-t border-[var(--pixoui-border-subtle)]">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6">
-        <div className="flex flex-wrap items-start justify-between gap-6">
-          <div className="flex flex-col gap-2">
-            <Logo />
-            <p className="max-w-[40ch] text-[length:var(--pixoui-text-caption)] text-[var(--pixoui-text-muted)]">
-              A free, token-driven design system for AI products. Components
-              install as source you own.
-            </p>
-          </div>
-          <nav aria-label="Footer" className="flex flex-wrap gap-1">
-            <Link href="/docs" className={navLinkClasses}>
-              Docs
-            </Link>
-            <Link href="/docs/installation" className={navLinkClasses}>
-              Installation
-            </Link>
-            <Link href="/docs/icons" className={navLinkClasses}>
-              Icons
-            </Link>
-            <Link href="/docs/foundation" className={navLinkClasses}>
-              Foundation
-            </Link>
-            <a href={GITHUB_URL} className={navLinkClasses}>
-              GitHub
-            </a>
-          </nav>
-        </div>
-        <p className="text-[length:var(--pixoui-text-caption)] text-[var(--pixoui-text-muted)]">
-          Animated icons by PixilUI, MIT — keep the license notice with copied
-          files. Brand logos are trademarks of their respective owners and are
-          not covered by that license.
-        </p>
-      </div>
-    </footer>
-  );
-}
-
 function LandingPage() {
   return (
     <div className="flex min-h-screen flex-col">
-      <Header />
+      <SiteHeader />
       <main className="flex-1">
         <Hero />
         <Showcase />
@@ -1226,7 +1098,7 @@ function LandingPage() {
         <Pricing />
         <FinalCta />
       </main>
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }

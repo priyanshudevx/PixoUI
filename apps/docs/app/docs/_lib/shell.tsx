@@ -1,10 +1,10 @@
 "use client";
 
-import { SparkIcon } from "@pixoui/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useState } from "react";
-import { ThemeStyleSwitch } from "../../theme-switch";
+import { SiteFooter, SiteHeader } from "../../site-chrome";
+import { StyleSwitch } from "../../theme-switch";
 
 export interface NavItem {
   name: string;
@@ -61,8 +61,8 @@ function NavList({
                   aria-current={active ? "page" : undefined}
                   className={
                     active
-                      ? "rounded-row bg-accent-subtle px-2 py-1.5 text-accent-strong"
-                      : "rounded-row px-2 py-1.5 text-secondary hover:bg-fill-soft hover:text-foreground"
+                      ? "flex min-h-11 items-center rounded-row bg-accent-subtle px-2 py-1.5 text-accent-strong sm:min-h-0"
+                      : "flex min-h-11 items-center rounded-row px-2 py-1.5 text-secondary hover:bg-fill-soft hover:text-foreground sm:min-h-0"
                   }
                 >
                   {item.name}
@@ -86,20 +86,30 @@ function NavList({
 function SidebarBody({
   groups,
   onNavigate,
+  showStyleSwitch = true,
 }: {
   groups: NavGroup[];
   onNavigate?: () => void;
+  showStyleSwitch?: boolean;
 }) {
   const [query, setQuery] = useState("");
   return (
     <div className="flex flex-col gap-4">
+      {showStyleSwitch ? (
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-[length:var(--pixoui-text-caption)] text-muted">
+            Style
+          </span>
+          <StyleSwitch />
+        </div>
+      ) : null}
       <input
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Filter pages…"
         aria-label="Filter documentation pages"
-        className="w-full rounded-field border border-line bg-field px-3 py-2 text-[length:var(--pixoui-text-body)] text-foreground outline-none placeholder:text-muted focus:border-accent"
+        className="min-h-11 w-full rounded-field border border-line bg-field px-3 py-2 sm:min-h-0 text-[length:var(--pixoui-text-body)] text-foreground outline-none placeholder:text-muted focus:border-accent"
       />
       <NavList groups={groups} query={query} onNavigate={onNavigate} />
     </div>
@@ -113,48 +123,25 @@ export function DocsShell({
   groups: NavGroup[];
   children: ReactNode;
 }) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
-
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 sm:px-6">
-      <header className="flex flex-wrap items-center gap-3 border-b border-line py-4">
-        <button
-          type="button"
-          className="rounded-control border border-line px-3 py-1.5 text-secondary md:hidden"
-          aria-expanded={drawerOpen}
-          onClick={() => setDrawerOpen((open) => !open)}
-        >
-          Menu
-        </button>
-        <Link
-          href="/"
-          className="flex items-center gap-2 font-[var(--pixoui-weight-medium)] text-foreground"
-        >
-          <SparkIcon size={16} /> PixoUI
-        </Link>
-        <Link href="/docs" className="text-secondary hover:text-foreground">
-          Docs
-        </Link>
-        <div className="ml-auto">
-          <ThemeStyleSwitch />
-        </div>
-      </header>
-
-      {drawerOpen ? (
-        <div className="border-b border-line py-4 md:hidden">
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader
+        suffix="Docs"
+        mobileExtra={(closeMenu) => (
           <SidebarBody
             groups={groups}
-            onNavigate={() => setDrawerOpen(false)}
+            onNavigate={closeMenu}
+            showStyleSwitch={false}
           />
-        </div>
-      ) : null}
-
-      <div className="flex flex-1 items-start gap-10">
-        <aside className="sticky top-0 hidden max-h-screen w-60 shrink-0 overflow-y-auto py-8 pr-2 md:block">
+        )}
+      />
+      <div className="mx-auto flex w-full max-w-6xl flex-1 items-start gap-10 px-4 sm:px-6">
+        <aside className="sticky top-16 hidden max-h-[calc(100vh-4rem)] w-60 shrink-0 overflow-y-auto py-8 pr-2 md:block">
           <SidebarBody groups={groups} />
         </aside>
         <main className="min-w-0 flex-1 py-8 pb-20">{children}</main>
       </div>
+      <SiteFooter />
     </div>
   );
 }

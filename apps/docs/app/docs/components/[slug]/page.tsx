@@ -54,9 +54,9 @@ export default async function ComponentPage({
           <DemoPreview slug={component.slug as ComponentSlug} />
         </div>
         <Prose>
-          The preview is the real component. Use the theme and style switch in
-          the header — light/dark and lively/quiet apply here exactly as they
-          will in your app.
+          The preview is the real component. Use the header toggle for
+          light/dark and the sidebar style switch for lively/quiet — both apply
+          here exactly as they will in your app.
         </Prose>
       </Section>
 
