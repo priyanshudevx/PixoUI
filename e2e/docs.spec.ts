@@ -6,7 +6,7 @@ test.describe("navigation", () => {
     await gotoStable(page, "/");
     await expect(page).toHaveTitle(/PixoUI/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "design system for AI products",
+      "Components for AI products",
     );
 
     await page
@@ -269,5 +269,131 @@ test.describe("interactions", () => {
         exact: true,
       }),
     ).toBeVisible();
+  });
+});
+
+test.describe("landing page", () => {
+  test("header nav, hero CTAs and stats point at real pages", async ({
+    page,
+  }) => {
+    await gotoStable(page, "/");
+
+    const nav = page.getByRole("navigation", { name: "Site" });
+    await expect(
+      nav.getByRole("link", { name: "Docs", exact: true }),
+    ).toHaveAttribute("href", "/docs");
+    await expect(
+      nav.getByRole("link", { name: "Components", exact: true }),
+    ).toHaveAttribute("href", "/docs");
+    await expect(
+      nav.getByRole("link", { name: "Icons", exact: true }),
+    ).toHaveAttribute("href", "/docs/icons");
+    await expect(
+      nav.getByRole("link", { name: "GitHub", exact: true }),
+    ).toHaveAttribute("href", "https://github.com/priyanshudevx/PixoUI");
+    await expect(
+      page.getByRole("banner").getByRole("link", { name: "Get started" }),
+    ).toHaveAttribute("href", "/docs/installation");
+
+    await expect(
+      page.getByRole("link", { name: /Browse components/ }).first(),
+    ).toHaveAttribute("href", "/docs");
+    await expect(
+      page.getByRole("link", { name: "View icons" }),
+    ).toHaveAttribute("href", "/docs/icons");
+    await expect(page.getByText("1,709", { exact: true })).toBeVisible();
+    await expect(
+      page.getByText("Animated icons by PixilUI, MIT.").first(),
+    ).toBeVisible();
+  });
+
+  test("copy install command copies the namespace command", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await gotoStable(page, "/");
+    await expect(
+      page.getByText("npx shadcn@latest add @pixoui/foundation").first(),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Copy install command" }).click();
+    await expect(page.getByText("Copied", { exact: true })).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toBe("npx shadcn@latest add @pixoui/foundation");
+  });
+
+  test("FAQ expands and collapses", async ({ page }) => {
+    await gotoStable(page, "/");
+    const question = page.getByRole("button", {
+      name: "What do I need in my project?",
+    });
+    await expect(question).toHaveAttribute("aria-expanded", "false");
+    await question.click();
+    await expect(question).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      page.getByText(/React 19 app with Tailwind CSS v4/),
+    ).toBeVisible();
+    await question.click();
+    await expect(question).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("pricing shows Free CTA and disabled Coming soon plans", async ({
+    page,
+  }) => {
+    await gotoStable(page, "/");
+    await expect(
+      page.getByRole("heading", {
+        level: 2,
+        name: "Free today, more on the way",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 3, name: "Free", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 3, name: "Pro", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 3, name: "Team", exact: true }),
+    ).toBeVisible();
+
+    const freeCta = page
+      .locator("section", { hasText: "Free today, more on the way" })
+      .getByRole("link", { name: "Get started" });
+    await expect(freeCta).toHaveAttribute("href", "/docs/installation");
+
+    const comingSoon = page.getByRole("button", { name: "Coming soon" });
+    await expect(comingSoon).toHaveCount(2);
+    await expect(comingSoon.first()).toBeDisabled();
+    await expect(comingSoon.nth(1)).toBeDisabled();
+    await expect(
+      page.getByText(/Pro and Team are not available yet/),
+    ).toBeVisible();
+  });
+
+  test("accent switch flips data-accent and mobile menu opens", async ({
+    page,
+  }) => {
+    await gotoStable(page, "/");
+    await page.getByRole("button", { name: "Accent: teal" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-accent", "teal");
+    await expect(
+      page.getByRole("button", { name: "Accent: teal" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Accent: blue" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-accent", "blue");
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const menu = page.getByRole("button", { name: "Open menu" });
+    await expect(menu).toBeVisible();
+    await menu.click();
+    const mobileNav = page.getByRole("navigation", { name: "Mobile" });
+    await expect(
+      mobileNav.getByRole("link", { name: "Icons", exact: true }),
+    ).toBeVisible();
+    await mobileNav.getByRole("link", { name: "Icons", exact: true }).click();
+    await expect(page).toHaveURL(/\/docs\/icons$/);
   });
 });

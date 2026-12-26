@@ -19,12 +19,24 @@ export function ThemeStyleSwitch() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (root.dataset.theme === "dark" || root.dataset.theme === "light") {
-      setTheme(root.dataset.theme);
+    function sync() {
+      if (root.dataset.theme === "dark" || root.dataset.theme === "light") {
+        setTheme(root.dataset.theme);
+      }
+      if (root.dataset.style === "quiet" || root.dataset.style === "lively") {
+        setStyle(root.dataset.style);
+      }
     }
-    if (root.dataset.style === "quiet" || root.dataset.style === "lively") {
-      setStyle(root.dataset.style);
-    }
+    sync();
+    // Several switches can be on one page (header, mobile menu, theme
+    // section); observing the root attributes keeps every instance's
+    // pressed state in sync no matter which one was clicked.
+    const observer = new MutationObserver(sync);
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ["data-theme", "data-style"],
+    });
+    return () => observer.disconnect();
   }, []);
 
   function applyTheme(next: Theme) {
