@@ -50,6 +50,36 @@
   --pixoui-danger-subtle: oklch(0.962 0.025 25);
   --pixoui-info: oklch(0.55 0.16 250);
   --pixoui-info-subtle: oklch(0.962 0.025 250);
+  /* status: strong = text/icon on subtle or background; on-solid = text on solid fill */
+  --pixoui-success-strong: oklch(0.44 0.12 150);
+  --pixoui-on-success: oklch(0.99 0.01 150);
+  --pixoui-warning-strong: oklch(0.45 0.13 55);
+  --pixoui-on-warning: oklch(0.99 0.01 80);
+  --pixoui-danger-strong: #b4232a;
+  --pixoui-on-danger: #ffffff;
+  --pixoui-info-strong: oklch(0.47 0.15 250);
+  --pixoui-on-info: oklch(0.99 0.01 250);
+
+  /* focus ring (width here; offset is per-style below) */
+  --pixoui-focus-width: 2px;
+
+  /* disabled */
+  --pixoui-disabled-bg: #ebebed;
+  --pixoui-disabled-text: #6e6e74;
+  --pixoui-disabled-opacity: 0.45;
+
+  /* overlay / scrim (dialog, drawer, sheet backdrops) */
+  --pixoui-scrim: oklch(0.15 0 0 / 0.45);
+  --pixoui-overlay: var(--pixoui-scrim);
+
+  /* icon sizes */
+  --pixoui-icon-xs: 12px;
+  --pixoui-icon-sm: 14px;
+  --pixoui-icon-md: 16px;
+  --pixoui-icon-lg: 18px;
+  --pixoui-icon-xl: 20px;
+  --pixoui-icon-2xl: 24px;
+  --pixoui-icon-stroke: 1.5;
 
   /* type */
   --pixoui-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
@@ -100,6 +130,7 @@
   --pixoui-duration-leave: 180ms;
   --pixoui-duration-pop: 160ms;
   --pixoui-duration-fade: 240ms;
+  --pixoui-duration-spin: 700ms;
   --pixoui-press-scale: 0.96;
 
   /* style: lively (default) */
@@ -115,6 +146,8 @@
   --pixoui-control-md: 32px;
   --pixoui-control-lg: 36px;
   --pixoui-control-xl: 44px;
+  --pixoui-chip-height: 30px;
+  --pixoui-chip-padding-x: 11px;
   --pixoui-card-padding: 20px;
   --pixoui-focus-offset: 2px;
   --pixoui-shadow-resting:
@@ -156,6 +189,17 @@
   --pixoui-danger-subtle: oklch(0.29 0.06 24);
   --pixoui-info: oklch(0.74 0.13 248);
   --pixoui-info-subtle: oklch(0.29 0.05 248);
+  --pixoui-success-strong: oklch(0.82 0.14 152);
+  --pixoui-on-success: oklch(0.2 0.03 152);
+  --pixoui-warning-strong: oklch(0.86 0.13 78);
+  --pixoui-on-warning: oklch(0.22 0.04 70);
+  --pixoui-danger-strong: oklch(0.78 0.14 24);
+  --pixoui-on-danger: #ffffff;
+  --pixoui-info-strong: oklch(0.82 0.12 248);
+  --pixoui-on-info: oklch(0.2 0.03 248);
+  --pixoui-disabled-bg: #262629;
+  --pixoui-disabled-text: #8e8e93;
+  --pixoui-scrim: oklch(0 0 0 / 0.6);
   --pixoui-shadow-resting: 0 1px 2px oklch(0 0 0 / 0.3);
   --pixoui-shadow-control:
     inset 0 1px 0 oklch(1 0 0 / 0.07), 0 0 0 1px #343438,
@@ -180,7 +224,10 @@
   --pixoui-control-md: 30px;
   --pixoui-control-lg: 34px;
   --pixoui-control-xl: 42px;
+  --pixoui-chip-height: 28px;
+  --pixoui-chip-padding-x: 10px;
   --pixoui-card-padding: 16px;
+  --pixoui-focus-width: 2px;
   --pixoui-focus-offset: 1px;
   --pixoui-press-scale: 0.98;
   --pixoui-shadow-resting: none;
@@ -281,6 +328,7 @@
     --pixoui-duration-leave: 1ms;
     --pixoui-duration-pop: 1ms;
     --pixoui-duration-fade: 150ms;
+    /* spinners hold under reduced motion: components add motion-reduce:animate-none */
     --pixoui-press-scale: 1;
   }
 }

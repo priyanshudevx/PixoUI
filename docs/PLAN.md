@@ -8,11 +8,19 @@ is an original implementation with its own naming, copy, icons and code.
 
 - **Phase 1 — Extract (done).** Taste canvas, component inventory and
   foundation token notes, kept locally outside this repo.
-- **Phase 2 — Setup (this commit).** Monorepo, tokens package, Button +
+- **Phase 2 — Setup (done).** Monorepo, tokens package, Button +
   Input/Field proof components, icons pattern, docs app with theme/style
   switch demo, registry skeleton.
 - **Phase 3 — Build in batches.**
-  1. Foundation hardening + Button family + Input/Field completion.
+  1. Foundation hardening + Button family + Input/Field completion
+     (done): focus/disabled/status/overlay/chip/icon tokens with contrast
+     checked in both themes; Button loading/icon/block/done, IconButton,
+     ButtonGroup, SplitButton (menu is a callback placeholder until the
+     Batch 2 dropdown), ActionButton, CopyButton, ConfirmButton
+     (two-step + hold), SignInButtons with generic glyphs; Input sizes
+     and valid/invalid/disabled states with prefix/suffix/status slots;
+     Field label/hint/description/error/count wiring. Storybook with
+     theme/style toolbar and Vitest + Testing Library tests are set up.
   2. Remaining core kit: selects/toggles, alerts, status, data display,
      overlays (dropdown, tabs, tooltip, dialog, drawer, popover).
   3. AI components: chat composer, prompt input, thinking/streaming,
@@ -41,8 +49,8 @@ registry entry, and a visual check before it is called done.
 
 ## Pending
 
-- Storybook, Playwright visual tests, Vitest, axe accessibility runs —
-  planned for Phase 3 batch 1, not set up yet.
+- Playwright visual tests and axe accessibility runs — not set up yet.
+- SplitButton menu: callback placeholder until the Batch 2 dropdown.
 - Registry hosting URL and consumer `components.json` namespace
   (`@pixoui`) — skeleton only until docs hosting is decided.
 - 49 inventory items still need detail verification.

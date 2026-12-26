@@ -6,7 +6,8 @@
       "!**/node_modules",
       "!**/.next",
       "!**/.turbo",
-      "!pnpm-lock.yaml"
+      "!pnpm-lock.yaml",
+      "!**/storybook-static"
     ]
   },
   "formatter": {

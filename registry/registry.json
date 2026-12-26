@@ -55,6 +55,116 @@
           "target": "components/pixoui/field.tsx"
         }
       ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon button",
+      "description": "Square icon-only button with a required accessible label.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/icon-button.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icon-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Joined buttons with shared corners and dividers.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/button-group.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split button",
+      "description": "Main action with a separate menu segment.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/split-button.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/split-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action button",
+      "description": "Rest, pending, done and error states for async actions.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/action-button.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/action-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies text with a copied confirmation state.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confirm-button",
+      "type": "registry:ui",
+      "title": "Confirm button",
+      "description": "Two-step or hold-to-confirm destructive action.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/confirm-button.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/confirm-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-buttons",
+      "type": "registry:ui",
+      "title": "Sign-in buttons",
+      "description": "Provider sign-in buttons with generic glyphs.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/sign-in-buttons.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/sign-in-buttons.tsx"
+        }
+      ]
     }
   ]
 }

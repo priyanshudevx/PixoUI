@@ -7,10 +7,12 @@ flat, outlined) — switched from a single token layer.
 
 ## Status
 
-Phase 2 setup: monorepo, foundation tokens, first proof components
-(Button, Input/Field), an icons package pattern, a docs app with live
-theme/style switching, and a shadcn-compatible registry skeleton.
-See [docs/PLAN.md](docs/PLAN.md) for phases and what is pending.
+Phase 3 batch 1: hardened foundation tokens, the full Button family
+(Button, IconButton, ButtonGroup, SplitButton, ActionButton, CopyButton,
+ConfirmButton, SignInButtons), completed Input/Field states, Storybook
+with theme/style switching, Vitest tests, a docs showcase, and registry
+entries for every component so far. See [docs/PLAN.md](docs/PLAN.md)
+for phases and what is pending.
 
 ## Stack
 
@@ -30,6 +32,8 @@ pnpm dev        # docs app
 pnpm build
 pnpm typecheck
 pnpm lint
+pnpm test
+pnpm storybook
 ```
 
 ## Layout

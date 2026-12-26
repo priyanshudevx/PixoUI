@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "@pixoui/tokens/foundation.css";
+@import "@pixoui/tokens/tailwind.css";
+
+body {
+  background: var(--pixoui-background);
+  color: var(--pixoui-foreground);
+  font-family: var(--pixoui-font-sans);
+  font-weight: var(--pixoui-weight-regular);
+  font-size: var(--pixoui-text-body);
+  line-height: var(--pixoui-leading-body);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
