@@ -23,6 +23,7 @@ const PAGES = [
   { name: "approval-card", path: "/docs/components/approval-card" },
   { name: "data-table", path: "/docs/components/data-table" },
   { name: "dialog (closed)", path: "/docs/components/dialog" },
+  { name: "icons", path: "/docs/icons" },
 ] as const;
 
 async function scan(

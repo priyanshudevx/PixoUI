@@ -9,8 +9,20 @@
   },
   "exports": {
     ".": {
-      "default": "./src/index.tsx",
-      "types": "./src/index.tsx"
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    },
+    "./catalog": {
+      "types": "./src/generated/catalog.ts",
+      "default": "./src/generated/catalog.ts"
+    },
+    "./runtime": {
+      "types": "./src/runtime-entry.ts",
+      "default": "./src/runtime-entry.ts"
+    },
+    "./originals": {
+      "types": "./src/originals.tsx",
+      "default": "./src/originals.tsx"
     }
   },
   "name": "@pixoui/icons",
@@ -24,5 +36,6 @@
   },
   "sideEffects": false,
   "type": "module",
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "description": "1,709 animated and original icons for PixoUI (animated icons by PixilUI, MIT; brand logos belong to their owners)."
 }

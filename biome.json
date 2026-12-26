@@ -10,7 +10,9 @@
       "!**/storybook-static",
       "!**/test-results",
       "!**/playwright-report",
-      "!**/__screenshots__"
+      "!**/__screenshots__",
+      "!packages/icons/src/generated",
+      "!apps/docs/public/r"
     ]
   },
   "formatter": {

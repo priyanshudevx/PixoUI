@@ -10,9 +10,13 @@ flat, outlined) — switched from a single token layer.
 All 63 planned components are built — the 36-item core kit plus the
 full 27-item AI set — on hardened foundation tokens, with Storybook
 stories, Vitest tests and a docs showcase (chat and agent-run
-scenes). Phase 4 added the first original icons batch (120 line
-icons across 9 categories, 112 with hover motion that respects
-reduced-motion) and a working shadcn-compatible registry: 65 items
+scenes). The icon library now holds 1,709 icons: 1,490 animated
+icons and 163 brand logos (animated icons by PixilUI, MIT; logos are
+trademarks of their owners and are not covered by that license — see
+packages/icons/THIRD-PARTY-NOTICES.md) plus 56 PixoUI originals, all
+searchable on the docs icons page with copy actions. The
+shadcn-compatible registry has 92 items (63 components, foundation,
+utils, icons runtime and 26 icon groups)
 generated to `apps/docs/public/r/`, verified by installing
 foundation, button, chat-composer and approval-card into a clean
 Next.js app with the shadcn CLI and passing its production build.
@@ -57,7 +61,7 @@ CI images without browser libraries).
 apps/docs         Next.js docs + live preview
 packages/tokens   foundation.css token layer (light/dark, lively/quiet)
 packages/ui       React components
-packages/icons    120 original SVG icons (animated, tree-shakeable)
+packages/icons    1,709 icons (animated set + brand logos + originals)
 registry/         shadcn registry catalog; build with pnpm registry:build
 docs/PLAN.md      phases, inventory summary, pending work
 ```

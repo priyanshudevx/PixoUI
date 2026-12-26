@@ -1,6 +1,6 @@
 # PixoUI
 
-> An original, token-driven design system for AI products: a 36-item core kit plus 27 AI components (63 total) and 120 line icons, on one CSS-variable foundation with light/dark themes and lively/quiet styles. Components install as source through a shadcn-compatible registry.
+> An original, token-driven design system for AI products: a 36-item core kit plus 27 AI components (63 total) and 1,709 icons (1,490 animated, 163 brand logos, 56 PixoUI originals), on one CSS-variable foundation with light/dark themes and lively/quiet styles. Components install as source through a shadcn-compatible registry.
 
 Paths below are relative to the docs host. The host is a placeholder until the docs site is deployed; prepend the origin serving this file (for example https://<docs-host>) to make absolute URLs. The registry JSON is served from the same origin at /r/<name>.json.
 
@@ -20,7 +20,7 @@ Dependencies (foundation, the cn helper, sibling components, npm packages) are p
 - [Overview](/docs): getting started and the full component index.
 - [Installation](/docs/installation): registry setup, foundation install and the verified clean-app flow.
 - [Foundation](/docs/foundation): colour roles, type scale, radii, shadows, spacing and motion tokens.
-- [Icons](/docs/icons): the 120-icon library with search.
+- [Icons](/docs/icons): the 1,709-icon library with search, category filter and copy actions. Animated icons by PixilUI, MIT; brand logos are trademarks of their owners and are not covered by that license.
 
 ## Buttons
 
@@ -123,3 +123,34 @@ Dependencies (foundation, the cn helper, sibling components, npm packages) are p
 - [Usage meter](/docs/components/usage-meter): Token or cost usage with thresholds and a breakdown popover. Install: npx shadcn@latest add @pixoui/usage-meter
 - [Context window](/docs/components/context-window): A token budget bar or ring with segments, thresholds and breakdown. Install: npx shadcn@latest add @pixoui/context-window
 - [Context compaction](/docs/components/context-compaction): A compaction event card with before/after tokens and the summary. Install: npx shadcn@latest add @pixoui/context-compaction
+
+## Icons
+
+1,709 icons: 1,490 animated icons (CSS-only hover/state motion, still prop, reduced-motion safe), 163 brand logos (trademarks of their owners, not MIT-covered; check brand rules before use) and 56 PixoUI originals. Animated icons by PixilUI, MIT; keep the license notice with copied files. Named React components tree-shake to one icon (for example IconAbacus); each animated group also installs as source through the registry:
+
+    npx shadcn@latest add @pixoui/icons-everyday
+    npx shadcn@latest add @pixoui/icons-ai
+    npx shadcn@latest add @pixoui/icons-ai-actions
+    npx shadcn@latest add @pixoui/icons-ai-jobs
+    npx shadcn@latest add @pixoui/icons-ai-tools-and-ops
+    npx shadcn@latest add @pixoui/icons-developer
+    npx shadcn@latest add @pixoui/icons-layout-and-navigation
+    npx shadcn@latest add @pixoui/icons-editing
+    npx shadcn@latest add @pixoui/icons-media
+    npx shadcn@latest add @pixoui/icons-files
+    npx shadcn@latest add @pixoui/icons-time-and-status
+    npx shadcn@latest add @pixoui/icons-commerce
+    npx shadcn@latest add @pixoui/icons-ui
+    npx shadcn@latest add @pixoui/icons-places-and-devices
+    npx shadcn@latest add @pixoui/icons-people
+    npx shadcn@latest add @pixoui/icons-messages
+    npx shadcn@latest add @pixoui/icons-data
+    npx shadcn@latest add @pixoui/icons-objects
+    npx shadcn@latest add @pixoui/icons-security
+    npx shadcn@latest add @pixoui/icons-food
+    npx shadcn@latest add @pixoui/icons-home
+    npx shadcn@latest add @pixoui/icons-sport
+    npx shadcn@latest add @pixoui/icons-health
+    npx shadcn@latest add @pixoui/icons-animals
+    npx shadcn@latest add @pixoui/icons-tools
+    npx shadcn@latest add @pixoui/icons-brands

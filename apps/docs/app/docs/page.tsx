@@ -27,7 +27,7 @@ export default function DocsOverviewPage() {
             {
               href: "/docs/icons",
               title: "Icons",
-              text: "120 original line icons, most with subtle hover motion.",
+              text: "1,709 icons — 1,490 animated, 163 brand logos and 56 PixoUI originals, with hover motion.",
             },
           ].map((card) => (
             <Link

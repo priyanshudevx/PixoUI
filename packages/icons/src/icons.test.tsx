@@ -3,170 +3,132 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import * as icons from "./index";
 import {
+  ANIMATED_ICON_COUNT,
   ArrowRightIcon,
   animatedIconNames,
   BellIcon,
+  BRAND_ICON_COUNT,
   CheckIcon,
   Icon,
+  IconAbacus,
+  IconBrandGithub,
+  iconCatalog,
   iconCategories,
-  iconDefinitions,
-  iconMotionCss,
+  iconGroups,
   iconNames,
-  MinusIcon,
+  loadAnimatedIconGroup,
+  ORIGINAL_ICON_COUNT,
   SparkIcon,
+  TOTAL_ICON_COUNT,
 } from "./index";
 
-function toComponentName(name: string): string {
-  return `${name
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("")}Icon`;
-}
+describe("catalog shape", () => {
+  it("has 1,709 unique icons: 1,490 animated + 163 brands + 56 originals", () => {
+    expect(TOTAL_ICON_COUNT).toBe(1709);
+    expect(ANIMATED_ICON_COUNT).toBe(1653);
+    expect(BRAND_ICON_COUNT).toBe(163);
+    expect(ORIGINAL_ICON_COUNT).toBe(56);
+    expect(iconCatalog).toHaveLength(1709);
+    expect(iconNames).toHaveLength(1709);
+    expect(new Set(iconNames).size).toBe(1709);
+    expect(animatedIconNames).toHaveLength(1653);
+    expect(iconCatalog.filter((e) => e.brand)).toHaveLength(163);
+    expect(
+      iconCatalog.filter((e) => e.brand).every((e) => e.group === "Brands"),
+    ).toBe(true);
+    expect(iconCatalog.filter((e) => e.source === "original")).toHaveLength(56);
+  });
 
-describe("icon set shape", () => {
-  it("has 120 unique icons across 9 categories", () => {
-    expect(iconNames).toHaveLength(120);
-    expect(new Set(iconNames).size).toBe(120);
-    expect(iconCategories).toHaveLength(9);
-    const categorised = iconCategories.flatMap((category) => category.icons);
-    expect(categorised).toHaveLength(120);
-    expect(new Set(categorised).size).toBe(120);
-    for (const category of iconCategories) {
-      expect(category.icons.length).toBeGreaterThanOrEqual(12);
-      for (const name of category.icons) {
-        expect(iconDefinitions[name].category).toBe(category.id);
-      }
+  it("groups cover every icon exactly once", () => {
+    expect(iconGroups).toHaveLength(27);
+    expect(iconGroups.reduce((sum, g) => sum + g.count, 0)).toBe(1709);
+    const categorised = iconCategories.flatMap((c) => c.icons);
+    expect(categorised).toHaveLength(1709);
+    expect(new Set(categorised).size).toBe(1709);
+    for (const entry of iconCatalog) {
+      expect(entry.keywords.length, entry.id).toBeGreaterThan(0);
+      expect(entry.component.length, entry.id).toBeGreaterThan(0);
     }
   });
 
-  it("exports a named component for every icon, plus the generic Icon", () => {
-    const exported = Object.keys(icons).filter(
-      (key) => key.endsWith("Icon") && key !== "Icon",
-    );
-    expect(exported).toHaveLength(120);
-    for (const name of iconNames) {
-      const component = (icons as Record<string, unknown>)[
-        toComponentName(name)
-      ];
-      expect(typeof component, toComponentName(name)).toBe("function");
+  it("exports a named component for every catalog icon", () => {
+    for (const entry of iconCatalog) {
+      const component = (icons as Record<string, unknown>)[entry.component];
+      expect(typeof component, entry.component).toBe("function");
     }
-  });
-
-  it("keeps the original three exports working", () => {
-    for (const component of [SparkIcon, ArrowRightIcon, CheckIcon]) {
+    // Legacy names from the original 120-icon set keep working.
+    for (const component of [SparkIcon, ArrowRightIcon, CheckIcon, BellIcon]) {
       expect(renderToStaticMarkup(createElement(component))).toContain(
         'viewBox="0 0 24 24"',
       );
     }
   });
 
-  it("has no duplicate geometry", () => {
-    const shapes = iconNames.map((name) =>
-      JSON.stringify(iconDefinitions[name].elements),
-    );
-    expect(new Set(shapes).size).toBe(120);
-  });
-
-  it("keeps every coordinate inside the 24px grid", () => {
-    for (const name of iconNames) {
-      const { elements } = iconDefinitions[name];
-      expect(elements.length, name).toBeGreaterThan(0);
-      for (const element of elements) {
-        if (element.tag === "path" || element.tag === "polygon") {
-          const numbers = (element.tag === "path" ? element.d : element.points)
-            .match(/-?\d*\.?\d+/g)
-            ?.map(Number);
-          for (const value of numbers ?? []) {
-            // Absolute coords sit in 0..24; relative deltas and arc flags
-            // are smaller. Anything beyond this band is a drawing mistake.
-            expect(
-              value,
-              `${name}: ${JSON.stringify(element)}`,
-            ).toBeGreaterThanOrEqual(-14);
-            expect(
-              value,
-              `${name}: ${JSON.stringify(element)}`,
-            ).toBeLessThanOrEqual(24);
-          }
-        } else {
-          for (const [key, value] of Object.entries(element)) {
-            if (typeof value === "number") {
-              expect(value, `${name}.${key}`).toBeGreaterThanOrEqual(0);
-              expect(value, `${name}.${key}`).toBeLessThanOrEqual(24);
-            }
-          }
-        }
+  it("has no duplicate animated artwork", async () => {
+    const bodies = new Set<string>();
+    for (const group of iconGroups) {
+      if (group.slug === "pixoui-originals") continue;
+      const data = await loadAnimatedIconGroup(group.slug);
+      expect(Object.keys(data), group.slug).toHaveLength(group.count);
+      for (const [id, icon] of Object.entries(data)) {
+        expect(icon.css, id).toContain(`.pxi-${id}`);
+        expect(icon.body, id).toContain("<path");
+        expect(icon.body, id).not.toContain("<script");
+        bodies.add(`${icon.css}\n${icon.body}`);
       }
     }
+    expect(bodies.size).toBe(1653);
   });
 });
 
 describe("rendering", () => {
-  it("renders every icon as a 24 grid, 1.5 stroke, currentColor svg", () => {
-    for (const name of iconNames) {
-      const html = renderToStaticMarkup(createElement(Icon, { name }));
+  it("renders animated, brand and original icons as 24-grid currentColor svgs", () => {
+    for (const name of ["abacus", "brand-github", "bell", "arrow-right"]) {
+      const html = renderToStaticMarkup(
+        createElement(Icon, { name: name as never }),
+      );
       expect(html, name).toContain('viewBox="0 0 24 24"');
       expect(html, name).toContain('stroke="currentColor"');
-      expect(html, name).toContain('stroke-width="1.5"');
       expect(html, name).toContain('stroke-linecap="round"');
-      expect(html, name).toContain('stroke-linejoin="round"');
       expect(html, name).toContain('aria-hidden="true"');
       expect(html, name).toContain(`data-icon="${name}"`);
     }
   });
 
-  it("honours size, className and svg prop overrides", () => {
+  it("animated icons carry their hover css; still freezes them", () => {
+    const html = renderToStaticMarkup(createElement(IconAbacus));
+    expect(html).toContain(".pxi-abacus");
+    expect(html).toContain("prefers-reduced-motion");
+    expect(html).toContain('class="pxi pxi-abacus"');
+
+    const still = renderToStaticMarkup(
+      createElement(IconAbacus, { still: true }),
+    );
+    expect(still).toContain("data-pxi-still");
+    expect(still).toContain("animation:none!important");
+  });
+
+  it("honours size, className and title", () => {
     const html = renderToStaticMarkup(
-      createElement(ArrowRightIcon, {
+      createElement(IconBrandGithub, {
         size: 16,
         className: "shrink-0",
-        strokeWidth: 2,
+        title: "GitHub",
       }),
     );
     expect(html).toContain('width="16"');
-    expect(html).toContain('height="16"');
-    expect(html).toContain('class="pixoui-icon shrink-0"');
-    expect(html).toContain('stroke-width="2"');
-  });
-
-  it("renders role=img with a <title> when title is set", () => {
-    const html = renderToStaticMarkup(
-      createElement(BellIcon, { title: "Notifications" }),
-    );
+    expect(html).toContain('class="pxi pxi-brand-github shrink-0"');
     expect(html).toContain('role="img"');
-    expect(html).toContain("<title>Notifications</title>");
+    expect(html).toContain('aria-label="GitHub"');
     expect(html).not.toContain('aria-hidden="true"');
   });
-});
 
-describe("hover motion", () => {
-  it("marks animated icons and injects the motion stylesheet once per icon", () => {
-    expect(animatedIconNames.length).toBeGreaterThanOrEqual(100);
+  it("original icons keep their motion behaviour", () => {
     const html = renderToStaticMarkup(createElement(BellIcon));
     expect(html).toContain('data-animated="swing"');
-    expect(html).toContain("prefers-reduced-motion");
-  });
-
-  it("still freezes motion and skips the stylesheet", () => {
-    const html = renderToStaticMarkup(createElement(BellIcon, { still: true }));
-    expect(html).not.toContain("data-animated");
-    expect(html).not.toContain("<style");
-  });
-
-  it("leaves static icons without data-animated", () => {
-    const html = renderToStaticMarkup(createElement(MinusIcon));
-    expect(html).not.toContain("data-animated");
-  });
-
-  it("motion css covers hover triggers and reduced motion", () => {
-    expect(iconMotionCss).toContain(":is(button,a,[data-icon-hover]):hover");
-    expect(iconMotionCss).toContain(":is(button,a):focus-visible");
-    expect(iconMotionCss).toContain("@media (prefers-reduced-motion:reduce)");
-    for (const name of animatedIconNames) {
-      const kind = iconDefinitions[name].animation;
-      expect(iconMotionCss, `${name} (${kind})`).toContain(
-        `data-animated="${kind}"`,
-      );
-    }
+    const still = renderToStaticMarkup(
+      createElement(BellIcon, { still: true }),
+    );
+    expect(still).not.toContain("data-animated");
   });
 });

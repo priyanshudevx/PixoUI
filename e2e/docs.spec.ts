@@ -164,6 +164,39 @@ test.describe("representative component pages", () => {
   }
 });
 
+test.describe("icons", () => {
+  test("/docs/icons shows the catalog count, search filters, and the Brands group shows the brand note", async ({
+    page,
+  }) => {
+    await gotoStable(page, "/docs/icons");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Icon library" }),
+    ).toBeVisible();
+    await expect(page.getByText(/1,709 icons/).first()).toBeVisible();
+    await expect(page.getByText(/1,490 animated/).first()).toBeVisible();
+    await expect(page.getByText(/163 brand logos/).first()).toBeVisible();
+    await expect(page.getByText(/56 PixoUI originals/).first()).toBeVisible();
+    await expect(page.getByText(/Showing 96 of 1,709 icons/)).toBeVisible();
+
+    await page.getByLabel("Search icons").fill("abacus");
+    await expect(
+      page.getByRole("button", { name: "Copy import for Abacus" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Copy SVG for Abacus" }),
+    ).toBeVisible();
+    await expect(page.getByText(/Showing \d+ of \d+ icons/)).toBeVisible();
+
+    await page.getByLabel("Search icons").fill("");
+    await page.getByLabel("Icon group").selectOption({ label: "Brands (163)" });
+    await expect(
+      page.getByText(/Brand logos are not covered by the MIT license/).first(),
+    ).toBeVisible();
+    await expect(page.getByText(/Showing 96 of 163 icons/)).toBeVisible();
+    await expect(page.getByText(/Brands · Brand logo/).first()).toBeVisible();
+  });
+});
+
 test.describe("interactions", () => {
   test("theme and style switch flip the root attributes", async ({ page }) => {
     await gotoStable(page, "/docs/components/button");

@@ -1136,6 +1136,388 @@
           "target": "components/pixoui/agent-handoff.tsx"
         }
       ]
+    },
+    {
+      "name": "icons-runtime",
+      "type": "registry:lib",
+      "title": "Icons runtime",
+      "description": "Shared runtime and license notice for the animated icon groups. Animated icons by PixilUI, MIT; brand logos are trademarks of their owners and are not covered by that license.",
+      "files": [
+        {
+          "path": "packages/icons/src/generated/runtime.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/runtime.tsx"
+        },
+        {
+          "path": "packages/icons/LICENSE",
+          "type": "registry:file",
+          "target": "components/pixoui/icons/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "icons-everyday",
+      "type": "registry:ui",
+      "title": "Icons: Everyday",
+      "description": "81 animated everyday icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/everyday.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/everyday.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-ai-jobs",
+      "type": "registry:ui",
+      "title": "Icons: AI jobs",
+      "description": "19 animated ai jobs icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/ai-jobs.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/ai-jobs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-ai-actions",
+      "type": "registry:ui",
+      "title": "Icons: AI actions",
+      "description": "12 animated ai actions icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/ai-actions.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/ai-actions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-ai-tools-and-ops",
+      "type": "registry:ui",
+      "title": "Icons: AI tools and ops",
+      "description": "20 animated ai tools and ops icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/ai-tools-and-ops.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/ai-tools-and-ops.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-editing",
+      "type": "registry:ui",
+      "title": "Icons: Editing",
+      "description": "85 animated editing icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/editing.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/editing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-commerce",
+      "type": "registry:ui",
+      "title": "Icons: Commerce",
+      "description": "63 animated commerce icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/commerce.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/commerce.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-layout-and-navigation",
+      "type": "registry:ui",
+      "title": "Icons: Layout and navigation",
+      "description": "123 animated layout and navigation icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/layout-and-navigation.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/layout-and-navigation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-time-and-status",
+      "type": "registry:ui",
+      "title": "Icons: Time and status",
+      "description": "65 animated time and status icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/time-and-status.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/time-and-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-data",
+      "type": "registry:ui",
+      "title": "Icons: Data",
+      "description": "45 animated data icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/data.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/data.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-media",
+      "type": "registry:ui",
+      "title": "Icons: Media",
+      "description": "76 animated media icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/media.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/media.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-ai",
+      "type": "registry:ui",
+      "title": "Icons: AI",
+      "description": "285 animated ai icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/ai.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/ai.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-developer",
+      "type": "registry:ui",
+      "title": "Icons: Developer",
+      "description": "184 animated developer icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/developer.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/developer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-files",
+      "type": "registry:ui",
+      "title": "Icons: Files",
+      "description": "75 animated files icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/files.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/files.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-messages",
+      "type": "registry:ui",
+      "title": "Icons: Messages",
+      "description": "50 animated messages icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/messages.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/messages.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-people",
+      "type": "registry:ui",
+      "title": "Icons: People",
+      "description": "52 animated people icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/people.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/people.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-places-and-devices",
+      "type": "registry:ui",
+      "title": "Icons: Places and devices",
+      "description": "57 animated places and devices icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/places-and-devices.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/places-and-devices.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-security",
+      "type": "registry:ui",
+      "title": "Icons: Security",
+      "description": "25 animated security icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/security.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/security.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-objects",
+      "type": "registry:ui",
+      "title": "Icons: Objects",
+      "description": "32 animated objects icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/objects.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/objects.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-home",
+      "type": "registry:ui",
+      "title": "Icons: Home",
+      "description": "17 animated home icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/home.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/home.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-food",
+      "type": "registry:ui",
+      "title": "Icons: Food",
+      "description": "21 animated food icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/food.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/food.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-health",
+      "type": "registry:ui",
+      "title": "Icons: Health",
+      "description": "13 animated health icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/health.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/health.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-sport",
+      "type": "registry:ui",
+      "title": "Icons: Sport",
+      "description": "14 animated sport icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/sport.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/sport.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-animals",
+      "type": "registry:ui",
+      "title": "Icons: Animals",
+      "description": "8 animated animals icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/animals.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/animals.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-tools",
+      "type": "registry:ui",
+      "title": "Icons: Tools",
+      "description": "8 animated tools icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/tools.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/tools.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-brands",
+      "type": "registry:ui",
+      "title": "Icons: Brands",
+      "description": "163 animated brand logos. Logos are trademarks of their owners and are not covered by the MIT license that covers the icon motion/code; check each company's brand rules before use. Animated icons by PixilUI, MIT (motion/code).",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/brands.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/brands.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-ui",
+      "type": "registry:ui",
+      "title": "Icons: UI",
+      "description": "60 animated ui icons (named React components, hover/state motion, still prop). Animated icons by PixilUI, MIT; keep the license notice with the files.",
+      "registryDependencies": ["icons-runtime"],
+      "files": [
+        {
+          "path": "packages/icons/src/generated/ui.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icons/ui.tsx"
+        }
+      ]
     }
   ]
 }

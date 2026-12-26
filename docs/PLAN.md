@@ -43,15 +43,20 @@ is an original implementation with its own naming, copy, icons and code.
      agent handoff — 12/12 as original designs, with stories, tests,
      a docs agent-run scene and registry entries. That completes the
      63-component inventory: AI 27/27, core kit 36/36.
-  5. Icons (done, first batch): 120 original line icons across 9
-     categories (arrows 16, actions 18, files 12, media 12,
-     communication 12, layout 14, status 12, AI/agent 12,
-     commerce/misc 12), 24 grid / 1.5 stroke, data-driven definitions
-     with named exports and a name-lookup `Icon`; 112 carry hover
-     motion (reduced-motion safe), 8 are static. More categories can
-     follow the same pattern.
-  6. Registry build + clean-app install test (done): 65 items
-     (foundation, utils, 63 components) generated to
+  5. Icons (done): 1,709 icons in the catalog — 1,490 animated icons
+     and 163 brand logos from the upstream MIT animated icon pack
+     (animated icons by PixilUI, MIT; brand logos are trademarks of
+     their owners, not MIT-covered, kept in their own Brands group
+     with that note; license in packages/icons/LICENSE, notices in
+     packages/icons/THIRD-PARTY-NOTICES.md) plus 56 PixoUI originals
+     (the other 64 of the first 120 original icons overlapped animated
+     names and now resolve to the animated version; legacy XIcon names
+     keep working). Generated per-group chunks
+     (scripts/generate-icons.mjs), named tree-shakeable components,
+     generic `Icon` lookup, and catalog/runtime subpaths for lazy
+     per-group loading in docs/Storybook grids.
+  6. Registry build + clean-app install test (done): 92 items
+     (foundation, utils, 63 components, icons runtime + 26 icon groups) generated to
      `apps/docs/public/r/` by `pnpm registry:build`; verified by
      installing foundation, button, chat-composer and approval-card
      into a clean Next.js app via the shadcn CLI (`@pixoui`

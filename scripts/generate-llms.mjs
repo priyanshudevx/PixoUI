@@ -56,7 +56,7 @@ for (const component of components) {
 const lines = [
   "# PixoUI",
   "",
-  "> An original, token-driven design system for AI products: a 36-item core kit plus 27 AI components (63 total) and 120 line icons, on one CSS-variable foundation with light/dark themes and lively/quiet styles. Components install as source through a shadcn-compatible registry.",
+  "> An original, token-driven design system for AI products: a 36-item core kit plus 27 AI components (63 total) and 1,709 icons (1,490 animated, 163 brand logos, 56 PixoUI originals), on one CSS-variable foundation with light/dark themes and lively/quiet styles. Components install as source through a shadcn-compatible registry.",
   "",
   "Paths below are relative to the docs host. The host is a placeholder until the docs site is deployed; prepend the origin serving this file (for example https://<docs-host>) to make absolute URLs. The registry JSON is served from the same origin at /r/<name>.json.",
   "",
@@ -76,7 +76,7 @@ const lines = [
   "- [Overview](/docs): getting started and the full component index.",
   "- [Installation](/docs/installation): registry setup, foundation install and the verified clean-app flow.",
   "- [Foundation](/docs/foundation): colour roles, type scale, radii, shadows, spacing and motion tokens.",
-  "- [Icons](/docs/icons): the 120-icon library with search.",
+  "- [Icons](/docs/icons): the 1,709-icon library with search, category filter and copy actions. Animated icons by PixilUI, MIT; brand logos are trademarks of their owners and are not covered by that license.",
   "",
 ];
 
@@ -89,6 +89,44 @@ for (const group of categories) {
   }
   lines.push("");
 }
+
+lines.push(
+  "## Icons",
+  "",
+  "1,709 icons: 1,490 animated icons (CSS-only hover/state motion, still prop, reduced-motion safe), 163 brand logos (trademarks of their owners, not MIT-covered; check brand rules before use) and 56 PixoUI originals. Animated icons by PixilUI, MIT; keep the license notice with copied files. Named React components tree-shake to one icon (for example IconAbacus); each animated group also installs as source through the registry:",
+  "",
+);
+for (const slug of [
+  "everyday",
+  "ai",
+  "ai-actions",
+  "ai-jobs",
+  "ai-tools-and-ops",
+  "developer",
+  "layout-and-navigation",
+  "editing",
+  "media",
+  "files",
+  "time-and-status",
+  "commerce",
+  "ui",
+  "places-and-devices",
+  "people",
+  "messages",
+  "data",
+  "objects",
+  "security",
+  "food",
+  "home",
+  "sport",
+  "health",
+  "animals",
+  "tools",
+  "brands",
+]) {
+  lines.push(`    npx shadcn@latest add @pixoui/icons-${slug}`);
+}
+lines.push("");
 
 writeFileSync(outPath, `${lines.join("\n").trimEnd()}\n`);
 console.log(
