@@ -3,15 +3,22 @@
 import { ArrowRightIcon, CheckIcon, SparkIcon } from "@pixoui/icons";
 import {
   ActionButton,
+  AgentAvatar,
+  AgentStatus,
+  AIField,
   Alert,
+  ApprovalCard,
   Avatar,
   AvatarGroup,
   Badge,
   Banner,
   Button,
   ButtonGroup,
+  ChatComposer,
   CheckboxRow,
   ChipGroup,
+  ClarifyingQuestion,
+  CodeBlock,
   ConfirmButton,
   CopyButton,
   DataTable,
@@ -45,9 +52,11 @@ import {
   KeyValueList,
   ListRow,
   Meter,
+  PermissionRequest,
   Popover,
   PopoverContent,
   PopoverTrigger,
+  PromptInput,
   RadioGroup,
   SearchField,
   SecretField,
@@ -55,14 +64,20 @@ import {
   SignInButtons,
   SplitButton,
   StatusDot,
+  StepList,
+  StreamingText,
   SwitchRow,
   Tabs,
   TabsList,
   TabsPanel,
   Textarea,
+  ThinkingIndicator,
+  ThinkingState,
   ToastProvider,
+  ToolCall,
   Tooltip,
   TooltipProvider,
+  UsageMeter,
   useToast,
 } from "@pixoui/ui";
 import { useEffect, useState } from "react";
@@ -89,6 +104,11 @@ function Showcase() {
   >("rest");
   const [slug, setSlug] = useState("northloop");
   const [projectName, setProjectName] = useState("Northloop");
+  const [chatStatus, setChatStatus] = useState<
+    "ready" | "submitted" | "streaming" | "error"
+  >("ready");
+  const [answerKey, setAnswerKey] = useState(0);
+  const [aiLoading, setAiLoading] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -556,6 +576,144 @@ function Showcase() {
             </p>
           </TabsPanel>
         </Tabs>
+      </section>
+
+      <section className="flex flex-col gap-4 rounded-[var(--pixoui-radius-panel)] bg-[var(--pixoui-surface)] p-[var(--pixoui-card-padding)] shadow-[var(--pixoui-shadow-resting)]">
+        <h2 className="text-[length:var(--pixoui-text-title)] leading-[var(--pixoui-leading-title)] font-[var(--pixoui-weight-medium)]">
+          AI components
+        </h2>
+        <div className="flex items-center gap-3">
+          <AgentAvatar name="Northloop agent" state="working" />
+          <AgentStatus
+            state="working"
+            label="Working on your request"
+            elapsedSeconds={12}
+          />
+          <span className="ml-auto">
+            <ThinkingIndicator
+              labels={["Reading files", "Planning", "Writing"]}
+            />
+          </span>
+        </div>
+        <ThinkingState
+          status="streaming"
+          words="Checking the workspace"
+          elapsedSeconds={8}
+        >
+          <StepList
+            steps={[
+              { id: "s1", title: "Read the project files", status: "done" },
+              {
+                id: "s2",
+                title: "Draft the change",
+                status: "active",
+                detail: "Two files touched so far.",
+              },
+              { id: "s3", title: "Run the checks", status: "pending" },
+            ]}
+          />
+        </ThinkingState>
+        <ToolCall
+          name="search_files"
+          functionName="grep"
+          status="success"
+          durationMs={420}
+          args={{
+            query: "export function Button",
+            api_key: "sk-demo-not-real",
+          }}
+          result={{ matches: 3, files: ["button.tsx", "index.ts"] }}
+          defaultOpen={false}
+        />
+        <StreamingText
+          key={answerKey}
+          writeIn
+          text="Here is the summary you asked for. The button family, input states and overlays are in place, and the AI components now sit on the same token layer."
+        />
+        <ApprovalCard
+          title="Apply these changes?"
+          topic="Workspace update"
+          reason="The agent wants to write to two files."
+          changes={[
+            { label: "Update the landing headline", status: "pending" },
+            { label: "Add a settings section", status: "pending" },
+          ]}
+          onApprove={() =>
+            success("Approved", { description: "The agent can continue." })
+          }
+          onDeny={() =>
+            success("Denied", { description: "Nothing was changed." })
+          }
+        />
+        <ChatComposer
+          status={chatStatus}
+          placeholder="Ask the agent…"
+          modelSlot={<Badge tone="neutral">Model · Balanced</Badge>}
+          effort={2}
+          onSubmit={() => {
+            setChatStatus("streaming");
+            setAnswerKey((key) => key + 1);
+            window.setTimeout(() => setChatStatus("ready"), 2400);
+          }}
+          onStop={() => setChatStatus("ready")}
+        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <PromptInput
+            placeholder="Try a prompt…"
+            suggestions={["Summarise this page", "Draft a release note"]}
+            onSubmit={(text) => success("Prompt sent", { description: text })}
+          />
+          <AIField
+            placeholder="Headline idea"
+            loading={aiLoading}
+            onGenerate={() => {
+              setAiLoading(true);
+              window.setTimeout(() => setAiLoading(false), 1600);
+            }}
+          />
+        </div>
+        <ClarifyingQuestion
+          question="Which tone should the reply use?"
+          variant="chips"
+          allowOther
+          options={[
+            { value: "warm", label: "Warm" },
+            { value: "direct", label: "Direct" },
+            { value: "playful", label: "Playful" },
+          ]}
+          onSubmit={(value) => success("Tone picked", { description: value })}
+          onSkip={() =>
+            success("Skipped", { description: "The agent will decide." })
+          }
+        />
+        <PermissionRequest
+          title="Allow network access?"
+          description="The agent wants to fetch the public changelog."
+          scopes={["Read public pages", "No sign-in"]}
+          riskLevel="low"
+          onDecision={(decision) =>
+            success("Permission", { description: decision })
+          }
+        />
+        <CodeBlock
+          filename="example.tsx"
+          language="tsx"
+          lineNumbers
+          code={
+            "export function Hello() {\n  return <p>Hello from PixoUI</p>;\n}"
+          }
+        />
+        <UsageMeter
+          label="Monthly usage"
+          used={12400}
+          limit={20000}
+          unit="tokens"
+          cost="$3.10"
+          breakdown={[
+            { label: "Chat", value: 8200 },
+            { label: "Tools", value: 4200 },
+          ]}
+        />
       </section>
 
       <section className="flex flex-col gap-4 rounded-[var(--pixoui-radius-panel)] bg-[var(--pixoui-surface)] p-[var(--pixoui-card-padding)] shadow-[var(--pixoui-shadow-resting)]">

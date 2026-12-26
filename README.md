@@ -7,12 +7,14 @@ flat, outlined) — switched from a single token layer.
 
 ## Status
 
-Phase 3 batch 2: the full 36-item core kit is built — Button family,
-Input/Field and the rest of the text fields, selects/toggles, alerts,
-status/display, overlays (dropdown, tabs, tooltip, dialog, drawer,
-popover) and a sortable/selectable DataTable — on hardened foundation
-tokens, with Storybook stories, Vitest tests, a docs showcase and
-registry entries for every component. AI components are next (batch 3).
+Phase 3 batch 3: the full 36-item core kit plus the 15 free AI
+components are built — chat composer, prompt input, AI field, thinking
+state/indicator, streaming text, tool call, code block, approval card,
+clarifying question, permission request, agent status/avatar, step list
+and usage meter — on hardened foundation tokens, with Storybook
+stories, Vitest tests, a docs showcase (including a mini chat scene)
+and registry entries for every component. The 12 larger pro AI pieces
+are next (batch 4), as original designs.
 See [docs/PLAN.md](docs/PLAN.md) for phases and what is pending.
 
 ## Stack

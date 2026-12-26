@@ -28,9 +28,18 @@ is an original implementation with its own naming, copy, icons and code.
      wired to it, onMenuClick kept as fallback), Tabs, Tooltip, Dialog,
      Drawer, Popover — plus DataTable with sorting, selection and
      pagination. Stories and tests cover the batch.
-  3. AI components: chat composer, prompt input, thinking/streaming,
-     tool call, code block, approval/permission, agent status, step list,
-     usage meter.
+  3. AI components, free set (done): ChatComposer (status-driven
+     send/stop/queue, tray slots, attachments, effort), PromptInput,
+     AIField, ThinkingState/ThinkingIndicator, StreamingText with hook,
+     ToolCall with secret masking, CodeBlock, ApprovalCard
+     (hold-to-approve, change list, receipt fold), ClarifyingQuestion,
+     PermissionRequest + stack, AgentStatus/AgentAvatar, StepList and
+     UsageMeter — 15/15, with stories, tests, a docs chat scene and
+     registry entries. The 12 larger "pro" AI pieces from the inventory
+     (chat card, chain of thought, context window/compaction, terminal
+     output, inline diff, file edits, agent plan, background runs, agent
+     steering, run controls, agent handoff) are Batch 4, built as
+     original designs.
   4. Icons: first 100–200 original core icons, then category by category.
   5. Docs pages per component + full registry build + clean-app install
      test; llms.txt / MCP last.
@@ -43,9 +52,9 @@ is an original implementation with its own naming, copy, icons and code.
 models/context, tool calls/code, agent runs, human-in-the-loop) and a
 36-item core kit. Core kit status: 36/36 built (buttons 8, text fields 6,
 selects/toggles 5, alerts 3, status/progress 4, data display 5,
-dropdown/tabs/tooltip/data-table/foundation 5). AI components are
-Batch 3. Animated icons are a separate large set, built original in
-batches.
+dropdown/tabs/tooltip/data-table/foundation 5). AI status: free set
+15/15 built in Batch 3; the 12 pro pieces are Batch 4. Animated icons
+are a separate large set, built original in batches.
 
 ## Definition of done (per component)
 
@@ -58,6 +67,6 @@ registry entry, and a visual check before it is called done.
 - Playwright visual tests and axe accessibility runs — not set up yet.
 - Registry hosting URL and consumer `components.json` namespace
   (`@pixoui`) — skeleton only until docs hosting is decided.
-- AI component detail verification before Batch 3 (core kit detail was
-  partly unverified and built as original design).
+- Pro AI piece detail is unverified (public previews only); Batch 4
+  builds them as original designs from the inventory structure.
 - Product name review before any public launch.

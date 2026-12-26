@@ -620,6 +620,242 @@
           "target": "components/pixoui/data-table.tsx"
         }
       ]
+    },
+    {
+      "name": "chat-composer",
+      "type": "registry:ui",
+      "title": "Chat composer",
+      "description": "Agent chat input with tray slots, attachments, effort and send/stop/queue states.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "icon-button"],
+      "files": [
+        {
+          "path": "packages/ui/src/chat-composer.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/chat-composer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt input",
+      "description": "Compact prompt field with suggestion chips.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "chip", "icon-button"],
+      "files": [
+        {
+          "path": "packages/ui/src/prompt-input.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/prompt-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-field",
+      "type": "registry:ui",
+      "title": "AI field",
+      "description": "Text field with a generate action and loading shimmer.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "button"],
+      "files": [
+        {
+          "path": "packages/ui/src/ai-field.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/ai-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "thinking-state",
+      "type": "registry:ui",
+      "title": "Thinking state",
+      "description": "One-line agent activity row with elapsed timer and expandable steps.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/thinking-state.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/thinking-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "thinking-indicator",
+      "type": "registry:ui",
+      "title": "Thinking indicator",
+      "description": "Dots/orb working indicator with rotating labels.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/thinking-indicator.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/thinking-indicator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:ui",
+      "title": "Streaming text",
+      "description": "Steady-pace answer reveal with soft leading edge and streaming hook.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/streaming-text.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/streaming-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool call",
+      "description": "Collapsible tool invocation with masked secrets and JSON args/result.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "badge", "button", "copy-button"],
+      "files": [
+        {
+          "path": "packages/ui/src/tool-call.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/tool-call.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code panel with header, line numbers and copy.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "copy-button"],
+      "files": [
+        {
+          "path": "packages/ui/src/code-block.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "approval-card",
+      "type": "registry:ui",
+      "title": "Approval card",
+      "description": "Hold-to-approve gate with change list and receipt fold.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "button", "confirm-button"],
+      "files": [
+        {
+          "path": "packages/ui/src/approval-card.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/approval-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "clarifying-question",
+      "type": "registry:ui",
+      "title": "Clarifying question",
+      "description": "Option picker with free-text other, submit and skip.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "foundation",
+        "button",
+        "chip-group",
+        "input",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/clarifying-question.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/clarifying-question.tsx"
+        }
+      ]
+    },
+    {
+      "name": "permission-request",
+      "type": "registry:ui",
+      "title": "Permission request",
+      "description": "Stacked access requests with risk level and allow/deny decisions.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "badge", "button"],
+      "files": [
+        {
+          "path": "packages/ui/src/permission-request.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/permission-request.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-status",
+      "type": "registry:ui",
+      "title": "Agent status",
+      "description": "Agent state label with elapsed timer.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "status-dot"],
+      "files": [
+        {
+          "path": "packages/ui/src/agent-status.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/agent-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-avatar",
+      "type": "registry:ui",
+      "title": "Agent avatar",
+      "description": "Agent identity avatar with status ring.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "foundation",
+        "agent-status",
+        "avatar",
+        "status-dot"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/agent-avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/agent-avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-list",
+      "type": "registry:ui",
+      "title": "Step list",
+      "description": "Run steps with status, connector line and expandable detail.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "button", "meter"],
+      "files": [
+        {
+          "path": "packages/ui/src/step-list.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/step-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "type": "registry:ui",
+      "title": "Usage meter",
+      "description": "Token/cost usage with thresholds and breakdown popover.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "button", "meter", "popover"],
+      "files": [
+        {
+          "path": "packages/ui/src/usage-meter.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/usage-meter.tsx"
+        }
+      ]
     }
   ]
 }

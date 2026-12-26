@@ -3,12 +3,27 @@ export {
   type ActionButtonProps,
   type ActionButtonState,
 } from "./action-button";
+export { AgentAvatar, type AgentAvatarProps } from "./agent-avatar";
+export {
+  type AgentState,
+  AgentStatus,
+  type AgentStatusProps,
+  formatElapsed,
+} from "./agent-status";
+export { AIField, type AIFieldProps } from "./ai-field";
 export {
   Alert,
   type AlertProps,
   type AlertVariant,
   alertVariants,
 } from "./alert";
+export {
+  ApprovalCard,
+  type ApprovalCardProps,
+  type ApprovalChange,
+  type ApprovalChangeStatus,
+  type ApprovalPhase,
+} from "./approval-card";
 export {
   Avatar,
   AvatarGroup,
@@ -45,6 +60,13 @@ export {
   buttonGroupVariants,
 } from "./button-group";
 export {
+  ChatComposer,
+  type ChatComposerAttachment,
+  type ChatComposerDraft,
+  type ChatComposerProps,
+  type ChatComposerStatus,
+} from "./chat-composer";
+export {
   Checkbox,
   type CheckboxCheckedState,
   type CheckboxProps,
@@ -58,6 +80,13 @@ export {
   type ChipGroupOption,
   type ChipGroupProps,
 } from "./chip-group";
+export {
+  CLARIFYING_OTHER_VALUE,
+  type ClarifyingOption,
+  ClarifyingQuestion,
+  type ClarifyingQuestionProps,
+} from "./clarifying-question";
+export { CodeBlock, type CodeBlockProps } from "./code-block";
 export {
   ConfirmButton,
   type ConfirmButtonMode,
@@ -159,6 +188,16 @@ export { cn } from "./lib/cn";
 export { ListRow, type ListRowProps } from "./list-row";
 export { Meter, type MeterProps, type MeterTone } from "./meter";
 export {
+  type PermissionDecision,
+  PermissionRequest,
+  type PermissionRequestProps,
+  PermissionRequestStack,
+  type PermissionRequestStackProps,
+  type PermissionRiskLevel,
+  type PermissionStackPhase,
+  type PermissionStackRequest,
+} from "./permission-request";
+export {
   Popover,
   PopoverAnchor,
   PopoverClose,
@@ -167,6 +206,11 @@ export {
   PopoverPortal,
   PopoverTrigger,
 } from "./popover";
+export {
+  PromptInput,
+  type PromptInputProps,
+  type PromptSuggestionBehavior,
+} from "./prompt-input";
 export {
   RadioGroup,
   RadioGroupItem,
@@ -202,6 +246,20 @@ export {
   statusDotVariants,
 } from "./status-dot";
 export {
+  type AgentStep,
+  StepList,
+  type StepListProps,
+  type StepStatus,
+} from "./step-list";
+export {
+  type StreamingStatus,
+  StreamingText,
+  type StreamingTextProps,
+  type UseStreamingTextOptions,
+  type UseStreamingTextResult,
+  useStreamingText,
+} from "./streaming-text";
+export {
   Switch,
   type SwitchProps,
   SwitchRow,
@@ -224,6 +282,16 @@ export {
 } from "./tabs";
 export { Textarea, type TextareaProps, textareaVariants } from "./textarea";
 export {
+  ThinkingIndicator,
+  type ThinkingIndicatorProps,
+  type ThinkingIndicatorVariant,
+} from "./thinking-indicator";
+export {
+  ThinkingState,
+  type ThinkingStateProps,
+  type ThinkingStatus,
+} from "./thinking-state";
+export {
   type ToastApi,
   type ToastOptions,
   type ToastPosition,
@@ -233,6 +301,11 @@ export {
   toastVariants,
   useToast,
 } from "./toast";
+export {
+  ToolCall,
+  type ToolCallProps,
+  type ToolCallStatus,
+} from "./tool-call";
 export {
   Tooltip,
   TooltipContent,
@@ -244,3 +317,9 @@ export {
   TooltipRoot,
   TooltipTrigger,
 } from "./tooltip";
+export {
+  formatUsageValue,
+  type UsageBreakdownItem,
+  UsageMeter,
+  type UsageMeterProps,
+} from "./usage-meter";
