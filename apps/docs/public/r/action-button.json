@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-button",
+  "type": "registry:ui",
+  "title": "Action button",
+  "description": "Rest, pending, done and error states for async actions.",
+  "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+  "registryDependencies": [
+    "@pixoui/foundation",
+    "@pixoui/utils",
+    "@pixoui/button"
+  ],
+  "files": [
+    {
+      "path": "components/pixoui/action-button.tsx",
+      "type": "registry:ui",
+      "target": "components/pixoui/action-button.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Button, type ButtonProps } from \"./button\";\nimport { cn } from \"./lib/cn\";\n\nexport type ActionButtonState = \"rest\" | \"pending\" | \"done\" | \"error\";\n\n/** Original cross glyph (own drawing, currentColor). */\nfunction CrossIcon() {\n  return (\n    <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\">\n      <path\n        d=\"M6 6l12 12M18 6L6 18\"\n        stroke=\"currentColor\"\n        strokeWidth=\"2.5\"\n        strokeLinecap=\"round\"\n      />\n    </svg>\n  );\n}\n\nexport interface ActionButtonProps\n  extends Omit<ButtonProps, \"loading\" | \"loadingLabel\" | \"done\" | \"children\"> {\n  /** Current async state, owned by the consumer. */\n  state?: ActionButtonState;\n  /** Rest-state label. */\n  children: ReactNode;\n  /** Per-state label overrides. Defaults: pending \"Working…\", done \"Done\", error \"Try again\". */\n  labels?: Partial<Record<ActionButtonState, ReactNode>>;\n}\n\nexport function ActionButton({\n  state = \"rest\",\n  labels,\n  children,\n  icon,\n  variant,\n  className,\n  ...props\n}: ActionButtonProps) {\n  const label =\n    state === \"rest\"\n      ? (labels?.rest ?? children)\n      : state === \"pending\"\n        ? (labels?.pending ?? \"Working…\")\n        : state === \"done\"\n          ? (labels?.done ?? \"Done\")\n          : (labels?.error ?? \"Try again\");\n\n  return (\n    <Button\n      {...props}\n      variant={variant}\n      data-slot=\"action-button\"\n      data-state={state}\n      loading={state === \"pending\"}\n      done={state === \"done\"}\n      icon={state === \"error\" ? <CrossIcon /> : icon}\n      reserveWidth\n      className={cn(\n        state === \"error\" &&\n          (variant === \"ghost\" ||\n            variant === \"subtle\" ||\n            variant === \"secondary\") &&\n          \"text-[var(--pixoui-danger-strong)]\",\n        className,\n      )}\n    >\n      <span aria-live=\"polite\" aria-atomic=\"true\">\n        {label}\n      </span>\n    </Button>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "key-value-list",
+  "type": "registry:ui",
+  "title": "Key-value list",
+  "description": "Definition list for metadata.",
+  "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+  "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+  "files": [
+    {
+      "path": "components/pixoui/key-value-list.tsx",
+      "type": "registry:ui",
+      "target": "components/pixoui/key-value-list.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"./lib/cn\";\n\nexport interface KeyValueItem {\n  key: ReactNode;\n  value: ReactNode;\n}\n\nexport interface KeyValueListProps {\n  items: KeyValueItem[];\n  /** Hairline between rows. Defaults to true. */\n  divider?: boolean;\n  /** Key column width class. Defaults to a 10rem column. */\n  keyClassName?: string;\n  className?: string;\n}\n\n/** Definition-list style key/value rows. */\nexport function KeyValueList({\n  items,\n  divider = true,\n  keyClassName,\n  className,\n}: KeyValueListProps) {\n  return (\n    <dl\n      data-slot=\"key-value-list\"\n      className={cn(\n        \"flex w-full flex-col font-[family-name:var(--pixoui-font-sans)]\",\n        className,\n      )}\n    >\n      {items.map((item, index) => (\n        <div\n          // biome-ignore lint/suspicious/noArrayIndexKey: items are static display data, keys may be nodes\n          key={index}\n          data-slot=\"key-value-row\"\n          className={cn(\n            \"flex items-baseline gap-4 py-2\",\n            divider &&\n              index > 0 &&\n              \"border-t border-[var(--pixoui-border-subtle)]\",\n          )}\n        >\n          <dt\n            className={cn(\n              \"w-40 shrink-0 text-[length:var(--pixoui-text-caption)] leading-[var(--pixoui-leading-caption)] text-[var(--pixoui-text-muted)]\",\n              keyClassName,\n            )}\n          >\n            {item.key}\n          </dt>\n          <dd className=\"min-w-0 flex-1 text-[length:var(--pixoui-text-body)] leading-[var(--pixoui-leading-body)] text-[var(--pixoui-foreground)]\">\n            {item.value}\n          </dd>\n        </div>\n      ))}\n    </dl>\n  );\n}\n"
+    }
+  ]
+}

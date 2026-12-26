@@ -93,6 +93,7 @@ import {
   useToast,
 } from "@pixoui/ui";
 import { useEffect, useState } from "react";
+import { IconsSection } from "./icons-section";
 
 type Theme = "light" | "dark";
 type Style = "lively" | "quiet";
@@ -984,6 +985,8 @@ function Showcase() {
           getRowLabel={(row) => `Select ${row.name}`}
         />
       </section>
+
+      <IconsSection />
     </main>
   );
 }

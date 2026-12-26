@@ -7,18 +7,19 @@ flat, outlined) — switched from a single token layer.
 
 ## Status
 
-Phase 3 batch 4: all 63 planned components are built — the 36-item
-core kit plus the full 27-item AI set (chat composer, prompt input,
-AI field, thinking/streaming, tool call, code block, approval and
-permission flows, agent status/avatar, step list, usage meter, and
-the 12 larger agent pieces: chat card, chain of thought, context
-window/compaction, terminal output, inline diff, file edits, agent
-plan, background runs, agent steering, run controls and agent
-handoff) — on hardened foundation tokens, with Storybook stories,
-Vitest tests, a docs showcase (chat and agent-run scenes) and
-registry entries for every component. Next: the original icons
-batch, per-component docs pages and the registry install test.
-See [docs/PLAN.md](docs/PLAN.md) for phases and what is pending.
+All 63 planned components are built — the 36-item core kit plus the
+full 27-item AI set — on hardened foundation tokens, with Storybook
+stories, Vitest tests and a docs showcase (chat and agent-run
+scenes). Phase 4 added the first original icons batch (120 line
+icons across 9 categories, 112 with hover motion that respects
+reduced-motion) and a working shadcn-compatible registry: 65 items
+generated to `apps/docs/public/r/`, verified by installing
+foundation, button, chat-composer and approval-card into a clean
+Next.js app with the shadcn CLI and passing its production build.
+Next: per-component docs pages, Playwright/axe checks, registry
+hosting and llms.txt/MCP. See [docs/PLAN.md](docs/PLAN.md) for
+phases and what is pending, and [registry/README.md](registry/README.md)
+for consumer setup.
 
 ## Stack
 
@@ -48,8 +49,8 @@ pnpm storybook
 apps/docs         Next.js docs + live preview
 packages/tokens   foundation.css token layer (light/dark, lively/quiet)
 packages/ui       React components
-packages/icons    original SVG icon components
-registry/         shadcn-compatible registry skeleton
+packages/icons    120 original SVG icons (animated, tree-shakeable)
+registry/         shadcn registry catalog; build with pnpm registry:build
 docs/PLAN.md      phases, inventory summary, pending work
 ```
 

@@ -43,11 +43,24 @@ is an original implementation with its own naming, copy, icons and code.
      agent handoff — 12/12 as original designs, with stories, tests,
      a docs agent-run scene and registry entries. That completes the
      63-component inventory: AI 27/27, core kit 36/36.
-  5. Icons: first 100–200 original core icons, then category by category.
-  6. Docs pages per component + full registry build + clean-app install
-     test; llms.txt / MCP last.
-- **Phase 4 — Verify and ship.** Typecheck, lint, build, visual and
-  accessibility checks, batch-wise pushes with verified reports.
+  5. Icons (done, first batch): 120 original line icons across 9
+     categories (arrows 16, actions 18, files 12, media 12,
+     communication 12, layout 14, status 12, AI/agent 12,
+     commerce/misc 12), 24 grid / 1.5 stroke, data-driven definitions
+     with named exports and a name-lookup `Icon`; 112 carry hover
+     motion (reduced-motion safe), 8 are static. More categories can
+     follow the same pattern.
+  6. Registry build + clean-app install test (done): 65 items
+     (foundation, utils, 63 components) generated to
+     `apps/docs/public/r/` by `pnpm registry:build`; verified by
+     installing foundation, button, chat-composer and approval-card
+     into a clean Next.js app via the shadcn CLI (`@pixoui`
+     namespace) and passing its production build. Hosting the docs
+     app makes the registry live at `/r/<name>.json`.
+  7. Docs pages per component; llms.txt / MCP last.
+- **Phase 4 — Verify and ship (in progress).** Typecheck, lint, tests
+  and builds run per batch; Playwright visual tests and axe
+  accessibility runs still to set up.
 
 ## Inventory summary (from Phase 1)
 
@@ -69,8 +82,11 @@ registry entry, and a visual check before it is called done.
 ## Pending
 
 - Playwright visual tests and axe accessibility runs — not set up yet.
-- Registry hosting URL and consumer `components.json` namespace
-  (`@pixoui`) — skeleton only until docs hosting is decided.
+- Registry hosting: generated JSON is committed under
+  `apps/docs/public/r/`; it goes live when the docs app is deployed,
+  then consumers point `@pixoui` at `https://<docs-host>/r/{name}.json`.
+  Regenerate with `pnpm registry:build` after component changes.
+- Per-component docs pages, llms.txt and MCP — not built yet.
 - Larger AI piece detail was unverified (public previews only); Batch 4
   built them as original designs from the inventory structure.
 - Product name review before any public launch.

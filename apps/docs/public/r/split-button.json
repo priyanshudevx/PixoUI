@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-button",
+  "type": "registry:ui",
+  "title": "Split button",
+  "description": "Main action with a real dropdown menu segment.",
+  "dependencies": [
+    "@radix-ui/react-dropdown-menu",
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "@pixoui/foundation",
+    "@pixoui/utils",
+    "@pixoui/button",
+    "@pixoui/dropdown-menu",
+    "@pixoui/button-group",
+    "@pixoui/icon-button"
+  ],
+  "files": [
+    {
+      "path": "components/pixoui/split-button.tsx",
+      "type": "registry:ui",
+      "target": "components/pixoui/split-button.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Button, type ButtonProps } from \"./button\";\nimport { ButtonGroup } from \"./button-group\";\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from \"./dropdown-menu\";\nimport { IconButton } from \"./icon-button\";\nimport { cn } from \"./lib/cn\";\n\n/** Original chevron glyph (own drawing, currentColor). */\nfunction ChevronDownIcon() {\n  return (\n    <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\">\n      <path\n        d=\"M6 9.5 12 15.5 18 9.5\"\n        stroke=\"currentColor\"\n        strokeWidth=\"2\"\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n      />\n    </svg>\n  );\n}\n\nexport interface SplitButtonMenuItem {\n  label: ReactNode;\n  onSelect?: () => void;\n  disabled?: boolean;\n  destructive?: boolean;\n  /** Trailing shortcut hint, e.g. \"⌘K\". Visual only. */\n  shortcut?: ReactNode;\n  icon?: ReactNode;\n}\n\nexport interface SplitButtonProps\n  extends Omit<\n    ButtonProps,\n    \"asChild\" | \"iconEnd\" | \"onClick\" | \"children\" | \"type\"\n  > {\n  children: ReactNode;\n  /** Main action click. */\n  onClick?: ButtonProps[\"onClick\"];\n  /**\n   * Menu entries for the chevron segment. When `menuItems` (or `menu`)\n   * is given, the chevron becomes a DropdownMenu trigger and Radix owns\n   * aria-expanded / keyboard behaviour.\n   */\n  menuItems?: SplitButtonMenuItem[];\n  /**\n   * Custom menu content (DropdownMenuItem / Label / Separator / Sub…)\n   * rendered inside the dropdown panel. Rendered after `menuItems`\n   * when both are given.\n   */\n  menu?: ReactNode;\n  /** Menu alignment relative to the chevron. Default \"end\". */\n  menuAlign?: \"start\" | \"center\" | \"end\";\n  /**\n   * Chevron segment click, only when no menu is given (backward\n   * compatible placeholder behaviour). Ignored in menu mode.\n   */\n  onMenuClick?: () => void;\n  /**\n   * Whether the menu is open; reflected as aria-expanded. Only used\n   * when no menu is given — in menu mode Radix manages it.\n   */\n  menuExpanded?: boolean;\n  /** Accessible name for the chevron segment. */\n  menuLabel?: string;\n  /** Class for the outer group wrapper. */\n  groupClassName?: string;\n}\n\nexport function SplitButton({\n  children,\n  onClick,\n  menuItems,\n  menu,\n  menuAlign = \"end\",\n  onMenuClick,\n  menuExpanded = false,\n  menuLabel = \"More actions\",\n  variant = \"primary\",\n  size = \"md\",\n  block,\n  loading,\n  disabled,\n  className,\n  groupClassName,\n  icon,\n  ...props\n}: SplitButtonProps) {\n  const hasMenu = menuItems !== undefined || menu !== undefined;\n  const chevronDisabled = disabled || loading;\n\n  // In menu mode Radix injects aria-haspopup/aria-expanded/onClick via\n  // Slot; passing them here (even as undefined) would override Radix.\n  const chevron = (\n    <IconButton\n      aria-label={menuLabel}\n      {...(hasMenu\n        ? {}\n        : {\n            \"aria-haspopup\": \"menu\" as const,\n            \"aria-expanded\": menuExpanded,\n            onClick: () => onMenuClick?.(),\n          })}\n      variant={variant}\n      size={size}\n      disabled={chevronDisabled}\n    >\n      <ChevronDownIcon />\n    </IconButton>\n  );\n\n  return (\n    <ButtonGroup\n      data-slot=\"split-button\"\n      className={cn(block && \"flex w-full\", groupClassName)}\n    >\n      <Button\n        {...props}\n        variant={variant}\n        size={size}\n        icon={icon}\n        loading={loading}\n        disabled={disabled}\n        onClick={onClick}\n        className={cn(block && \"flex-1\", className)}\n      >\n        {children}\n      </Button>\n      {hasMenu ? (\n        <DropdownMenu>\n          <DropdownMenuTrigger asChild disabled={chevronDisabled}>\n            {chevron}\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align={menuAlign}>\n            {menuItems?.map((item, index) => (\n              <DropdownMenuItem\n                // biome-ignore lint/suspicious/noArrayIndexKey: menu entries are a static config list\n                key={index}\n                icon={item.icon}\n                shortcut={item.shortcut}\n                destructive={item.destructive}\n                disabled={item.disabled}\n                onSelect={() => item.onSelect?.()}\n              >\n                {item.label}\n              </DropdownMenuItem>\n            ))}\n            {menu}\n          </DropdownMenuContent>\n        </DropdownMenu>\n      ) : (\n        chevron\n      )}\n    </ButtonGroup>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-status",
+  "type": "registry:ui",
+  "title": "Agent status",
+  "description": "Agent state label with elapsed timer.",
+  "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+  "registryDependencies": [
+    "@pixoui/foundation",
+    "@pixoui/utils",
+    "@pixoui/status-dot"
+  ],
+  "files": [
+    {
+      "path": "components/pixoui/agent-status.tsx",
+      "type": "registry:ui",
+      "target": "components/pixoui/agent-status.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { cn } from \"./lib/cn\";\nimport { StatusDot, type StatusTone } from \"./status-dot\";\n\nexport type AgentState = \"idle\" | \"working\" | \"waiting\" | \"error\" | \"done\";\n\nexport interface AgentStatusProps {\n  state: AgentState;\n  /** Defaults per state: Idle / Working / Waiting / Error / Done. */\n  label?: string;\n  /**\n   * When the current run started (epoch ms or Date). While working, the\n   * elapsed clock ticks every second; the interval is cleaned up on\n   * state change and unmount.\n   */\n  startedAt?: number | Date;\n  /** Static elapsed seconds. Ignored when `startedAt` is given. */\n  elapsedSeconds?: number;\n  /** Show the elapsed clock when timing info is present. Default true. */\n  showElapsed?: boolean;\n  className?: string;\n}\n\nconst stateMeta: Record<AgentState, { tone: StatusTone; label: string }> = {\n  idle: { tone: \"neutral\", label: \"Idle\" },\n  working: { tone: \"accent\", label: \"Working\" },\n  waiting: { tone: \"warning\", label: \"Waiting\" },\n  error: { tone: \"danger\", label: \"Error\" },\n  done: { tone: \"success\", label: \"Done\" },\n};\n\n/** Seconds as `m:ss`, or `h:mm:ss` past an hour. */\nexport function formatElapsed(totalSeconds: number): string {\n  const seconds = Math.max(0, Math.floor(totalSeconds));\n  const hours = Math.floor(seconds / 3600);\n  const minutes = Math.floor((seconds % 3600) / 60);\n  const rest = seconds % 60;\n  const padded = String(rest).padStart(2, \"0\");\n  if (hours > 0)\n    return `${hours}:${String(minutes).padStart(2, \"0\")}:${padded}`;\n  return `${minutes}:${padded}`;\n}\n\n/**\n * One-line agent state with a status dot and optional elapsed clock.\n * The ticking clock is aria-hidden so role=\"status\" does not announce\n * every second; state and label changes still announce.\n */\nexport function AgentStatus({\n  state,\n  label,\n  startedAt,\n  elapsedSeconds,\n  showElapsed = true,\n  className,\n}: AgentStatusProps) {\n  const startedMs =\n    startedAt === undefined\n      ? undefined\n      : startedAt instanceof Date\n        ? startedAt.getTime()\n        : startedAt;\n  const [now, setNow] = useState(() => Date.now());\n\n  useEffect(() => {\n    if (state !== \"working\" || startedMs === undefined) return;\n    setNow(Date.now());\n    const timer = setInterval(() => setNow(Date.now()), 1000);\n    return () => clearInterval(timer);\n  }, [state, startedMs]);\n\n  const meta = stateMeta[state];\n  const elapsed =\n    startedMs !== undefined ? (now - startedMs) / 1000 : elapsedSeconds;\n  const showClock = showElapsed && elapsed !== undefined;\n\n  return (\n    <span\n      role=\"status\"\n      data-slot=\"agent-status\"\n      data-state={state}\n      className={cn(\n        \"inline-flex items-center gap-2 font-[family-name:var(--pixoui-font-sans)]\",\n        \"text-[length:var(--pixoui-text-body)] leading-[var(--pixoui-leading-body)]\",\n        \"text-[var(--pixoui-text-secondary)]\",\n        className,\n      )}\n    >\n      <StatusDot tone={meta.tone} pulse={state === \"working\"} />\n      <span\n        data-slot=\"agent-status-label\"\n        className=\"font-[var(--pixoui-weight-medium)] text-[var(--pixoui-foreground)]\"\n      >\n        {label ?? meta.label}\n      </span>\n      {showClock ? (\n        <span\n          data-slot=\"agent-status-elapsed\"\n          aria-hidden=\"true\"\n          className=\"text-[length:var(--pixoui-text-caption)] leading-[var(--pixoui-leading-caption)] tabular-nums text-[var(--pixoui-text-muted)]\"\n        >\n          {formatElapsed(elapsed)}\n        </span>\n      ) : null}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

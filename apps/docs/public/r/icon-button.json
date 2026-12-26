@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-button",
+  "type": "registry:ui",
+  "title": "Icon button",
+  "description": "Square icon-only button with a required accessible label.",
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "@pixoui/foundation",
+    "@pixoui/utils",
+    "@pixoui/button"
+  ],
+  "files": [
+    {
+      "path": "components/pixoui/icon-button.tsx",
+      "type": "registry:ui",
+      "target": "components/pixoui/icon-button.tsx",
+      "content": "\"use client\";\n\nimport { Slot } from \"@radix-ui/react-slot\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport type { ButtonHTMLAttributes, MouseEvent, ReactNode } from \"react\";\nimport { ButtonSpinner } from \"./button\";\nimport { cn } from \"./lib/cn\";\n\nconst iconButtonVariants = cva(\n  [\n    \"inline-flex shrink-0 cursor-pointer items-center justify-center select-none\",\n    \"rounded-[var(--pixoui-radius-button)]\",\n    \"transition-[background-color,color,box-shadow,transform] duration-[var(--pixoui-duration-hover-in)] ease-[var(--pixoui-ease-out)]\",\n    \"active:scale-[var(--pixoui-press-scale)] active:duration-[var(--pixoui-duration-press)]\",\n    \"focus-visible:outline-[length:var(--pixoui-focus-width)] focus-visible:outline-offset-[var(--pixoui-focus-offset)] focus-visible:outline-[var(--pixoui-focus-ring)]\",\n    \"disabled:pointer-events-none disabled:opacity-[var(--pixoui-disabled-opacity)]\",\n    \"aria-disabled:cursor-progress\",\n    \"[&_svg]:shrink-0\",\n  ],\n  {\n    variants: {\n      variant: {\n        primary:\n          \"bg-[var(--pixoui-accent)] text-[var(--pixoui-on-accent)] shadow-[var(--pixoui-shadow-control)] hover:bg-[color-mix(in_oklch,var(--pixoui-accent),black_8%)]\",\n        secondary:\n          \"bg-[var(--pixoui-surface)] text-[var(--pixoui-foreground)] shadow-[var(--pixoui-shadow-control)] hover:bg-[var(--pixoui-control-hover)]\",\n        subtle:\n          \"bg-[var(--pixoui-accent-subtle)] text-[var(--pixoui-accent-strong)] hover:bg-[color-mix(in_oklch,var(--pixoui-accent-subtle),var(--pixoui-accent)_10%)]\",\n        ghost:\n          \"bg-transparent text-[var(--pixoui-text-secondary)] hover:bg-[var(--pixoui-fill-soft)] hover:text-[var(--pixoui-foreground)]\",\n        destructive:\n          \"bg-[var(--pixoui-danger)] text-[var(--pixoui-on-danger)] shadow-[var(--pixoui-shadow-control)] hover:bg-[color-mix(in_oklch,var(--pixoui-danger),black_8%)]\",\n      },\n      size: {\n        xs: \"size-[var(--pixoui-control-xs)] [&_svg]:size-[var(--pixoui-icon-sm)]\",\n        sm: \"size-[var(--pixoui-control-sm)] [&_svg]:size-[var(--pixoui-icon-sm)]\",\n        md: \"size-[var(--pixoui-control-md)] [&_svg]:size-[var(--pixoui-icon-md)]\",\n        lg: \"size-[var(--pixoui-control-lg)] [&_svg]:size-[var(--pixoui-icon-md)]\",\n        xl: \"size-[var(--pixoui-control-xl)] [&_svg]:size-[var(--pixoui-icon-lg)]\",\n      },\n    },\n    defaultVariants: { variant: \"ghost\", size: \"md\" },\n  },\n);\n\nexport interface IconButtonProps\n  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"aria-label\">,\n    VariantProps<typeof iconButtonVariants> {\n  /** Required: icon-only buttons must have an accessible name. */\n  \"aria-label\": string;\n  asChild?: boolean;\n  /** Shows a spinner, sets aria-busy and ignores clicks (focus is kept). */\n  loading?: boolean;\n  children?: ReactNode;\n}\n\nexport function IconButton({\n  className,\n  variant,\n  size,\n  asChild = false,\n  type = \"button\",\n  loading = false,\n  disabled,\n  onClick,\n  children,\n  ...props\n}: IconButtonProps) {\n  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {\n    if (loading) {\n      event.preventDefault();\n      return;\n    }\n    onClick?.(event);\n  };\n\n  const shared = {\n    \"data-slot\": \"icon-button\",\n    \"data-loading\": loading || undefined,\n    \"aria-busy\": loading || undefined,\n    \"aria-disabled\": loading || undefined,\n    className: cn(iconButtonVariants({ variant, size }), className),\n  } as const;\n\n  if (asChild) {\n    return (\n      <Slot {...shared} onClick={handleClick} {...props}>\n        {children}\n      </Slot>\n    );\n  }\n\n  return (\n    <button\n      type={type}\n      disabled={disabled}\n      onClick={handleClick}\n      {...shared}\n      {...props}\n    >\n      {loading ? <ButtonSpinner /> : children}\n    </button>\n  );\n}\n\nexport { iconButtonVariants };\n"
+    }
+  ]
+}

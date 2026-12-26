@@ -1,0 +1,1223 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "pixoui",
+  "homepage": "https://github.com/priyanshudevx/PixoUI",
+  "items": [
+    {
+      "name": "foundation",
+      "type": "registry:style",
+      "title": "Foundation",
+      "description": "PixoUI token layer: colour roles, radii, type, shadows and motion for light/dark and lively/quiet, plus the Tailwind v4 theme mapping.",
+      "files": [
+        {
+          "path": "styles/pixoui-foundation.css",
+          "type": "registry:file",
+          "target": "styles/pixoui-foundation.css"
+        },
+        {
+          "path": "styles/pixoui-tailwind.css",
+          "type": "registry:file",
+          "target": "styles/pixoui-tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "The cn class-name helper used by every PixoUI component.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "components/pixoui/lib/cn.ts",
+          "type": "registry:lib",
+          "target": "components/pixoui/lib/cn.ts"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Primary action with variants, sizes and press feedback.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/button.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text field with label, hint, description and error states.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/input.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/input.tsx"
+        },
+        {
+          "path": "components/pixoui/field.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon button",
+      "description": "Square icon-only button with a required accessible label.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/icon-button.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/icon-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Joined buttons with shared corners and dividers.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/button-group.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split button",
+      "description": "Main action with a real dropdown menu segment.",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/button",
+        "@pixoui/dropdown-menu",
+        "@pixoui/button-group",
+        "@pixoui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/split-button.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/split-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action button",
+      "description": "Rest, pending, done and error states for async actions.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/action-button.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/action-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies text with a copied confirmation state.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/button",
+        "@pixoui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confirm-button",
+      "type": "registry:ui",
+      "title": "Confirm button",
+      "description": "Two-step or hold-to-confirm destructive action.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/confirm-button.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/confirm-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-buttons",
+      "type": "registry:ui",
+      "title": "Sign-in buttons",
+      "description": "Provider sign-in buttons with generic glyphs.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/sign-in-buttons.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/sign-in-buttons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Checked, indeterminate and disabled states with label rows.",
+      "dependencies": [
+        "@radix-ui/react-checkbox",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "Single choice from a list, with descriptions.",
+      "dependencies": [
+        "@radix-ui/react-radio-group",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Immediate on/off setting with label rows.",
+      "dependencies": [
+        "@radix-ui/react-switch",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented control",
+      "description": "Single select with arrow-key navigation.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/segmented-control.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chip-group",
+      "type": "registry:ui",
+      "title": "Chip group",
+      "description": "Multi-select toggle chips.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/chip-group.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/chip-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line text field with valid/invalid states.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "Search field",
+      "description": "Search input with clear button.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/input"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/search-field.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/search-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "secret-field",
+      "type": "registry:ui",
+      "title": "Secret field",
+      "description": "Password/API-key field with show/hide toggle.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/input"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/secret-field.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/secret-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "Click to edit text in place; Enter saves, Escape cancels.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/inline-edit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Stacked notifications with variants and actions.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Inline message with variant, action and dismiss.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "Full-width announcement bar.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/banner.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Status label with tones, dot and count forms.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "Removable, selectable tag.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/chip.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/chip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Status dot",
+      "description": "Presence/status indicator with optional pulse.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/status-dot.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/status-dot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Value bar with thresholds and accessible reading.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/meter.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Image with initials fallback, status dot and groups.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list-row",
+      "type": "registry:ui",
+      "title": "List row",
+      "description": "Leading/title/description/trailing row, interactive or static.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/list-row.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/list-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "key-value-list",
+      "type": "registry:ui",
+      "title": "Key-value list",
+      "description": "Definition list for metadata.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/key-value-list.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/key-value-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Keyboard key caps.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "Menu with checkbox/radio items, submenus and shortcuts.",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Underline/pill tabs with counts and keyboard support.",
+      "dependencies": [
+        "@radix-ui/react-tabs",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Plain-text hint with optional shortcut keycaps.",
+      "dependencies": [
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Modal dialog with scrim, sizes and close.",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Side/bottom panel built on dialog primitives.",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Floating panel anchored to a trigger.",
+      "dependencies": [
+        "@radix-ui/react-popover",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "Sortable, selectable table with pagination and empty state.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/data-table.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-composer",
+      "type": "registry:ui",
+      "title": "Chat composer",
+      "description": "Agent chat input with tray slots, attachments, effort and send/stop/queue states.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/chat-composer.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/chat-composer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt input",
+      "description": "Compact prompt field with suggestion chips.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/chip",
+        "@pixoui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/prompt-input.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/prompt-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-field",
+      "type": "registry:ui",
+      "title": "AI field",
+      "description": "Text field with a generate action and loading shimmer.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/ai-field.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/ai-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "thinking-state",
+      "type": "registry:ui",
+      "title": "Thinking state",
+      "description": "One-line agent activity row with elapsed timer and expandable steps.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/thinking-state.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/thinking-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "thinking-indicator",
+      "type": "registry:ui",
+      "title": "Thinking indicator",
+      "description": "Dots/orb working indicator with rotating labels.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/thinking-indicator.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/thinking-indicator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:ui",
+      "title": "Streaming text",
+      "description": "Steady-pace answer reveal with soft leading edge and streaming hook.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/streaming-text.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/streaming-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool call",
+      "description": "Collapsible tool invocation with masked secrets and JSON args/result.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/badge",
+        "@pixoui/button",
+        "@pixoui/copy-button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/tool-call.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/tool-call.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code panel with header, line numbers and copy.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/copy-button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/code-block.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "approval-card",
+      "type": "registry:ui",
+      "title": "Approval card",
+      "description": "Hold-to-approve gate with change list and receipt fold.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/button",
+        "@pixoui/confirm-button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/approval-card.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/approval-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "clarifying-question",
+      "type": "registry:ui",
+      "title": "Clarifying question",
+      "description": "Option picker with free-text other, submit and skip.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/button",
+        "@pixoui/chip-group",
+        "@pixoui/input",
+        "@pixoui/radio-group"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/clarifying-question.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/clarifying-question.tsx"
+        }
+      ]
+    },
+    {
+      "name": "permission-request",
+      "type": "registry:ui",
+      "title": "Permission request",
+      "description": "Stacked access requests with risk level and allow/deny decisions.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/badge",
+        "@pixoui/button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/permission-request.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/permission-request.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-status",
+      "type": "registry:ui",
+      "title": "Agent status",
+      "description": "Agent state label with elapsed timer.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/agent-status.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/agent-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-avatar",
+      "type": "registry:ui",
+      "title": "Agent avatar",
+      "description": "Agent identity avatar with status ring.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/agent-status",
+        "@pixoui/avatar",
+        "@pixoui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/agent-avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/agent-avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-list",
+      "type": "registry:ui",
+      "title": "Step list",
+      "description": "Run steps with status, connector line and expandable detail.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/button",
+        "@pixoui/meter"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/step-list.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/step-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "type": "registry:ui",
+      "title": "Usage meter",
+      "description": "Token/cost usage with thresholds and breakdown popover.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/button",
+        "@pixoui/meter",
+        "@pixoui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/usage-meter.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/usage-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-card",
+      "type": "registry:ui",
+      "title": "Chat card",
+      "description": "Message card with role variants, actions, attachments and streaming state.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/agent-avatar",
+        "@pixoui/avatar",
+        "@pixoui/button",
+        "@pixoui/copy-button",
+        "@pixoui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/chat-card.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/chat-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chain-of-thought",
+      "type": "registry:ui",
+      "title": "Chain of thought",
+      "description": "Collapsible reasoning timeline with per-step status and tool sub-steps.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/badge",
+        "@pixoui/button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/chain-of-thought.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/chain-of-thought.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-window",
+      "type": "registry:ui",
+      "title": "Context window",
+      "description": "Token budget bar/ring with segments, thresholds and breakdown.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/badge",
+        "@pixoui/button",
+        "@pixoui/popover",
+        "@pixoui/usage-meter"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/context-window.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/context-window.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-compaction",
+      "type": "registry:ui",
+      "title": "Context compaction",
+      "description": "Compaction event card with before/after tokens and summary.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/badge",
+        "@pixoui/button",
+        "@pixoui/usage-meter"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/context-compaction.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/context-compaction.tsx"
+        }
+      ]
+    },
+    {
+      "name": "terminal-output",
+      "type": "registry:ui",
+      "title": "Terminal output",
+      "description": "Command output with exit code, ANSI tones, copy and folding.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/badge",
+        "@pixoui/button",
+        "@pixoui/copy-button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/terminal-output.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/terminal-output.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-diff",
+      "type": "registry:ui",
+      "title": "Inline diff",
+      "description": "Unified diff with line numbers, context folding and word highlight.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+      "files": [
+        {
+          "path": "components/pixoui/inline-diff.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/inline-diff.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-edits",
+      "type": "registry:ui",
+      "title": "File edits",
+      "description": "Edited files list with per-file accept/reject and diff slots.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/badge",
+        "@pixoui/button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/file-edits.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/file-edits.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-plan",
+      "type": "registry:ui",
+      "title": "Agent plan",
+      "description": "Plan checklist with progress, approval and reorder callbacks.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/badge",
+        "@pixoui/button",
+        "@pixoui/icon-button",
+        "@pixoui/meter"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/agent-plan.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/agent-plan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "background-runs",
+      "type": "registry:ui",
+      "title": "Background runs",
+      "description": "Background agent runs with status, elapsed, progress and cancel.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/agent-status",
+        "@pixoui/badge",
+        "@pixoui/button",
+        "@pixoui/meter",
+        "@pixoui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/background-runs.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/background-runs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-steering",
+      "type": "registry:ui",
+      "title": "Agent steering",
+      "description": "Steering input with presets, queue and redirect.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/button",
+        "@pixoui/chip",
+        "@pixoui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/agent-steering.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/agent-steering.tsx"
+        }
+      ]
+    },
+    {
+      "name": "run-controls",
+      "type": "registry:ui",
+      "title": "Run controls",
+      "description": "Pause/resume/stop/restart bar with confirm-stop.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/agent-status",
+        "@pixoui/button",
+        "@pixoui/icon-button",
+        "@pixoui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/run-controls.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/run-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-handoff",
+      "type": "registry:ui",
+      "title": "Agent handoff",
+      "description": "Handoff card with reason, context summary and accept/decline.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "@pixoui/foundation",
+        "@pixoui/utils",
+        "@pixoui/agent-avatar",
+        "@pixoui/button"
+      ],
+      "files": [
+        {
+          "path": "components/pixoui/agent-handoff.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/agent-handoff.tsx"
+        }
+      ]
+    }
+  ]
+}

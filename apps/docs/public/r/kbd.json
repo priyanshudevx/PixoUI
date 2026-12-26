@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "Keyboard key caps.",
+  "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+  "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+  "files": [
+    {
+      "path": "components/pixoui/kbd.tsx",
+      "type": "registry:ui",
+      "target": "components/pixoui/kbd.tsx",
+      "content": "import { cva, type VariantProps } from \"class-variance-authority\";\nimport type { ReactNode } from \"react\";\nimport { Fragment } from \"react\";\nimport { cn } from \"./lib/cn\";\n\nconst kbdVariants = cva(\n  [\n    \"inline-flex shrink-0 items-center justify-center select-none\",\n    \"rounded-[calc(var(--pixoui-radius-control)/2.5)]\",\n    \"bg-[var(--pixoui-surface)] text-[var(--pixoui-text-secondary)]\",\n    \"shadow-[inset_0_0_0_1px_var(--pixoui-border),0_1px_0_var(--pixoui-border)]\",\n    \"font-[family-name:var(--pixoui-font-mono)] font-[var(--pixoui-weight-mono)]\",\n  ],\n  {\n    variants: {\n      size: {\n        sm: \"h-5 min-w-5 px-1 text-[11px]\",\n        md: \"h-6 min-w-6 px-1.5 text-[length:var(--pixoui-text-caption)]\",\n      },\n    },\n    defaultVariants: { size: \"md\" },\n  },\n);\n\nexport interface KbdProps extends VariantProps<typeof kbdVariants> {\n  /** One key label, or an array rendered as a chord with \"+\" separators. */\n  keys?: string[];\n  className?: string;\n  children?: ReactNode;\n}\n\nexport function Kbd({ keys, size, className, children }: KbdProps) {\n  if (keys && keys.length > 0) {\n    return (\n      <span\n        data-slot=\"kbd-chord\"\n        className={cn(\"inline-flex items-center gap-1\", className)}\n      >\n        {keys.map((key, index) => (\n          // biome-ignore lint/suspicious/noArrayIndexKey: a chord may repeat a key label\n          <Fragment key={`${key}-${index}`}>\n            {index > 0 ? (\n              <span\n                aria-hidden=\"true\"\n                className=\"text-[var(--pixoui-text-faint)]\"\n              >\n                +\n              </span>\n            ) : null}\n            <kbd data-slot=\"kbd\" className={kbdVariants({ size })}>\n              {key}\n            </kbd>\n          </Fragment>\n        ))}\n      </span>\n    );\n  }\n  return (\n    <kbd data-slot=\"kbd\" className={cn(kbdVariants({ size }), className)}>\n      {children}\n    </kbd>\n  );\n}\n\nexport { kbdVariants };\n"
+    }
+  ]
+}

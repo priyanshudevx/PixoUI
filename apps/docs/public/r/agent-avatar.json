@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-avatar",
+  "type": "registry:ui",
+  "title": "Agent avatar",
+  "description": "Agent identity avatar with status ring.",
+  "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+  "registryDependencies": [
+    "@pixoui/foundation",
+    "@pixoui/utils",
+    "@pixoui/agent-status",
+    "@pixoui/avatar",
+    "@pixoui/status-dot"
+  ],
+  "files": [
+    {
+      "path": "components/pixoui/agent-avatar.tsx",
+      "type": "registry:ui",
+      "target": "components/pixoui/agent-avatar.tsx",
+      "content": "\"use client\";\n\nimport type { AgentState } from \"./agent-status\";\nimport { Avatar, type AvatarSize } from \"./avatar\";\nimport { cn } from \"./lib/cn\";\nimport type { StatusTone } from \"./status-dot\";\n\nexport interface AgentAvatarProps {\n  /** Agent name: drives initials fallback and the accessible label. */\n  name: string;\n  src?: string;\n  /** Same size scale as Avatar. */\n  size?: AvatarSize;\n  /**\n   * Agent state: shows a status dot, plus an animated pulse ring while\n   * working (static ring under prefers-reduced-motion). Omit for a\n   * plain avatar.\n   */\n  state?: AgentState;\n  /** Accessible status text. Defaults per state, e.g. \"Working\". */\n  statusLabel?: string;\n  className?: string;\n}\n\nconst stateMeta: Record<AgentState, { tone: StatusTone; label: string }> = {\n  idle: { tone: \"neutral\", label: \"Idle\" },\n  working: { tone: \"accent\", label: \"Working\" },\n  waiting: { tone: \"warning\", label: \"Waiting\" },\n  error: { tone: \"danger\", label: \"Error\" },\n  done: { tone: \"success\", label: \"Done\" },\n};\n\n/** Avatar for an agent, with state ring/dot layered over the base Avatar. */\nexport function AgentAvatar({\n  name,\n  src,\n  size = \"md\",\n  state,\n  statusLabel,\n  className,\n}: AgentAvatarProps) {\n  const meta = state ? stateMeta[state] : undefined;\n  return (\n    <span\n      data-slot=\"agent-avatar\"\n      data-state={state}\n      data-size={size}\n      className={cn(\"relative inline-flex shrink-0 rounded-full\", className)}\n    >\n      {state === \"working\" ? (\n        <>\n          <span\n            data-slot=\"agent-avatar-pulse\"\n            aria-hidden=\"true\"\n            className=\"absolute inset-0 animate-ping rounded-full shadow-[0_0_0_2px_var(--pixoui-accent)] opacity-50 motion-reduce:animate-none\"\n          />\n          <span\n            data-slot=\"agent-avatar-ring\"\n            aria-hidden=\"true\"\n            className=\"absolute inset-0 rounded-full shadow-[0_0_0_2px_var(--pixoui-accent)]\"\n          />\n        </>\n      ) : null}\n      <Avatar\n        name={name}\n        src={src}\n        size={size}\n        status={meta?.tone}\n        statusLabel={meta ? (statusLabel ?? meta.label) : undefined}\n      />\n    </span>\n  );\n}\n"
+    }
+  ]
+}

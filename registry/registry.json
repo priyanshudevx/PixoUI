@@ -7,12 +7,31 @@
       "name": "foundation",
       "type": "registry:style",
       "title": "Foundation",
-      "description": "PixoUI token layer: colour roles, radii, type, shadows and motion for light/dark and lively/quiet.",
+      "description": "PixoUI token layer: colour roles, radii, type, shadows and motion for light/dark and lively/quiet, plus the Tailwind v4 theme mapping.",
       "files": [
         {
           "path": "packages/tokens/src/foundation.css",
           "type": "registry:file",
           "target": "styles/pixoui-foundation.css"
+        },
+        {
+          "path": "packages/tokens/src/tailwind.css",
+          "type": "registry:file",
+          "target": "styles/pixoui-tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "The cn class-name helper used by every PixoUI component.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib",
+          "target": "components/pixoui/lib/cn.ts"
         }
       ]
     },
@@ -27,7 +46,7 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/button.tsx",
@@ -42,7 +61,7 @@
       "title": "Input",
       "description": "Text field with label, hint, description and error states.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/input.tsx",
@@ -67,7 +86,7 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils", "button"],
       "files": [
         {
           "path": "packages/ui/src/icon-button.tsx",
@@ -82,7 +101,7 @@
       "title": "Button group",
       "description": "Joined buttons with shared corners and dividers.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/button-group.tsx",
@@ -102,7 +121,14 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": ["foundation", "button", "dropdown-menu"],
+      "registryDependencies": [
+        "foundation",
+        "utils",
+        "button",
+        "dropdown-menu",
+        "button-group",
+        "icon-button"
+      ],
       "files": [
         {
           "path": "packages/ui/src/split-button.tsx",
@@ -117,7 +143,7 @@
       "title": "Action button",
       "description": "Rest, pending, done and error states for async actions.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils", "button"],
       "files": [
         {
           "path": "packages/ui/src/action-button.tsx",
@@ -132,7 +158,7 @@
       "title": "Copy button",
       "description": "Copies text with a copied confirmation state.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "button", "icon-button"],
       "files": [
         {
           "path": "packages/ui/src/copy-button.tsx",
@@ -147,7 +173,7 @@
       "title": "Confirm button",
       "description": "Two-step or hold-to-confirm destructive action.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils", "button"],
       "files": [
         {
           "path": "packages/ui/src/confirm-button.tsx",
@@ -162,7 +188,7 @@
       "title": "Sign-in buttons",
       "description": "Provider sign-in buttons with generic glyphs.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils", "button"],
       "files": [
         {
           "path": "packages/ui/src/sign-in-buttons.tsx",
@@ -182,7 +208,7 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/checkbox.tsx",
@@ -202,7 +228,7 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/radio-group.tsx",
@@ -222,7 +248,7 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/switch.tsx",
@@ -237,7 +263,7 @@
       "title": "Segmented control",
       "description": "Single select with arrow-key navigation.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/segmented-control.tsx",
@@ -252,7 +278,7 @@
       "title": "Chip group",
       "description": "Multi-select toggle chips.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/chip-group.tsx",
@@ -267,7 +293,7 @@
       "title": "Textarea",
       "description": "Multi-line text field with valid/invalid states.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/textarea.tsx",
@@ -282,7 +308,7 @@
       "title": "Search field",
       "description": "Search input with clear button.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "input"],
+      "registryDependencies": ["foundation", "utils", "input"],
       "files": [
         {
           "path": "packages/ui/src/search-field.tsx",
@@ -297,7 +323,7 @@
       "title": "Secret field",
       "description": "Password/API-key field with show/hide toggle.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "input"],
+      "registryDependencies": ["foundation", "utils", "input"],
       "files": [
         {
           "path": "packages/ui/src/secret-field.tsx",
@@ -312,7 +338,7 @@
       "title": "Inline edit",
       "description": "Click to edit text in place; Enter saves, Escape cancels.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/inline-edit.tsx",
@@ -327,7 +353,7 @@
       "title": "Toast",
       "description": "Stacked notifications with variants and actions.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/toast.tsx",
@@ -342,7 +368,7 @@
       "title": "Alert",
       "description": "Inline message with variant, action and dismiss.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/alert.tsx",
@@ -357,7 +383,7 @@
       "title": "Banner",
       "description": "Full-width announcement bar.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/banner.tsx",
@@ -372,7 +398,7 @@
       "title": "Badge",
       "description": "Status label with tones, dot and count forms.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/badge.tsx",
@@ -387,7 +413,7 @@
       "title": "Chip",
       "description": "Removable, selectable tag.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/chip.tsx",
@@ -402,7 +428,7 @@
       "title": "Status dot",
       "description": "Presence/status indicator with optional pulse.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/status-dot.tsx",
@@ -417,7 +443,7 @@
       "title": "Meter",
       "description": "Value bar with thresholds and accessible reading.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/meter.tsx",
@@ -432,7 +458,7 @@
       "title": "Avatar",
       "description": "Image with initials fallback, status dot and groups.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils", "status-dot"],
       "files": [
         {
           "path": "packages/ui/src/avatar.tsx",
@@ -447,7 +473,7 @@
       "title": "List row",
       "description": "Leading/title/description/trailing row, interactive or static.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/list-row.tsx",
@@ -462,7 +488,7 @@
       "title": "Key-value list",
       "description": "Definition list for metadata.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/key-value-list.tsx",
@@ -477,7 +503,7 @@
       "title": "Kbd",
       "description": "Keyboard key caps.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/kbd.tsx",
@@ -497,7 +523,7 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/dropdown-menu.tsx",
@@ -517,7 +543,7 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/tabs.tsx",
@@ -537,7 +563,7 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/tooltip.tsx",
@@ -557,7 +583,7 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/dialog.tsx",
@@ -577,7 +603,7 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/drawer.tsx",
@@ -597,7 +623,7 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/popover.tsx",
@@ -612,7 +638,7 @@
       "title": "Data table",
       "description": "Sortable, selectable table with pagination and empty state.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils", "button"],
       "files": [
         {
           "path": "packages/ui/src/data-table.tsx",
@@ -627,7 +653,7 @@
       "title": "Chat composer",
       "description": "Agent chat input with tray slots, attachments, effort and send/stop/queue states.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "icon-button"],
+      "registryDependencies": ["foundation", "utils", "icon-button"],
       "files": [
         {
           "path": "packages/ui/src/chat-composer.tsx",
@@ -642,7 +668,7 @@
       "title": "Prompt input",
       "description": "Compact prompt field with suggestion chips.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "chip", "icon-button"],
+      "registryDependencies": ["foundation", "utils", "chip", "icon-button"],
       "files": [
         {
           "path": "packages/ui/src/prompt-input.tsx",
@@ -657,7 +683,7 @@
       "title": "AI field",
       "description": "Text field with a generate action and loading shimmer.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "button"],
+      "registryDependencies": ["foundation", "utils", "button"],
       "files": [
         {
           "path": "packages/ui/src/ai-field.tsx",
@@ -672,7 +698,7 @@
       "title": "Thinking state",
       "description": "One-line agent activity row with elapsed timer and expandable steps.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/thinking-state.tsx",
@@ -687,7 +713,7 @@
       "title": "Thinking indicator",
       "description": "Dots/orb working indicator with rotating labels.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/thinking-indicator.tsx",
@@ -702,7 +728,7 @@
       "title": "Streaming text",
       "description": "Steady-pace answer reveal with soft leading edge and streaming hook.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/streaming-text.tsx",
@@ -717,7 +743,13 @@
       "title": "Tool call",
       "description": "Collapsible tool invocation with masked secrets and JSON args/result.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "badge", "button", "copy-button"],
+      "registryDependencies": [
+        "foundation",
+        "utils",
+        "badge",
+        "button",
+        "copy-button"
+      ],
       "files": [
         {
           "path": "packages/ui/src/tool-call.tsx",
@@ -732,7 +764,7 @@
       "title": "Code block",
       "description": "Code panel with header, line numbers and copy.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "copy-button"],
+      "registryDependencies": ["foundation", "utils", "copy-button"],
       "files": [
         {
           "path": "packages/ui/src/code-block.tsx",
@@ -747,7 +779,12 @@
       "title": "Approval card",
       "description": "Hold-to-approve gate with change list and receipt fold.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "button", "confirm-button"],
+      "registryDependencies": [
+        "foundation",
+        "utils",
+        "button",
+        "confirm-button"
+      ],
       "files": [
         {
           "path": "packages/ui/src/approval-card.tsx",
@@ -764,6 +801,7 @@
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
       "registryDependencies": [
         "foundation",
+        "utils",
         "button",
         "chip-group",
         "input",
@@ -783,7 +821,7 @@
       "title": "Permission request",
       "description": "Stacked access requests with risk level and allow/deny decisions.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "badge", "button"],
+      "registryDependencies": ["foundation", "utils", "badge", "button"],
       "files": [
         {
           "path": "packages/ui/src/permission-request.tsx",
@@ -798,7 +836,7 @@
       "title": "Agent status",
       "description": "Agent state label with elapsed timer.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "status-dot"],
+      "registryDependencies": ["foundation", "utils", "status-dot"],
       "files": [
         {
           "path": "packages/ui/src/agent-status.tsx",
@@ -815,6 +853,7 @@
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
       "registryDependencies": [
         "foundation",
+        "utils",
         "agent-status",
         "avatar",
         "status-dot"
@@ -833,7 +872,7 @@
       "title": "Step list",
       "description": "Run steps with status, connector line and expandable detail.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "button", "meter"],
+      "registryDependencies": ["foundation", "utils", "button", "meter"],
       "files": [
         {
           "path": "packages/ui/src/step-list.tsx",
@@ -848,7 +887,13 @@
       "title": "Usage meter",
       "description": "Token/cost usage with thresholds and breakdown popover.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "button", "meter", "popover"],
+      "registryDependencies": [
+        "foundation",
+        "utils",
+        "button",
+        "meter",
+        "popover"
+      ],
       "files": [
         {
           "path": "packages/ui/src/usage-meter.tsx",
@@ -865,6 +910,7 @@
       "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [
         "foundation",
+        "utils",
         "agent-avatar",
         "avatar",
         "button",
@@ -885,7 +931,7 @@
       "title": "Chain of thought",
       "description": "Collapsible reasoning timeline with per-step status and tool sub-steps.",
       "dependencies": ["clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "badge", "button"],
+      "registryDependencies": ["foundation", "utils", "badge", "button"],
       "files": [
         {
           "path": "packages/ui/src/chain-of-thought.tsx",
@@ -902,6 +948,7 @@
       "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [
         "foundation",
+        "utils",
         "badge",
         "button",
         "popover",
@@ -921,7 +968,13 @@
       "title": "Context compaction",
       "description": "Compaction event card with before/after tokens and summary.",
       "dependencies": ["clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "badge", "button", "usage-meter"],
+      "registryDependencies": [
+        "foundation",
+        "utils",
+        "badge",
+        "button",
+        "usage-meter"
+      ],
       "files": [
         {
           "path": "packages/ui/src/context-compaction.tsx",
@@ -936,7 +989,13 @@
       "title": "Terminal output",
       "description": "Command output with exit code, ANSI tones, copy and folding.",
       "dependencies": ["clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "badge", "button", "copy-button"],
+      "registryDependencies": [
+        "foundation",
+        "utils",
+        "badge",
+        "button",
+        "copy-button"
+      ],
       "files": [
         {
           "path": "packages/ui/src/terminal-output.tsx",
@@ -951,7 +1010,7 @@
       "title": "Inline diff",
       "description": "Unified diff with line numbers, context folding and word highlight.",
       "dependencies": ["clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation"],
+      "registryDependencies": ["foundation", "utils"],
       "files": [
         {
           "path": "packages/ui/src/inline-diff.tsx",
@@ -966,7 +1025,7 @@
       "title": "File edits",
       "description": "Edited files list with per-file accept/reject and diff slots.",
       "dependencies": ["clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "badge", "button"],
+      "registryDependencies": ["foundation", "utils", "badge", "button"],
       "files": [
         {
           "path": "packages/ui/src/file-edits.tsx",
@@ -983,6 +1042,7 @@
       "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [
         "foundation",
+        "utils",
         "badge",
         "button",
         "icon-button",
@@ -1004,6 +1064,7 @@
       "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [
         "foundation",
+        "utils",
         "agent-status",
         "badge",
         "button",
@@ -1024,7 +1085,13 @@
       "title": "Agent steering",
       "description": "Steering input with presets, queue and redirect.",
       "dependencies": ["clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "button", "chip", "icon-button"],
+      "registryDependencies": [
+        "foundation",
+        "utils",
+        "button",
+        "chip",
+        "icon-button"
+      ],
       "files": [
         {
           "path": "packages/ui/src/agent-steering.tsx",
@@ -1041,6 +1108,7 @@
       "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [
         "foundation",
+        "utils",
         "agent-status",
         "button",
         "icon-button",
@@ -1060,7 +1128,7 @@
       "title": "Agent handoff",
       "description": "Handoff card with reason, context summary and accept/decline.",
       "dependencies": ["clsx", "tailwind-merge"],
-      "registryDependencies": ["foundation", "agent-avatar", "button"],
+      "registryDependencies": ["foundation", "utils", "agent-avatar", "button"],
       "files": [
         {
           "path": "packages/ui/src/agent-handoff.tsx",

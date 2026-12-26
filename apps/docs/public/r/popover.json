@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "Floating panel anchored to a trigger.",
+  "dependencies": [
+    "@radix-ui/react-popover",
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": ["@pixoui/foundation", "@pixoui/utils"],
+  "files": [
+    {
+      "path": "components/pixoui/popover.tsx",
+      "type": "registry:ui",
+      "target": "components/pixoui/popover.tsx",
+      "content": "\"use client\";\n\nimport * as PopoverPrimitive from \"@radix-ui/react-popover\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"./lib/cn\";\n\nexport const Popover = PopoverPrimitive.Root;\nexport const PopoverTrigger = PopoverPrimitive.Trigger;\nexport const PopoverAnchor = PopoverPrimitive.Anchor;\nexport const PopoverPortal = PopoverPrimitive.Portal;\nexport const PopoverClose = PopoverPrimitive.Close;\n\nexport interface PopoverContentProps\n  extends ComponentProps<typeof PopoverPrimitive.Content> {\n  /** Show the small arrow pointing at the trigger. Default false. */\n  arrow?: boolean;\n}\n\n/**\n * Floating panel anchored to the trigger. `side`/`align` (and their\n * offsets) pass straight through to Radix; collision handling flips it\n * when space runs out. Escape and outside click close it.\n */\nexport function PopoverContent({\n  className,\n  sideOffset = 6,\n  arrow = false,\n  children,\n  ...props\n}: PopoverContentProps) {\n  return (\n    <PopoverPrimitive.Portal>\n      <PopoverPrimitive.Content\n        data-slot=\"popover-content\"\n        sideOffset={sideOffset}\n        className={cn(\n          \"z-50 w-72 max-w-[calc(100vw-2rem)] p-4\",\n          \"rounded-[var(--pixoui-radius-floating)] bg-[var(--pixoui-surface-raised)] text-[var(--pixoui-foreground)]\",\n          \"shadow-[var(--pixoui-shadow-floating)]\",\n          \"font-[family-name:var(--pixoui-font-sans)] text-[length:var(--pixoui-text-body)] leading-[var(--pixoui-leading-body)]\",\n          \"origin-[var(--radix-popover-content-transform-origin)]\",\n          \"focus-visible:outline-[length:var(--pixoui-focus-width)] focus-visible:outline-offset-[var(--pixoui-focus-offset)] focus-visible:outline-[var(--pixoui-focus-ring)]\",\n          \"motion-safe:transition-[opacity,transform] motion-safe:duration-[var(--pixoui-duration-pop)] motion-safe:ease-[var(--pixoui-ease-arrive)]\",\n          \"motion-safe:starting:scale-95 motion-safe:starting:opacity-0\",\n          \"data-[state=closed]:opacity-0\",\n          className,\n        )}\n        {...props}\n      >\n        {children}\n        {arrow ? (\n          <PopoverPrimitive.Arrow className=\"fill-[var(--pixoui-surface-raised)]\" />\n        ) : null}\n      </PopoverPrimitive.Content>\n    </PopoverPrimitive.Portal>\n  );\n}\n"
+    }
+  ]
+}
