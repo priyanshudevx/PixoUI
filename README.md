@@ -5,6 +5,13 @@ React components with light/dark themes and two style personalities —
 **lively** (filled, pill-shaped, soft shadows) and **quiet** (hairline,
 flat, outlined) — switched from a single token layer.
 
+**Live site:** https://pixoui.priyanshu6310.workers.dev — docs,
+icons gallery, llms.txt and the registry (`/r/<name>.json`) are all
+served from there. Consumers point the `@pixoui` namespace at
+`https://pixoui.priyanshu6310.workers.dev/r/{name}.json` in their
+`components.json` (see the
+[installation page](https://pixoui.priyanshu6310.workers.dev/docs/installation/)).
+
 ## Status
 
 All 63 planned components are built — the 36-item core kit plus the
@@ -23,7 +30,9 @@ Next.js app with the shadcn CLI and passing its production build.
 Per-component docs pages (/docs, 63 static component pages) and a
 generated llms.txt are in, plus Playwright e2e/visual tests and axe
 accessibility scans over the docs app (light + dark, no
-serious/critical violations). Next: registry hosting and MCP. See [docs/PLAN.md](docs/PLAN.md)
+serious/critical violations). The docs site and registry are deployed
+on Cloudflare Workers Static Assets (live URL above); every push to
+`main` redeploys. Next: MCP. See [docs/PLAN.md](docs/PLAN.md)
 for phases and what is pending, and [registry/README.md](registry/README.md)
 for consumer setup.
 
@@ -86,10 +95,12 @@ Notes: Node is pinned by `.nvmrc` (22). `deploy:build` sets
 `output: "export"`; local `next start` and Playwright are unaffected.
 Headers and redirects ship from `apps/docs/public/_headers` and
 `_redirects` (registry JSON gets JSON content type, 1-hour cache and
-open CORS; hashed assets are immutable). After deploy, consumers point
-the `@pixoui` registry namespace at
-`https://<your-domain>/r/{name}.json` and `llms.txt` is live at the
-site root.
+open CORS; hashed assets are immutable). Deployed 2026-12-26:
+consumers point the `@pixoui` registry namespace at
+`https://pixoui.priyanshu6310.workers.dev/r/{name}.json` and
+`llms.txt` is live at the site root. If a custom domain is added
+later, update that URL here, in the installation docs page, in
+`registry/README.md` and in `scripts/generate-llms.mjs`.
 
 ## Layout
 

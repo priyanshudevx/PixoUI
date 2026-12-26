@@ -35,18 +35,17 @@ export default function InstallationPage() {
 
       <Section title="2. Configure the @pixoui namespace">
         <Prose>
-          Add the registry to <InlineCode>components.json</InlineCode>. The host
-          below is a placeholder until the docs site is deployed — replace{" "}
-          <InlineCode>&lt;docs-host&gt;</InlineCode> with the origin serving
-          this site, which also serves the registry JSON at{" "}
-          <InlineCode>/r/&lt;name&gt;.json</InlineCode>.
+          Add the registry to <InlineCode>components.json</InlineCode>. The
+          registry JSON is served from this site at{" "}
+          <InlineCode>/r/&lt;name&gt;.json</InlineCode>, so the namespace points
+          at the live origin:
         </Prose>
         <CodeSnippet
           filename="components.json"
           language="json"
           code={`{
   "registries": {
-    "@pixoui": "https://<docs-host>/r/{name}.json"
+    "@pixoui": "https://pixoui.priyanshu6310.workers.dev/r/{name}.json"
   }
 }`}
         />
@@ -136,17 +135,17 @@ import { ChatComposer } from "@/components/pixoui/chat-composer";`}
       <Section title="Verified clean-app install">
         <Prose>
           This flow was verified end to end on 2026-12-26 against shadcn CLI
-          4.24.1 with the registry served locally: in a fresh Next.js 16.5 /
-          React 19 / Tailwind v4 app,{" "}
+          4.24.1 and the live registry at{" "}
+          <InlineCode>pixoui.priyanshu6310.workers.dev</InlineCode>: in a fresh
+          Next.js 16.5 / React 19 / Tailwind v4 app with the namespace above,{" "}
           <InlineCode>
             npx shadcn@latest add @pixoui/foundation @pixoui/button
             @pixoui/chat-composer
           </InlineCode>{" "}
-          followed by <InlineCode>@pixoui/approval-card</InlineCode> installed
-          the foundation stylesheets, utils, the components and their transitive
-          siblings byte-identical to source, plus the npm dependencies. A page
-          using Button and ChatComposer with the foundation CSS imported passed
-          the production build (compile and TypeScript), and the generated CSS
+          installed the foundation stylesheets, the cn helper, the components
+          and their transitive siblings, plus the npm dependencies. A page using
+          Button and ChatComposer with the foundation CSS imported passed the
+          production build (compile and TypeScript), and the generated CSS
           contained the foundation variables and theme utilities.
         </Prose>
       </Section>

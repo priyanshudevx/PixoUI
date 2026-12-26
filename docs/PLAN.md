@@ -60,8 +60,9 @@ is an original implementation with its own naming, copy, icons and code.
      `apps/docs/public/r/` by `pnpm registry:build`; verified by
      installing foundation, button, chat-composer and approval-card
      into a clean Next.js app via the shadcn CLI (`@pixoui`
-     namespace) and passing its production build. Hosting the docs
-     app makes the registry live at `/r/<name>.json`.
+     namespace) and passing its production build. The docs app is
+     deployed (see Pending → Registry hosting, done), so the registry
+     is live at `/r/<name>.json` on the production origin.
   7. Docs pages per component + llms.txt (done): /docs overview,
      installation, foundation tokens, icons and 63 static component
      pages (live preview, install command, usage, props) driven by
@@ -114,17 +115,19 @@ registry entry, and a visual check before it is called done.
   Non-default accents (orange/green/teal/pink/purple) have not been
   axe-scanned; their white-on-accent contrast likely needs the same
   darkening the default blue got.
-- Registry hosting: generated JSON is committed under
-  `apps/docs/public/r/`; it goes live when the docs app is deployed,
-  then consumers point `@pixoui` at `https://<docs-host>/r/{name}.json`.
-  Regenerate with `pnpm registry:build` after component changes.
-  Hosting decided 2026-12-26: Cloudflare Pages (free plan allows
-  commercial use; paid plans are planned, which rules out Vercel
-  Hobby). Repo is deploy-ready: static export via `pnpm deploy:build`
-  (`NEXT_OUTPUT_EXPORT=1`), `_headers`/`_redirects` in
-  `apps/docs/public/`, Node pinned in `.nvmrc`, dashboard steps in
-  README "Deploy on Cloudflare Pages". Actual deploy waits on
-  Priyanshu connecting his Cloudflare account.
+- Registry hosting (done 2026-12-26): deployed on Cloudflare Workers
+  Static Assets at https://pixoui.priyanshu6310.workers.dev (free plan
+  allows commercial use; paid plans are planned, which ruled out
+  Vercel Hobby). Consumers point `@pixoui` at
+  `https://pixoui.priyanshu6310.workers.dev/r/{name}.json`; llms.txt
+  is live at the site root. Every push to `main` auto-deploys
+  (static export via `pnpm deploy:build`, `wrangler.jsonc` at repo
+  root, `_headers`/`_redirects` in `apps/docs/public/`). Regenerate
+  registry JSON with `pnpm registry:build` after component changes
+  and commit `apps/docs/public/r/`. A custom domain can be added
+  later in the Cloudflare dashboard; then update the live URL in
+  README, the installation docs page, `registry/README.md` and
+  `scripts/generate-llms.mjs`.
 - MCP — not built yet. (Per-component docs pages and llms.txt are done; see Phase 3.7.)
 - Larger AI piece detail was unverified (public previews only); Batch 4
   built them as original designs from the inventory structure.

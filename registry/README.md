@@ -1,8 +1,9 @@
 # Registry
 
 shadcn-compatible registry for PixoUI. `registry.json` is the catalog:
-65 items (the `foundation` token stylesheet, the `utils` cn helper, and
-63 components), each with repo-relative source `path`s, consumer
+92 items (the `foundation` token stylesheet, the `utils` cn helper,
+63 components, the icons runtime and 26 icon groups), each with
+repo-relative source `path`s, consumer
 `target` paths, npm `dependencies`, and internal `registryDependencies`
 (bare item names in the catalog).
 
@@ -14,7 +15,7 @@ pnpm registry:build   # node scripts/build-registry.mjs, no dependencies
 
 This generates `apps/docs/public/r/`:
 
-- `<name>.json` per item (65 files) in the shadcn registry-item schema
+- `<name>.json` per item (92 files, plus `registry.json`) in the shadcn registry-item schema
   (`name`, `type`, `title`, `description`, `dependencies`,
   `registryDependencies`, `files[{path, type, target, content}]` with the
   source content embedded; `path` is the consumer path, same as `target`).
@@ -56,13 +57,13 @@ namespace configured will not resolve its internal dependencies.
 
 ## Consumer setup
 
-Add the namespace to `components.json` (host is a placeholder — see
-Hosting):
+Add the namespace to `components.json`, pointing at the live
+registry:
 
 ```json
 {
   "registries": {
-    "@pixoui": "https://<docs-host>/r/{name}.json"
+    "@pixoui": "https://pixoui.priyanshu6310.workers.dev/r/{name}.json"
   }
 }
 ```
@@ -97,17 +98,27 @@ root element.
 
 ## Hosting
 
-Pending: no public host yet. The generated files live in
-`apps/docs/public/r/`, so they are served as `/r/<name>.json` wherever
-the docs app is deployed; point the `@pixoui` namespace at that origin
-once it exists. Until then the registry can be served locally from
+Live since 2026-12-26 on Cloudflare Workers Static Assets:
+https://pixoui.priyanshu6310.workers.dev serves the docs site, the
+registry JSON at `/r/<name>.json` and `llms.txt` at the root. Every
+push to `main` auto-deploys. The generated files live in
+`apps/docs/public/r/`; regenerate and commit them after component
+changes. For local testing the registry can also be served from
 `apps/docs/public/` with any static file server.
 
 ## Install test
 
-Verified 2026-12-26 against shadcn CLI 4.24.1 with the registry served
-locally (`python3 -m http.server` over `apps/docs/public/`): in a fresh
-Next.js 16.5 / React 19 / Tailwind v4 app,
+Verified 2026-12-26 against shadcn CLI 4.24.1 twice: first with the
+registry served locally (`python3 -m http.server` over
+`apps/docs/public/`), then against the live registry at
+https://pixoui.priyanshu6310.workers.dev/r/{name}.json. In a fresh
+Next.js 16.5 / React 19.3 / Tailwind v4 app (src dir, shadcn init
+defaults), the live install of foundation + button + chat-composer
+landed 6 files (both foundation stylesheets, cn helper, button,
+icon-button and chat-composer) plus `@radix-ui/react-slot`, `clsx`
+and `tailwind-merge`; a page using Button and ChatComposer passed
+the production build and the generated CSS carried the foundation
+variables. The original local run:
 
 ```sh
 npx shadcn@latest add @pixoui/foundation @pixoui/button @pixoui/chat-composer -y --overwrite
