@@ -57,10 +57,26 @@ is an original implementation with its own naming, copy, icons and code.
      into a clean Next.js app via the shadcn CLI (`@pixoui`
      namespace) and passing its production build. Hosting the docs
      app makes the registry live at `/r/<name>.json`.
-  7. Docs pages per component; llms.txt / MCP last.
+  7. Docs pages per component + llms.txt (done): /docs overview,
+     installation, foundation tokens, icons and 63 static component
+     pages (live preview, install command, usage, props) driven by
+     apps/docs/app/docs/_lib/metadata.ts + demos.tsx; llms.txt is
+     generated from the same metadata by `pnpm docs:llms`. MCP last.
 - **Phase 4 — Verify and ship (in progress).** Typecheck, lint, tests
-  and builds run per batch; Playwright visual tests and axe
-  accessibility runs still to set up.
+  and builds run per batch. Playwright + axe are set up at the repo
+  root (`playwright.config.ts`, `e2e/`): interaction tests (navigation,
+  sidebar search, theme/style switch, dialog, composer, approval card),
+  8 visual baselines (home, /docs, button, chat-composer × light/dark,
+  1280×800 viewport, committed as base64 text under
+  `e2e/__screenshots__/` and decoded by `e2e/global-setup.ts`, because
+  the repo's snapshot push path is UTF-8 only) and axe
+  WCAG 2.0/2.1 AA scans of 8 pages × light/dark plus the open dialog,
+  failing on serious/critical violations. First axe run found only
+  color-contrast (default blue accent/strong and danger too light for
+  4.5:1 text) and two label-in-name issues (InlineEdit, FileEdits
+  toggle); all fixed, scans now report zero violations at every
+  impact level on the scanned pages. Storybook stays the manual
+  component playground (`pnpm storybook`, port 6006).
 
 ## Inventory summary (from Phase 1)
 
@@ -81,12 +97,23 @@ registry entry, and a visual check before it is called done.
 
 ## Pending
 
-- Playwright visual tests and axe accessibility runs — not set up yet.
+- Playwright/axe in CI — suites exist (`pnpm test:e2e`,
+  `pnpm test:a11y`); CI still needs a job that runs
+  `pnpm exec playwright install --with-deps chromium` before them
+  (the config builds and starts the docs app itself on port 3100).
+  Visual baselines are Linux/Chromium screenshots; regenerate with
+  `pnpm exec playwright test e2e/visual.spec.ts --update-snapshots`
+  after intentional visual changes, then
+  `node scripts/encode-screenshots.mjs` to refresh the committed
+  base64 copies, and re-run to confirm stability.
+  Non-default accents (orange/green/teal/pink/purple) have not been
+  axe-scanned; their white-on-accent contrast likely needs the same
+  darkening the default blue got.
 - Registry hosting: generated JSON is committed under
   `apps/docs/public/r/`; it goes live when the docs app is deployed,
   then consumers point `@pixoui` at `https://<docs-host>/r/{name}.json`.
   Regenerate with `pnpm registry:build` after component changes.
-- Per-component docs pages, llms.txt and MCP — not built yet.
+- MCP — not built yet. (Per-component docs pages and llms.txt are done; see Phase 3.7.)
 - Larger AI piece detail was unverified (public previews only); Batch 4
   built them as original designs from the inventory structure.
 - Product name review before any public launch.

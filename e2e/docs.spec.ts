@@ -1,0 +1,240 @@
+import { expect, test } from "@playwright/test";
+import { gotoStable, setStyle, setTheme } from "./helpers";
+
+test.describe("navigation", () => {
+  test("home loads and the Docs link opens /docs", async ({ page }) => {
+    await gotoStable(page, "/");
+    await expect(page).toHaveTitle(/PixoUI/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "design system for AI products",
+    );
+
+    await page
+      .getByRole("navigation", { name: "Site" })
+      .getByRole("link", { name: "Docs", exact: true })
+      .click();
+
+    await expect(page).toHaveURL(/\/docs$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "PixoUI documentation" }),
+    ).toBeVisible();
+  });
+
+  test("sidebar search filters pages and opens a component page", async ({
+    page,
+  }) => {
+    await gotoStable(page, "/docs");
+    const nav = page.getByRole("navigation", { name: "Documentation" });
+    await expect(
+      nav.getByRole("link", { name: "Button", exact: true }),
+    ).toBeVisible();
+
+    await page.getByLabel("Filter documentation pages").fill("chat composer");
+
+    await expect(
+      nav.getByRole("link", { name: "Chat composer", exact: true }),
+    ).toBeVisible();
+    await expect(
+      nav.getByRole("link", { name: "Button", exact: true }),
+    ).toHaveCount(0);
+
+    await nav.getByRole("link", { name: "Chat composer", exact: true }).click();
+    await expect(page).toHaveURL(/\/docs\/components\/chat-composer$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Chat composer" }),
+    ).toBeVisible();
+  });
+
+  test("sidebar search shows an empty state for no matches", async ({
+    page,
+  }) => {
+    await gotoStable(page, "/docs");
+    await page
+      .getByLabel("Filter documentation pages")
+      .fill("zzzz-no-such-page");
+    await expect(page.getByText(/No pages match/)).toBeVisible();
+  });
+
+  test("mobile drawer opens and its search filters", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await gotoStable(page, "/docs");
+
+    const menu = page.getByRole("button", { name: "Menu", exact: true });
+    await expect(menu).toBeVisible();
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+
+    const search = page.locator(
+      'input[aria-label="Filter documentation pages"]:visible',
+    );
+    await search.fill("approval");
+    const link = page.locator(
+      'nav[aria-label="Documentation"] a[href="/docs/components/approval-card"]:visible',
+    );
+    await expect(link).toBeVisible();
+    await link.click();
+    await expect(page).toHaveURL(/\/docs\/components\/approval-card$/);
+  });
+});
+
+const REPRESENTATIVE_PAGES = [
+  {
+    slug: "button",
+    heading: "Button",
+    check: async (page: import("@playwright/test").Page) => {
+      await expect(
+        page.getByRole("button", { name: /Continue/ }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Disabled", exact: true }),
+      ).toBeDisabled();
+    },
+  },
+  {
+    slug: "input",
+    heading: "Input",
+    check: async (page: import("@playwright/test").Page) => {
+      await expect(page.getByLabel("Project name")).toBeVisible();
+      await expect(page.getByLabel("Small input")).toBeVisible();
+    },
+  },
+  {
+    slug: "chat-composer",
+    heading: "Chat composer",
+    check: async (page: import("@playwright/test").Page) => {
+      await expect(page.getByLabel("Message", { exact: true })).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Send message" }),
+      ).toBeDisabled();
+    },
+  },
+  {
+    slug: "approval-card",
+    heading: "Approval card",
+    check: async (page: import("@playwright/test").Page) => {
+      await expect(
+        page.getByText("Apply these changes?", { exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Approve", exact: true }),
+      ).toBeEnabled();
+      await expect(
+        page.getByRole("button", { name: "Deny", exact: true }),
+      ).toBeEnabled();
+    },
+  },
+  {
+    slug: "data-table",
+    heading: "Data table",
+    check: async (page: import("@playwright/test").Page) => {
+      await expect(
+        page.getByRole("columnheader", { name: /Name/ }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("cell", { name: "Asha Rao", exact: true }),
+      ).toBeVisible();
+    },
+  },
+  {
+    slug: "dialog",
+    heading: "Dialog",
+    check: async (page: import("@playwright/test").Page) => {
+      await expect(
+        page.getByRole("button", { name: "Open dialog" }),
+      ).toBeVisible();
+    },
+  },
+] as const;
+
+test.describe("representative component pages", () => {
+  for (const { slug, heading, check } of REPRESENTATIVE_PAGES) {
+    test(`/docs/components/${slug} loads with its live preview`, async ({
+      page,
+    }) => {
+      await gotoStable(page, `/docs/components/${slug}`);
+      await expect(
+        page.getByRole("heading", { level: 1, name: heading, exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("heading", { level: 2, name: "Preview" }),
+      ).toBeVisible();
+      await check(page);
+    });
+  }
+});
+
+test.describe("interactions", () => {
+  test("theme and style switch flip the root attributes", async ({ page }) => {
+    await gotoStable(page, "/docs/components/button");
+    const root = page.locator("html");
+    await expect(root).toHaveAttribute("data-theme", "light");
+    await expect(root).toHaveAttribute("data-style", "lively");
+
+    await setTheme(page, "dark");
+    await expect(
+      page.getByRole("button", { name: "Dark", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    await setStyle(page, "quiet");
+    await expect(
+      page.getByRole("button", { name: "Quiet", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    await setTheme(page, "light");
+    await setStyle(page, "lively");
+  });
+
+  test("dialog opens and closes with Escape", async ({ page }) => {
+    await gotoStable(page, "/docs/components/dialog");
+    await page.getByRole("button", { name: "Open dialog" }).click();
+
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText("Publish project?");
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  });
+
+  test("composer send enables with text and submits", async ({ page }) => {
+    await gotoStable(page, "/docs/components/chat-composer");
+    const input = page.getByLabel("Message", { exact: true });
+    const send = page.getByRole("button", { name: "Send message" });
+
+    await expect(send).toBeDisabled();
+    await input.fill("Hello agent");
+    await expect(send).toBeEnabled();
+
+    await send.click();
+    await expect(page.getByText(/Last sent:.*Hello agent/)).toBeVisible();
+    // Demo streams for ~2.4s, then returns to ready with an empty draft.
+    await expect(send).toBeVisible({ timeout: 10_000 });
+    await expect(send).toBeDisabled();
+    await expect(input).toHaveValue("");
+  });
+
+  test("approval card deny folds into a receipt (no hold needed)", async ({
+    page,
+  }) => {
+    await gotoStable(page, "/docs/components/approval-card");
+    await expect(
+      page.getByText("Update the landing headline", { exact: true }),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Deny", exact: true }).click();
+
+    const receipt = page.locator('[data-slot="approval-card-receipt"]');
+    await expect(receipt).toBeVisible();
+    await expect(receipt).toContainText("Denied");
+    await expect(receipt).toHaveAttribute("aria-expanded", "false");
+
+    await receipt.click();
+    await expect(receipt).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      page.getByText("The agent wants to write to two files.", {
+        exact: true,
+      }),
+    ).toBeVisible();
+  });
+});

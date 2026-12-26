@@ -1,0 +1,125 @@
+# PixoUI
+
+> An original, token-driven design system for AI products: a 36-item core kit plus 27 AI components (63 total) and 120 line icons, on one CSS-variable foundation with light/dark themes and lively/quiet styles. Components install as source through a shadcn-compatible registry.
+
+Paths below are relative to the docs host. The host is a placeholder until the docs site is deployed; prepend the origin serving this file (for example https://<docs-host>) to make absolute URLs. The registry JSON is served from the same origin at /r/<name>.json.
+
+## Install
+
+Add the registry namespace to components.json: { "registries": { "@pixoui": "https://<docs-host>/r/{name}.json" } }
+
+Install the foundation token layer first, import both stylesheets (pixoui-foundation.css, then pixoui-tailwind.css) after Tailwind in the global CSS, then add components:
+
+    npx shadcn@latest add @pixoui/foundation
+    npx shadcn@latest add @pixoui/<component-slug>
+
+Dependencies (foundation, the cn helper, sibling components, npm packages) are pulled in automatically. Import installed components from @/components/pixoui/<component-slug>. Theme via root attributes: data-theme=light|dark, data-style=lively|quiet, data-accent=blue|indigo|purple|pink|orange|yellow|green|teal|ink.
+
+## Docs
+
+- [Overview](/docs): getting started and the full component index.
+- [Installation](/docs/installation): registry setup, foundation install and the verified clean-app flow.
+- [Foundation](/docs/foundation): colour roles, type scale, radii, shadows, spacing and motion tokens.
+- [Icons](/docs/icons): the 120-icon library with search.
+
+## Buttons
+
+- [Button](/docs/components/button): The primary action control, with variants, sizes and press feedback. Install: npx shadcn@latest add @pixoui/button
+- [Icon button](/docs/components/icon-button): A square icon-only button that requires an accessible label. Install: npx shadcn@latest add @pixoui/icon-button
+- [Button group](/docs/components/button-group): Joined buttons that share corners and dividers as one control. Install: npx shadcn@latest add @pixoui/button-group
+- [Split button](/docs/components/split-button): A main action with a dropdown segment for secondary actions. Install: npx shadcn@latest add @pixoui/split-button
+- [Action button](/docs/components/action-button): A button that walks through rest, pending, done and error for async actions. Install: npx shadcn@latest add @pixoui/action-button
+- [Copy button](/docs/components/copy-button): Copies a value to the clipboard and confirms with a copied state. Install: npx shadcn@latest add @pixoui/copy-button
+- [Confirm button](/docs/components/confirm-button): A destructive action guarded by a two-step or hold-to-confirm gesture. Install: npx shadcn@latest add @pixoui/confirm-button
+- [Sign-in buttons](/docs/components/sign-in-buttons): A stack of provider sign-in buttons with generic glyphs. Install: npx shadcn@latest add @pixoui/sign-in-buttons
+
+## Text fields
+
+- [Input](/docs/components/input): A text field with sizes, prefix/suffix slots and valid/invalid states; ships with Field. Install: npx shadcn@latest add @pixoui/input
+- [Textarea](/docs/components/textarea): A multi-line text field with valid/invalid states and resize control. Install: npx shadcn@latest add @pixoui/textarea
+- [Search field](/docs/components/search-field): A search input with a leading glyph and a clear button. Install: npx shadcn@latest add @pixoui/search-field
+- [Secret field](/docs/components/secret-field): A password or API-key field with a show/hide toggle. Install: npx shadcn@latest add @pixoui/secret-field
+- [Inline edit](/docs/components/inline-edit): Click-to-edit text in place; Enter saves, Escape cancels. Install: npx shadcn@latest add @pixoui/inline-edit
+
+## Selects & toggles
+
+- [Checkbox](/docs/components/checkbox): A checkbox with checked, indeterminate and disabled states, plus a labelled row form. Install: npx shadcn@latest add @pixoui/checkbox
+- [Radio group](/docs/components/radio-group): A single choice from a list, with optional descriptions per option. Install: npx shadcn@latest add @pixoui/radio-group
+- [Switch](/docs/components/switch): An immediate on/off setting, with a labelled row form. Install: npx shadcn@latest add @pixoui/switch
+- [Segmented control](/docs/components/segmented-control): A single-select segmented control with counts and arrow-key navigation. Install: npx shadcn@latest add @pixoui/segmented-control
+- [Chip group](/docs/components/chip-group): Multi-select toggle chips for filters and topics. Install: npx shadcn@latest add @pixoui/chip-group
+
+## Alerts
+
+- [Toast](/docs/components/toast): Stacked transient notifications with variants and an optional action. Install: npx shadcn@latest add @pixoui/toast
+- [Alert](/docs/components/alert): An inline message with variant, optional action and dismiss. Install: npx shadcn@latest add @pixoui/alert
+- [Banner](/docs/components/banner): A full-width announcement bar for page-level messages. Install: npx shadcn@latest add @pixoui/banner
+
+## Status & progress
+
+- [Badge](/docs/components/badge): A small status label with tones, dot, icon and count forms. Install: npx shadcn@latest add @pixoui/badge
+- [Chip](/docs/components/chip): A removable, selectable tag for filters and token inputs. Install: npx shadcn@latest add @pixoui/chip
+- [Status dot](/docs/components/status-dot): A presence or status indicator with an optional pulse and label. Install: npx shadcn@latest add @pixoui/status-dot
+- [Meter](/docs/components/meter): A value bar with warning/danger thresholds and an accessible reading. Install: npx shadcn@latest add @pixoui/meter
+
+## Data display
+
+- [Avatar](/docs/components/avatar): A person or agent image with initials fallback, status dot and group form. Install: npx shadcn@latest add @pixoui/avatar
+- [List row](/docs/components/list-row): A leading/title/description/trailing row, interactive or static. Install: npx shadcn@latest add @pixoui/list-row
+- [Key-value list](/docs/components/key-value-list): A definition list for metadata pairs. Install: npx shadcn@latest add @pixoui/key-value-list
+- [Kbd](/docs/components/kbd): Keyboard key caps, single or as a chord. Install: npx shadcn@latest add @pixoui/kbd
+
+## Overlays & data
+
+- [Dropdown menu](/docs/components/dropdown-menu): A menu with checkbox and radio items, submenus and shortcut hints. Install: npx shadcn@latest add @pixoui/dropdown-menu
+- [Tabs](/docs/components/tabs): Underline or pill tabs with counts and full keyboard support. Install: npx shadcn@latest add @pixoui/tabs
+- [Tooltip](/docs/components/tooltip): A plain-text hint with an optional shortcut keycap. Install: npx shadcn@latest add @pixoui/tooltip
+- [Dialog](/docs/components/dialog): A modal dialog with scrim, sizes and a built-in close button. Install: npx shadcn@latest add @pixoui/dialog
+- [Drawer](/docs/components/drawer): A side or bottom panel built on dialog primitives. Install: npx shadcn@latest add @pixoui/drawer
+- [Popover](/docs/components/popover): A floating panel anchored to a trigger, for detail and small forms. Install: npx shadcn@latest add @pixoui/popover
+- [Data table](/docs/components/data-table): A sortable, selectable table with pagination and an empty state. Install: npx shadcn@latest add @pixoui/data-table
+
+## Chat
+
+- [Chat composer](/docs/components/chat-composer): The agent chat input: tray slots, attachments, effort and send/stop/queue states. Install: npx shadcn@latest add @pixoui/chat-composer
+- [Prompt input](/docs/components/prompt-input): A compact prompt field with suggestion chips. Install: npx shadcn@latest add @pixoui/prompt-input
+- [AI field](/docs/components/ai-field): A text field with a generate action and a loading shimmer. Install: npx shadcn@latest add @pixoui/ai-field
+- [Chat card](/docs/components/chat-card): A message card with role variants, actions, attachments and streaming state. Install: npx shadcn@latest add @pixoui/chat-card
+
+## Thinking & streaming
+
+- [Thinking state](/docs/components/thinking-state): A one-line agent activity row with elapsed timer and expandable detail. Install: npx shadcn@latest add @pixoui/thinking-state
+- [Thinking indicator](/docs/components/thinking-indicator): A dots or orb working indicator with rotating labels. Install: npx shadcn@latest add @pixoui/thinking-indicator
+- [Streaming text](/docs/components/streaming-text): A steady-pace answer reveal with a soft leading edge, plus a streaming hook. Install: npx shadcn@latest add @pixoui/streaming-text
+- [Chain of thought](/docs/components/chain-of-thought): A collapsible reasoning timeline with per-step status and tool sub-steps. Install: npx shadcn@latest add @pixoui/chain-of-thought
+
+## Tool calls & code
+
+- [Tool call](/docs/components/tool-call): A collapsible tool invocation with masked secrets and JSON args/result. Install: npx shadcn@latest add @pixoui/tool-call
+- [Code block](/docs/components/code-block): A code panel with filename header, line numbers and copy. Install: npx shadcn@latest add @pixoui/code-block
+- [Terminal output](/docs/components/terminal-output): Command output with exit code, ANSI tones, copy and folding. Install: npx shadcn@latest add @pixoui/terminal-output
+- [Inline diff](/docs/components/inline-diff): A unified diff with line numbers, context folding and word highlight. Install: npx shadcn@latest add @pixoui/inline-diff
+- [File edits](/docs/components/file-edits): An edited-files list with per-file accept/reject and diff slots. Install: npx shadcn@latest add @pixoui/file-edits
+
+## Agent runs
+
+- [Agent status](/docs/components/agent-status): An agent state label with an elapsed timer. Install: npx shadcn@latest add @pixoui/agent-status
+- [Agent avatar](/docs/components/agent-avatar): An agent identity avatar with a status ring. Install: npx shadcn@latest add @pixoui/agent-avatar
+- [Step list](/docs/components/step-list): Run steps with status, a connector line and expandable detail. Install: npx shadcn@latest add @pixoui/step-list
+- [Agent plan](/docs/components/agent-plan): A plan checklist with progress, approval and reorder callbacks. Install: npx shadcn@latest add @pixoui/agent-plan
+- [Background runs](/docs/components/background-runs): Background agent runs with status, elapsed time, progress and cancel. Install: npx shadcn@latest add @pixoui/background-runs
+- [Agent steering](/docs/components/agent-steering): A steering input with presets, a queue and redirect for a running agent. Install: npx shadcn@latest add @pixoui/agent-steering
+- [Run controls](/docs/components/run-controls): A pause/resume/stop/restart bar with confirm-stop. Install: npx shadcn@latest add @pixoui/run-controls
+- [Agent handoff](/docs/components/agent-handoff): A handoff card with reason, context summary and accept/decline. Install: npx shadcn@latest add @pixoui/agent-handoff
+
+## Human in the loop
+
+- [Approval card](/docs/components/approval-card): A hold-to-approve gate with a change list and a receipt fold. Install: npx shadcn@latest add @pixoui/approval-card
+- [Clarifying question](/docs/components/clarifying-question): An option picker with a free-text other, submit and skip. Install: npx shadcn@latest add @pixoui/clarifying-question
+- [Permission request](/docs/components/permission-request): Stacked access requests with risk level and allow/deny decisions. Install: npx shadcn@latest add @pixoui/permission-request
+
+## Models & context
+
+- [Usage meter](/docs/components/usage-meter): Token or cost usage with thresholds and a breakdown popover. Install: npx shadcn@latest add @pixoui/usage-meter
+- [Context window](/docs/components/context-window): A token budget bar or ring with segments, thresholds and breakdown. Install: npx shadcn@latest add @pixoui/context-window
+- [Context compaction](/docs/components/context-compaction): A compaction event card with before/after tokens and the summary. Install: npx shadcn@latest add @pixoui/context-compaction

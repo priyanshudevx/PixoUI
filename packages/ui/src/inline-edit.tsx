@@ -124,13 +124,21 @@ export function InlineEdit({
   }
 
   const isEmpty = value.length === 0;
+  const visibleText = isEmpty ? placeholder : value;
+  // Label-in-name (WCAG 2.5.3): the accessible name must contain the
+  // visible text, so "Edit project name" alone is not enough.
+  const accessibleName = editLabel
+    ? `${editLabel}: ${visibleText}`
+    : ariaLabel
+      ? `Edit ${ariaLabel}: ${visibleText}`
+      : undefined;
   return (
     <button
       type="button"
       data-slot="inline-edit"
       data-empty={isEmpty || undefined}
       disabled={disabled}
-      aria-label={editLabel ?? (ariaLabel ? `Edit ${ariaLabel}` : undefined)}
+      aria-label={accessibleName}
       onClick={startEditing}
       className={cn(
         "group inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-[var(--pixoui-radius-row)] px-2 py-1 text-start",

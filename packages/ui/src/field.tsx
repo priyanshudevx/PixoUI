@@ -45,7 +45,7 @@ const messageVariants = cva(
     variants: {
       tone: {
         description: "text-[var(--pixoui-text-muted)]",
-        error: "text-[var(--pixoui-danger)]",
+        error: "text-[var(--pixoui-danger-strong)]",
       },
     },
     defaultVariants: { tone: "description" },
@@ -62,7 +62,7 @@ const countVariants = cva(
       tone: {
         normal: "text-[var(--pixoui-text-muted)]",
         warning: "text-[var(--pixoui-warning)]",
-        over: "text-[var(--pixoui-danger)]",
+        over: "text-[var(--pixoui-danger-strong)]",
       },
     },
     defaultVariants: { tone: "normal" },
@@ -179,7 +179,7 @@ export function Field({
                 <span
                   data-slot="field-required-indicator"
                   aria-hidden="true"
-                  className="ms-0.5 text-[var(--pixoui-danger)]"
+                  className="ms-0.5 text-[var(--pixoui-danger-strong)]"
                 >
                   *
                 </span>

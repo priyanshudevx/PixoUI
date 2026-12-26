@@ -296,9 +296,7 @@ describe("FileEdits", () => {
       />,
     );
     expect(screen.queryByText("diff detail here")).not.toBeInTheDocument();
-    await userEvent.click(
-      screen.getByRole("button", { name: "Show changes to src/a.ts" }),
-    );
+    await userEvent.click(screen.getByRole("button", { name: /^src\/a\.ts/ }));
     expect(screen.getByText("diff detail here")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Accept all" }));
     expect(onAcceptAll).toHaveBeenCalledTimes(1);

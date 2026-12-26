@@ -34,9 +34,10 @@
   --pixoui-fill-soft: rgba(20, 20, 22, 0.028);
   --pixoui-control-hover: #ebebed;
 
-  /* accent (default blue) */
-  --pixoui-accent: oklch(0.6231 0.188 259.81);
-  --pixoui-accent-strong: oklch(0.5869 0.1749 259.58);
+  /* accent (default blue; fill/strong dark enough for WCAG AA text:
+     white on accent and accent-strong on background/subtle pass 4.5:1) */
+  --pixoui-accent: oklch(0.56 0.188 259.81);
+  --pixoui-accent-strong: oklch(0.53 0.1749 259.58);
   --pixoui-accent-subtle: oklch(0.9525 0.0212 259.19);
   --pixoui-on-accent: #ffffff;
   --pixoui-focus-ring: var(--pixoui-accent);
@@ -46,7 +47,7 @@
   --pixoui-success-subtle: oklch(0.962 0.032 150);
   --pixoui-warning: oklch(0.53 0.14 58);
   --pixoui-warning-subtle: oklch(0.966 0.04 80);
-  --pixoui-danger: #e5383b;
+  --pixoui-danger: #dc2f33;
   --pixoui-danger-subtle: oklch(0.962 0.025 25);
   --pixoui-info: oklch(0.55 0.16 250);
   --pixoui-info-subtle: oklch(0.962 0.025 250);
@@ -185,7 +186,7 @@
   --pixoui-success-subtle: oklch(0.29 0.05 152);
   --pixoui-warning: oklch(0.8 0.14 78);
   --pixoui-warning-subtle: oklch(0.3 0.05 78);
-  --pixoui-danger: #e5484d;
+  --pixoui-danger: #dc2f33;
   --pixoui-danger-subtle: oklch(0.29 0.06 24);
   --pixoui-info: oklch(0.74 0.13 248);
   --pixoui-info-subtle: oklch(0.29 0.05 248);

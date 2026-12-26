@@ -10,3 +10,10 @@ next-env.d.ts
 .DS_Store
 storybook-static/
 storybook.lock
+
+# Playwright (baselines committed as *.png.b64 text; PNGs decoded by
+# e2e/global-setup.ts, so the decoded files stay out of the repo)
+e2e/__screenshots__/**/*.png
+test-results/
+playwright-report/
+playwright/.cache/

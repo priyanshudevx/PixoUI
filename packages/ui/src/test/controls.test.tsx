@@ -210,7 +210,7 @@ describe("InlineEdit", () => {
         editLabel="Edit title"
       />,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Edit title" }));
+    await userEvent.click(screen.getByRole("button", { name: /Edit title:/ }));
     const input = screen.getByRole("textbox");
     await userEvent.clear(input);
     await userEvent.type(input, "New title{Enter}");
@@ -229,7 +229,7 @@ describe("InlineEdit", () => {
         editLabel="Edit title"
       />,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Edit title" }));
+    await userEvent.click(screen.getByRole("button", { name: /Edit title:/ }));
     const input = screen.getByRole("textbox");
     await userEvent.type(input, " changed{Escape}");
     expect(onCommit).not.toHaveBeenCalled();

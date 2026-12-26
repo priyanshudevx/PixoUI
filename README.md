@@ -16,9 +16,11 @@ reduced-motion) and a working shadcn-compatible registry: 65 items
 generated to `apps/docs/public/r/`, verified by installing
 foundation, button, chat-composer and approval-card into a clean
 Next.js app with the shadcn CLI and passing its production build.
-Next: per-component docs pages, Playwright/axe checks, registry
-hosting and llms.txt/MCP. See [docs/PLAN.md](docs/PLAN.md) for
-phases and what is pending, and [registry/README.md](registry/README.md)
+Per-component docs pages (/docs, 63 static component pages) and a
+generated llms.txt are in, plus Playwright e2e/visual tests and axe
+accessibility scans over the docs app (light + dark, no
+serious/critical violations). Next: registry hosting and MCP. See [docs/PLAN.md](docs/PLAN.md)
+for phases and what is pending, and [registry/README.md](registry/README.md)
 for consumer setup.
 
 ## Stack
@@ -35,13 +37,19 @@ for consumer setup.
 ```bash
 corepack enable
 pnpm install
-pnpm dev        # docs app
+pnpm dev           # docs app
 pnpm build
 pnpm typecheck
 pnpm lint
-pnpm test
-pnpm storybook
+pnpm test          # unit tests (Vitest)
+pnpm test:e2e      # Playwright e2e + visual baselines (docs app, port 3100)
+pnpm test:a11y     # axe accessibility scans (docs app, light + dark)
+pnpm storybook     # Storybook component playground at http://localhost:6006
 ```
+
+First Playwright run on a machine needs the browser once:
+`pnpm exec playwright install chromium` (add `--with-deps` on Linux
+CI images without browser libraries).
 
 ## Layout
 

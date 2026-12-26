@@ -329,7 +329,6 @@ export function FileEdits({
                       data-slot="file-edits-toggle"
                       aria-expanded={isExpanded}
                       aria-controls={detailId}
-                      aria-label={`${isExpanded ? "Hide" : "Show"} changes to ${file.path}`}
                       onClick={() => toggle(key)}
                       className={cn(
                         "flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-[var(--pixoui-radius-row)] px-1 py-0.5",

@@ -92,11 +92,10 @@ import {
   UsageMeter,
   useToast,
 } from "@pixoui/ui";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useState } from "react";
 import { IconsSection } from "./icons-section";
-
-type Theme = "light" | "dark";
-type Style = "lively" | "quiet";
+import { ThemeStyleSwitch } from "./theme-switch";
 
 export default function Home() {
   return (
@@ -110,8 +109,6 @@ export default function Home() {
 
 function Showcase() {
   const { success } = useToast();
-  const [theme, setTheme] = useState<Theme>("light");
-  const [style, setStyle] = useState<Style>("lively");
   const [actionState, setActionState] = useState<
     "rest" | "pending" | "done" | "error"
   >("rest");
@@ -129,17 +126,34 @@ function Showcase() {
     { id: "q1", text: "Keep the headline short" },
   ]);
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.dataset.style = style;
-  }, [theme, style]);
-
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-10 px-6 py-16">
       <header className="flex flex-col gap-3">
-        <p className="flex items-center gap-2 text-[length:var(--pixoui-text-caption)] font-[var(--pixoui-weight-medium)] tracking-wide text-[var(--pixoui-accent-strong)] uppercase">
-          <SparkIcon size={16} /> PixoUI
-        </p>
+        <div className="flex items-center gap-4">
+          <p className="flex items-center gap-2 text-[length:var(--pixoui-text-caption)] font-[var(--pixoui-weight-medium)] tracking-wide text-[var(--pixoui-accent-strong)] uppercase">
+            <SparkIcon size={16} /> PixoUI
+          </p>
+          <nav aria-label="Site" className="flex items-center gap-4">
+            <Link
+              href="/docs"
+              className="text-[var(--pixoui-text-secondary)] hover:text-[var(--pixoui-foreground)]"
+            >
+              Docs
+            </Link>
+            <Link
+              href="/docs/installation"
+              className="text-[var(--pixoui-text-secondary)] hover:text-[var(--pixoui-foreground)]"
+            >
+              Installation
+            </Link>
+            <Link
+              href="/docs/icons"
+              className="text-[var(--pixoui-text-secondary)] hover:text-[var(--pixoui-foreground)]"
+            >
+              Icons
+            </Link>
+          </nav>
+        </div>
         <h1 className="text-[length:var(--pixoui-text-display)] leading-[var(--pixoui-leading-display)] font-[var(--pixoui-weight-medium)] tracking-[var(--pixoui-tracking-display)]">
           A design system for AI products, built on one token layer.
         </h1>
@@ -150,33 +164,7 @@ function Showcase() {
         </p>
       </header>
 
-      <section className="flex flex-wrap items-center gap-3">
-        <Button
-          variant={theme === "light" ? "primary" : "secondary"}
-          onClick={() => setTheme("light")}
-        >
-          Light
-        </Button>
-        <Button
-          variant={theme === "dark" ? "primary" : "secondary"}
-          onClick={() => setTheme("dark")}
-        >
-          Dark
-        </Button>
-        <span className="mx-1 h-5 w-px bg-[var(--pixoui-border)]" />
-        <Button
-          variant={style === "lively" ? "primary" : "secondary"}
-          onClick={() => setStyle("lively")}
-        >
-          Lively
-        </Button>
-        <Button
-          variant={style === "quiet" ? "primary" : "secondary"}
-          onClick={() => setStyle("quiet")}
-        >
-          Quiet
-        </Button>
-      </section>
+      <ThemeStyleSwitch />
 
       <section className="flex flex-col gap-4 rounded-[var(--pixoui-radius-panel)] bg-[var(--pixoui-surface)] p-[var(--pixoui-card-padding)] shadow-[var(--pixoui-shadow-resting)]">
         <h2 className="text-[length:var(--pixoui-text-title)] leading-[var(--pixoui-leading-title)] font-[var(--pixoui-weight-medium)]">
