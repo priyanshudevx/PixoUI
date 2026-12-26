@@ -856,6 +856,218 @@
           "target": "components/pixoui/usage-meter.tsx"
         }
       ]
+    },
+    {
+      "name": "chat-card",
+      "type": "registry:ui",
+      "title": "Chat card",
+      "description": "Message card with role variants, actions, attachments and streaming state.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "foundation",
+        "agent-avatar",
+        "avatar",
+        "button",
+        "copy-button",
+        "icon-button"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/chat-card.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/chat-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chain-of-thought",
+      "type": "registry:ui",
+      "title": "Chain of thought",
+      "description": "Collapsible reasoning timeline with per-step status and tool sub-steps.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "badge", "button"],
+      "files": [
+        {
+          "path": "packages/ui/src/chain-of-thought.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/chain-of-thought.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-window",
+      "type": "registry:ui",
+      "title": "Context window",
+      "description": "Token budget bar/ring with segments, thresholds and breakdown.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "foundation",
+        "badge",
+        "button",
+        "popover",
+        "usage-meter"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/context-window.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/context-window.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-compaction",
+      "type": "registry:ui",
+      "title": "Context compaction",
+      "description": "Compaction event card with before/after tokens and summary.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "badge", "button", "usage-meter"],
+      "files": [
+        {
+          "path": "packages/ui/src/context-compaction.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/context-compaction.tsx"
+        }
+      ]
+    },
+    {
+      "name": "terminal-output",
+      "type": "registry:ui",
+      "title": "Terminal output",
+      "description": "Command output with exit code, ANSI tones, copy and folding.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "badge", "button", "copy-button"],
+      "files": [
+        {
+          "path": "packages/ui/src/terminal-output.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/terminal-output.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-diff",
+      "type": "registry:ui",
+      "title": "Inline diff",
+      "description": "Unified diff with line numbers, context folding and word highlight.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation"],
+      "files": [
+        {
+          "path": "packages/ui/src/inline-diff.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/inline-diff.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-edits",
+      "type": "registry:ui",
+      "title": "File edits",
+      "description": "Edited files list with per-file accept/reject and diff slots.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "badge", "button"],
+      "files": [
+        {
+          "path": "packages/ui/src/file-edits.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/file-edits.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-plan",
+      "type": "registry:ui",
+      "title": "Agent plan",
+      "description": "Plan checklist with progress, approval and reorder callbacks.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "foundation",
+        "badge",
+        "button",
+        "icon-button",
+        "meter"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/agent-plan.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/agent-plan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "background-runs",
+      "type": "registry:ui",
+      "title": "Background runs",
+      "description": "Background agent runs with status, elapsed, progress and cancel.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "foundation",
+        "agent-status",
+        "badge",
+        "button",
+        "meter",
+        "status-dot"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/background-runs.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/background-runs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-steering",
+      "type": "registry:ui",
+      "title": "Agent steering",
+      "description": "Steering input with presets, queue and redirect.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "button", "chip", "icon-button"],
+      "files": [
+        {
+          "path": "packages/ui/src/agent-steering.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/agent-steering.tsx"
+        }
+      ]
+    },
+    {
+      "name": "run-controls",
+      "type": "registry:ui",
+      "title": "Run controls",
+      "description": "Pause/resume/stop/restart bar with confirm-stop.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "foundation",
+        "agent-status",
+        "button",
+        "icon-button",
+        "status-dot"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/run-controls.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/run-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-handoff",
+      "type": "registry:ui",
+      "title": "Agent handoff",
+      "description": "Handoff card with reason, context summary and accept/decline.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["foundation", "agent-avatar", "button"],
+      "files": [
+        {
+          "path": "packages/ui/src/agent-handoff.tsx",
+          "type": "registry:ui",
+          "target": "components/pixoui/agent-handoff.tsx"
+        }
+      ]
     }
   ]
 }

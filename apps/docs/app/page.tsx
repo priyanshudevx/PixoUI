@@ -4,22 +4,30 @@ import { ArrowRightIcon, CheckIcon, SparkIcon } from "@pixoui/icons";
 import {
   ActionButton,
   AgentAvatar,
+  AgentHandoff,
+  AgentPlan,
   AgentStatus,
+  AgentSteering,
   AIField,
   Alert,
   ApprovalCard,
   Avatar,
   AvatarGroup,
+  BackgroundRuns,
   Badge,
   Banner,
   Button,
   ButtonGroup,
+  ChainOfThought,
+  ChatCard,
   ChatComposer,
   CheckboxRow,
   ChipGroup,
   ClarifyingQuestion,
   CodeBlock,
   ConfirmButton,
+  ContextCompaction,
+  ContextWindow,
   CopyButton,
   DataTable,
   Dialog,
@@ -45,7 +53,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   Field,
+  FileEdits,
   IconButton,
+  InlineDiff,
   InlineEdit,
   Input,
   Kbd,
@@ -58,6 +68,7 @@ import {
   PopoverTrigger,
   PromptInput,
   RadioGroup,
+  RunControls,
   SearchField,
   SecretField,
   SegmentedControl,
@@ -70,6 +81,7 @@ import {
   Tabs,
   TabsList,
   TabsPanel,
+  TerminalOutput,
   Textarea,
   ThinkingIndicator,
   ThinkingState,
@@ -109,6 +121,12 @@ function Showcase() {
   >("ready");
   const [answerKey, setAnswerKey] = useState(0);
   const [aiLoading, setAiLoading] = useState(false);
+  const [runState, setRunState] = useState<
+    "running" | "paused" | "stopped" | "done" | "error"
+  >("running");
+  const [queued, setQueued] = useState<{ id: string; text: string }[]>([
+    { id: "q1", text: "Keep the headline short" },
+  ]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -714,6 +732,167 @@ function Showcase() {
             { label: "Tools", value: 4200 },
           ]}
         />
+      </section>
+
+      <section className="flex flex-col gap-4 rounded-[var(--pixoui-radius-panel)] bg-[var(--pixoui-surface)] p-[var(--pixoui-card-padding)] shadow-[var(--pixoui-shadow-resting)]">
+        <h2 className="text-[length:var(--pixoui-text-title)] leading-[var(--pixoui-leading-title)] font-[var(--pixoui-weight-medium)]">
+          Agent run
+        </h2>
+        <ChatCard
+          variant="user"
+          name="You"
+          onEdit={() =>
+            success("Edit", {
+              description: "Message editing is a host action.",
+            })
+          }
+        >
+          Update the landing headline and run the checks.
+        </ChatCard>
+        <AgentPlan
+          description="Three steps, then a review before anything ships."
+          steps={[
+            { id: "p1", title: "Read the current headline", status: "done" },
+            {
+              id: "p2",
+              title: "Draft the replacement",
+              status: "running",
+              detail: "Two options drafted so far.",
+            },
+            { id: "p3", title: "Run the checks", status: "pending" },
+          ]}
+          onApprove={() => success("Plan approved")}
+        />
+        <ChainOfThought
+          steps={[
+            {
+              id: "c1",
+              title: "Located the headline component",
+              status: "done",
+              durationMs: 2400,
+            },
+            {
+              id: "c2",
+              title: "Compared tone options",
+              status: "running",
+              tools: [
+                { label: "search_files", status: "done", durationMs: 420 },
+              ],
+            },
+            { id: "c3", title: "Verify the build", status: "pending" },
+          ]}
+        />
+        <TerminalOutput
+          command="pnpm build"
+          exitCode={0}
+          durationMs={8200}
+          output={[
+            "Compiling routes…",
+            "✓ Build finished",
+            "2 routes prerendered",
+          ]}
+        />
+        <FileEdits
+          files={[
+            {
+              id: "f1",
+              path: "apps/docs/app/page.tsx",
+              additions: 2,
+              deletions: 1,
+              children: (
+                <InlineDiff
+                  hideHeader
+                  highlightWords
+                  diff={
+                    '--- a/apps/docs/app/page.tsx\n+++ b/apps/docs/app/page.tsx\n@@ -1,3 +1,3 @@\n const title = "Northloop";\n-const headline = "Welcome";\n+const headline = "Ship calmer releases";\n export default title;'
+                  }
+                />
+              ),
+            },
+          ]}
+          onAccept={() => success("Change accepted")}
+          onReject={() => success("Change rejected")}
+        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <ContextWindow
+            used={82000}
+            total={128000}
+            segments={[
+              { label: "System", tokens: 6000, tone: "neutral" },
+              { label: "History", tokens: 54000, tone: "accent" },
+              { label: "Tools", tokens: 22000, tone: "info" },
+            ]}
+          />
+          <ContextCompaction
+            status="done"
+            beforeTokens={118000}
+            afterTokens={36000}
+            durationMs={1400}
+            summary="Earlier turns were summarised into decisions, open questions and file references."
+          />
+        </div>
+        <BackgroundRuns
+          runs={[
+            {
+              id: "r1",
+              title: "Nightly checks",
+              status: "running",
+              elapsedSeconds: 95,
+              progress: 62,
+            },
+            { id: "r2", title: "Docs build", status: "queued" },
+            {
+              id: "r3",
+              title: "Icon audit",
+              status: "done",
+              elapsedSeconds: 240,
+            },
+          ]}
+          onCancel={(run) =>
+            success("Run cancelled", { description: run.title })
+          }
+          onOpen={(run) => success("Open run", { description: run.title })}
+        />
+        <RunControls
+          state={runState}
+          elapsedSeconds={95}
+          onPause={() => setRunState("paused")}
+          onResume={() => setRunState("running")}
+          onStop={() => setRunState("stopped")}
+          onRestart={() => setRunState("running")}
+        />
+        <AgentSteering
+          queued={queued}
+          presets={[
+            { id: "short", label: "Keep it short" },
+            { id: "tests", label: "Add tests first" },
+          ]}
+          onSubmit={(text) => {
+            setQueued((items) => [...items, { id: String(Date.now()), text }]);
+          }}
+          onRemoveQueued={(id) =>
+            setQueued((items) => items.filter((item) => item.id !== id))
+          }
+          onPause={() => setRunState("paused")}
+          onRedirect={(text) => {
+            success("Redirected", { description: text });
+          }}
+        />
+        <AgentHandoff
+          from={{ name: "Planner", role: "Planning" }}
+          to={{ name: "Builder", role: "Implementation" }}
+          reason="The plan is approved and ready to build."
+          contextSummary="Headline options, chosen tone, and the two files in scope travel with the handoff."
+          onAccept={() => success("Handoff accepted")}
+          onDecline={() => success("Handoff declined")}
+        />
+        <ChatCard
+          variant="assistant"
+          name="Northloop agent"
+          copyText="Draft ready for your review."
+        >
+          Draft ready for your review — the diff above is the only change.
+        </ChatCard>
       </section>
 
       <section className="flex flex-col gap-4 rounded-[var(--pixoui-radius-panel)] bg-[var(--pixoui-surface)] p-[var(--pixoui-card-padding)] shadow-[var(--pixoui-shadow-resting)]">

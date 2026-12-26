@@ -7,14 +7,17 @@ flat, outlined) — switched from a single token layer.
 
 ## Status
 
-Phase 3 batch 3: the full 36-item core kit plus the 15 free AI
-components are built — chat composer, prompt input, AI field, thinking
-state/indicator, streaming text, tool call, code block, approval card,
-clarifying question, permission request, agent status/avatar, step list
-and usage meter — on hardened foundation tokens, with Storybook
-stories, Vitest tests, a docs showcase (including a mini chat scene)
-and registry entries for every component. The 12 larger pro AI pieces
-are next (batch 4), as original designs.
+Phase 3 batch 4: all 63 planned components are built — the 36-item
+core kit plus the full 27-item AI set (chat composer, prompt input,
+AI field, thinking/streaming, tool call, code block, approval and
+permission flows, agent status/avatar, step list, usage meter, and
+the 12 larger agent pieces: chat card, chain of thought, context
+window/compaction, terminal output, inline diff, file edits, agent
+plan, background runs, agent steering, run controls and agent
+handoff) — on hardened foundation tokens, with Storybook stories,
+Vitest tests, a docs showcase (chat and agent-run scenes) and
+registry entries for every component. Next: the original icons
+batch, per-component docs pages and the registry install test.
 See [docs/PLAN.md](docs/PLAN.md) for phases and what is pending.
 
 ## Stack

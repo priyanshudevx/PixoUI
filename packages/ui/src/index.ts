@@ -5,11 +5,29 @@ export {
 } from "./action-button";
 export { AgentAvatar, type AgentAvatarProps } from "./agent-avatar";
 export {
+  AgentHandoff,
+  type AgentHandoffProps,
+  type HandoffAgent,
+  type HandoffStatus,
+} from "./agent-handoff";
+export {
+  AgentPlan,
+  type AgentPlanProps,
+  type AgentPlanStep,
+  type AgentPlanStepStatus,
+} from "./agent-plan";
+export {
   type AgentState,
   AgentStatus,
   type AgentStatusProps,
   formatElapsed,
 } from "./agent-status";
+export {
+  AgentSteering,
+  type AgentSteeringProps,
+  type QueuedInstruction,
+  type SteeringPreset,
+} from "./agent-steering";
 export { AIField, type AIFieldProps } from "./ai-field";
 export {
   Alert,
@@ -33,6 +51,12 @@ export {
   avatarInitials,
   avatarVariants,
 } from "./avatar";
+export {
+  type BackgroundRun,
+  type BackgroundRunStatus,
+  BackgroundRuns,
+  type BackgroundRunsProps,
+} from "./background-runs";
 export {
   Badge,
   BadgeCount,
@@ -59,6 +83,14 @@ export {
   type ButtonGroupProps,
   buttonGroupVariants,
 } from "./button-group";
+export {
+  ChainOfThought,
+  type ChainOfThoughtProps,
+  type ChainOfThoughtStatus,
+  type ChainOfThoughtStep,
+  type ChainOfThoughtToolStep,
+} from "./chain-of-thought";
+export { ChatCard, type ChatCardProps, type ChatCardRole } from "./chat-card";
 export {
   ChatComposer,
   type ChatComposerAttachment,
@@ -92,6 +124,18 @@ export {
   type ConfirmButtonMode,
   type ConfirmButtonProps,
 } from "./confirm-button";
+export {
+  ContextCompaction,
+  type ContextCompactionProps,
+  type ContextCompactionStatus,
+} from "./context-compaction";
+export {
+  type ContextSegmentTone,
+  ContextWindow,
+  type ContextWindowProps,
+  type ContextWindowSegment,
+  type ContextWindowTone,
+} from "./context-window";
 export { CopyButton, type CopyButtonProps } from "./copy-button";
 export {
   DataTable,
@@ -172,10 +216,24 @@ export {
   fieldMessageVariants,
 } from "./field";
 export {
+  type FileEdit,
+  type FileEditStatus,
+  FileEdits,
+  type FileEditsProps,
+} from "./file-edits";
+export {
   IconButton,
   type IconButtonProps,
   iconButtonVariants,
 } from "./icon-button";
+export {
+  type DiffLine,
+  type DiffLineType,
+  InlineDiff,
+  type InlineDiffProps,
+  type ParsedDiff,
+  parseUnifiedDiff,
+} from "./inline-diff";
 export { InlineEdit, type InlineEditProps } from "./inline-edit";
 export { Input, type InputProps, inputVariants } from "./input";
 export { Kbd, type KbdProps, kbdVariants } from "./kbd";
@@ -219,6 +277,11 @@ export {
   type RadioOption,
   radioItemVariants,
 } from "./radio-group";
+export {
+  type RunControlState,
+  RunControls,
+  type RunControlsProps,
+} from "./run-controls";
 export { SearchField, type SearchFieldProps } from "./search-field";
 export { SecretField, type SecretFieldProps } from "./secret-field";
 export {
@@ -280,6 +343,15 @@ export {
   tabsListVariants,
   tabsTriggerVariants,
 } from "./tabs";
+export {
+  type AnsiSegment,
+  parseAnsi,
+  stripAnsi,
+  type TerminalLine,
+  TerminalOutput,
+  type TerminalOutputProps,
+  type TerminalTone,
+} from "./terminal-output";
 export { Textarea, type TextareaProps, textareaVariants } from "./textarea";
 export {
   ThinkingIndicator,

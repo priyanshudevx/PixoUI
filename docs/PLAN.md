@@ -35,13 +35,16 @@ is an original implementation with its own naming, copy, icons and code.
      (hold-to-approve, change list, receipt fold), ClarifyingQuestion,
      PermissionRequest + stack, AgentStatus/AgentAvatar, StepList and
      UsageMeter — 15/15, with stories, tests, a docs chat scene and
-     registry entries. The 12 larger "pro" AI pieces from the inventory
-     (chat card, chain of thought, context window/compaction, terminal
-     output, inline diff, file edits, agent plan, background runs, agent
-     steering, run controls, agent handoff) are Batch 4, built as
-     original designs.
-  4. Icons: first 100–200 original core icons, then category by category.
-  5. Docs pages per component + full registry build + clean-app install
+     registry entries.
+  4. Larger AI pieces (done): chat card, chain of thought, context
+     window/compaction, terminal output (safe ANSI mapping), inline
+     diff (structured + unified parser, word highlight), file edits,
+     agent plan, background runs, agent steering, run controls and
+     agent handoff — 12/12 as original designs, with stories, tests,
+     a docs agent-run scene and registry entries. That completes the
+     63-component inventory: AI 27/27, core kit 36/36.
+  5. Icons: first 100–200 original core icons, then category by category.
+  6. Docs pages per component + full registry build + clean-app install
      test; llms.txt / MCP last.
 - **Phase 4 — Verify and ship.** Typecheck, lint, build, visual and
   accessibility checks, batch-wise pushes with verified reports.
@@ -52,9 +55,10 @@ is an original implementation with its own naming, copy, icons and code.
 models/context, tool calls/code, agent runs, human-in-the-loop) and a
 36-item core kit. Core kit status: 36/36 built (buttons 8, text fields 6,
 selects/toggles 5, alerts 3, status/progress 4, data display 5,
-dropdown/tabs/tooltip/data-table/foundation 5). AI status: free set
-15/15 built in Batch 3; the 12 pro pieces are Batch 4. Animated icons
-are a separate large set, built original in batches.
+dropdown/tabs/tooltip/data-table/foundation 5). AI status: 27/27 built
+(free set 15/15 in Batch 3, larger pieces 12/12 in Batch 4), so the
+planned inventory is 63/63. Animated icons are a separate large set,
+built original in batches.
 
 ## Definition of done (per component)
 
@@ -67,6 +71,6 @@ registry entry, and a visual check before it is called done.
 - Playwright visual tests and axe accessibility runs — not set up yet.
 - Registry hosting URL and consumer `components.json` namespace
   (`@pixoui`) — skeleton only until docs hosting is decided.
-- Pro AI piece detail is unverified (public previews only); Batch 4
-  builds them as original designs from the inventory structure.
+- Larger AI piece detail was unverified (public previews only); Batch 4
+  built them as original designs from the inventory structure.
 - Product name review before any public launch.
