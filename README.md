@@ -55,24 +55,31 @@ First Playwright run on a machine needs the browser once:
 `pnpm exec playwright install chromium` (add `--with-deps` on Linux
 CI images without browser libraries).
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare (Workers Static Assets)
 
 The docs site is fully static, so production hosting is a Next.js
-static export on Cloudflare Pages (free plan, commercial use allowed,
-unlimited bandwidth). One-time setup in the Cloudflare dashboard:
+static export on Cloudflare Workers Static Assets (free plan,
+commercial use allowed, unlimited bandwidth). `wrangler.jsonc` at the
+repo root points Wrangler at the export output (`apps/docs/out`), so
+the dashboard's Git flow needs no extra configuration. One-time setup:
 
-1. **Workers & Pages → Create → Pages → Connect to Git** and pick the
+1. **Workers & Pages → Create → Connect to Git** and pick the
    `priyanshudevx/PixoUI` repository (production branch: `main`).
-2. Build settings:
-   - **Framework preset:** None
+2. On the "Set up your application" screen:
+   - **Project name:** `pixoui`
    - **Build command:**
      `npx --yes pnpm@10.28.0 install --frozen-lockfile && npx --yes pnpm@10.28.0 deploy:build`
-   - **Build output directory:** `apps/docs/out`
-   - **Root directory:** leave empty (repo root)
-3. **Save and Deploy.** Every push to `main` then redeploys
-   automatically; pull requests get preview URLs.
-4. Custom domain later: project → **Custom domains → Set up a domain**
-   and follow the DNS prompts.
+   - **Deploy command:** `npx wrangler deploy` (default, leave as is)
+   - **Preview command:** `npx wrangler preview` (default, leave as is)
+3. **Deploy.** Every push to `main` then redeploys automatically;
+   other branches get preview URLs.
+4. Custom domain later: project → **Settings → Domains & Routes →
+   Add → Custom domain** and follow the DNS prompts.
+
+Alternative (Cloudflare Pages): **Workers & Pages → Create → Pages →
+Connect to Git**, same repository and build command, framework preset
+**None**, build output directory `apps/docs/out`, root directory
+empty, then **Save and Deploy**.
 
 Notes: Node is pinned by `.nvmrc` (22). `deploy:build` sets
 `NEXT_OUTPUT_EXPORT=1`, which switches `apps/docs/next.config.ts` to
@@ -81,8 +88,8 @@ Headers and redirects ship from `apps/docs/public/_headers` and
 `_redirects` (registry JSON gets JSON content type, 1-hour cache and
 open CORS; hashed assets are immutable). After deploy, consumers point
 the `@pixoui` registry namespace at
-`https://<your-pages-domain>/r/{name}.json` and `llms.txt` is live at
-the site root.
+`https://<your-domain>/r/{name}.json` and `llms.txt` is live at the
+site root.
 
 ## Layout
 
