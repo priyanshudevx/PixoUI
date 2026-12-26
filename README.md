@@ -7,19 +7,20 @@ flat, outlined) — switched from a single token layer.
 
 ## Status
 
-Phase 3 batch 1: hardened foundation tokens, the full Button family
-(Button, IconButton, ButtonGroup, SplitButton, ActionButton, CopyButton,
-ConfirmButton, SignInButtons), completed Input/Field states, Storybook
-with theme/style switching, Vitest tests, a docs showcase, and registry
-entries for every component so far. See [docs/PLAN.md](docs/PLAN.md)
-for phases and what is pending.
+Phase 3 batch 2: the full 36-item core kit is built — Button family,
+Input/Field and the rest of the text fields, selects/toggles, alerts,
+status/display, overlays (dropdown, tabs, tooltip, dialog, drawer,
+popover) and a sortable/selectable DataTable — on hardened foundation
+tokens, with Storybook stories, Vitest tests, a docs showcase and
+registry entries for every component. AI components are next (batch 3).
+See [docs/PLAN.md](docs/PLAN.md) for phases and what is pending.
 
 ## Stack
 
 - pnpm workspaces + Turborepo
 - Next.js (App Router), React 19, TypeScript
 - Tailwind CSS v4 with CSS-variable design tokens
-- Radix Slot, class-variance-authority, clsx + tailwind-merge
+- Radix primitives, class-variance-authority, clsx + tailwind-merge
 - Geist / Geist Mono (open licence)
 - Biome for lint/format
 

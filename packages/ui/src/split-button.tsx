@@ -3,6 +3,12 @@
 import type { ReactNode } from "react";
 import { Button, type ButtonProps } from "./button";
 import { ButtonGroup } from "./button-group";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "./dropdown-menu";
 import { IconButton } from "./icon-button";
 import { cn } from "./lib/cn";
 
@@ -21,6 +27,16 @@ function ChevronDownIcon() {
   );
 }
 
+export interface SplitButtonMenuItem {
+  label: ReactNode;
+  onSelect?: () => void;
+  disabled?: boolean;
+  destructive?: boolean;
+  /** Trailing shortcut hint, e.g. "⌘K". Visual only. */
+  shortcut?: ReactNode;
+  icon?: ReactNode;
+}
+
 export interface SplitButtonProps
   extends Omit<
     ButtonProps,
@@ -30,12 +46,28 @@ export interface SplitButtonProps
   /** Main action click. */
   onClick?: ButtonProps["onClick"];
   /**
-   * Chevron segment click. Placeholder callback: the Dropdown menu that
-   * will open from here arrives in Batch 2; until then the consumer decides
-   * what onMenuClick does.
+   * Menu entries for the chevron segment. When `menuItems` (or `menu`)
+   * is given, the chevron becomes a DropdownMenu trigger and Radix owns
+   * aria-expanded / keyboard behaviour.
+   */
+  menuItems?: SplitButtonMenuItem[];
+  /**
+   * Custom menu content (DropdownMenuItem / Label / Separator / Sub…)
+   * rendered inside the dropdown panel. Rendered after `menuItems`
+   * when both are given.
+   */
+  menu?: ReactNode;
+  /** Menu alignment relative to the chevron. Default "end". */
+  menuAlign?: "start" | "center" | "end";
+  /**
+   * Chevron segment click, only when no menu is given (backward
+   * compatible placeholder behaviour). Ignored in menu mode.
    */
   onMenuClick?: () => void;
-  /** Whether the (future Batch 2) menu is open; reflected as aria-expanded. */
+  /**
+   * Whether the menu is open; reflected as aria-expanded. Only used
+   * when no menu is given — in menu mode Radix manages it.
+   */
   menuExpanded?: boolean;
   /** Accessible name for the chevron segment. */
   menuLabel?: string;
@@ -46,6 +78,9 @@ export interface SplitButtonProps
 export function SplitButton({
   children,
   onClick,
+  menuItems,
+  menu,
+  menuAlign = "end",
   onMenuClick,
   menuExpanded = false,
   menuLabel = "More actions",
@@ -59,6 +94,29 @@ export function SplitButton({
   icon,
   ...props
 }: SplitButtonProps) {
+  const hasMenu = menuItems !== undefined || menu !== undefined;
+  const chevronDisabled = disabled || loading;
+
+  // In menu mode Radix injects aria-haspopup/aria-expanded/onClick via
+  // Slot; passing them here (even as undefined) would override Radix.
+  const chevron = (
+    <IconButton
+      aria-label={menuLabel}
+      {...(hasMenu
+        ? {}
+        : {
+            "aria-haspopup": "menu" as const,
+            "aria-expanded": menuExpanded,
+            onClick: () => onMenuClick?.(),
+          })}
+      variant={variant}
+      size={size}
+      disabled={chevronDisabled}
+    >
+      <ChevronDownIcon />
+    </IconButton>
+  );
+
   return (
     <ButtonGroup
       data-slot="split-button"
@@ -76,17 +134,31 @@ export function SplitButton({
       >
         {children}
       </Button>
-      <IconButton
-        aria-label={menuLabel}
-        aria-haspopup="menu"
-        aria-expanded={menuExpanded}
-        variant={variant}
-        size={size}
-        disabled={disabled || loading}
-        onClick={() => onMenuClick?.()}
-      >
-        <ChevronDownIcon />
-      </IconButton>
+      {hasMenu ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild disabled={chevronDisabled}>
+            {chevron}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align={menuAlign}>
+            {menuItems?.map((item, index) => (
+              <DropdownMenuItem
+                // biome-ignore lint/suspicious/noArrayIndexKey: menu entries are a static config list
+                key={index}
+                icon={item.icon}
+                shortcut={item.shortcut}
+                destructive={item.destructive}
+                disabled={item.disabled}
+                onSelect={() => item.onSelect?.()}
+              >
+                {item.label}
+              </DropdownMenuItem>
+            ))}
+            {menu}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+        chevron
+      )}
     </ButtonGroup>
   );
 }

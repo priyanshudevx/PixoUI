@@ -3,15 +3,67 @@
 import { ArrowRightIcon, CheckIcon, SparkIcon } from "@pixoui/icons";
 import {
   ActionButton,
+  Alert,
+  Avatar,
+  AvatarGroup,
+  Badge,
+  Banner,
   Button,
   ButtonGroup,
+  CheckboxRow,
+  ChipGroup,
   ConfirmButton,
   CopyButton,
+  DataTable,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
   Field,
   IconButton,
+  InlineEdit,
   Input,
+  Kbd,
+  KeyValueList,
+  ListRow,
+  Meter,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  RadioGroup,
+  SearchField,
+  SecretField,
+  SegmentedControl,
   SignInButtons,
   SplitButton,
+  StatusDot,
+  SwitchRow,
+  Tabs,
+  TabsList,
+  TabsPanel,
+  Textarea,
+  ToastProvider,
+  Tooltip,
+  TooltipProvider,
+  useToast,
 } from "@pixoui/ui";
 import { useEffect, useState } from "react";
 
@@ -19,12 +71,24 @@ type Theme = "light" | "dark";
 type Style = "lively" | "quiet";
 
 export default function Home() {
+  return (
+    <ToastProvider>
+      <TooltipProvider>
+        <Showcase />
+      </TooltipProvider>
+    </ToastProvider>
+  );
+}
+
+function Showcase() {
+  const { success } = useToast();
   const [theme, setTheme] = useState<Theme>("light");
   const [style, setStyle] = useState<Style>("lively");
   const [actionState, setActionState] = useState<
     "rest" | "pending" | "done" | "error"
   >("rest");
   const [slug, setSlug] = useState("northloop");
+  const [projectName, setProjectName] = useState("Northloop");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -145,7 +209,15 @@ export default function Home() {
             <Button variant="secondary">Week</Button>
             <Button variant="secondary">Month</Button>
           </ButtonGroup>
-          <SplitButton>Publish</SplitButton>
+          <SplitButton
+            menuItems={[
+              { label: "Publish now", shortcut: "⌘P" },
+              { label: "Schedule…", shortcut: "⌘S" },
+              { label: "Save draft", disabled: true },
+            ]}
+          >
+            Publish
+          </SplitButton>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <ActionButton
@@ -227,6 +299,353 @@ export default function Home() {
             onChange={(event) => setSlug(event.target.value)}
           />
         </Field>
+      </section>
+
+      <section className="flex flex-col gap-4 rounded-[var(--pixoui-radius-panel)] bg-[var(--pixoui-surface)] p-[var(--pixoui-card-padding)] shadow-[var(--pixoui-shadow-resting)]">
+        <h2 className="text-[length:var(--pixoui-text-title)] leading-[var(--pixoui-leading-title)] font-[var(--pixoui-weight-medium)]">
+          Controls
+        </h2>
+        <SegmentedControl
+          aria-label="View"
+          defaultValue="list"
+          options={[
+            { value: "list", label: "List", count: 12 },
+            { value: "board", label: "Board", count: 4 },
+            { value: "calendar", label: "Calendar" },
+          ]}
+        />
+        <ChipGroup
+          aria-label="Topics"
+          defaultValue={["design"]}
+          options={[
+            { value: "design", label: "Design" },
+            { value: "code", label: "Code" },
+            { value: "ai", label: "AI" },
+            { value: "docs", label: "Docs" },
+          ]}
+        />
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div className="flex flex-col gap-3">
+            <CheckboxRow
+              label="Email updates"
+              description="Weekly digest only."
+              defaultChecked
+            />
+            <CheckboxRow label="Select all files" checked="indeterminate" />
+            <SwitchRow
+              label="Notifications"
+              description="Push and email."
+              defaultChecked
+            />
+            <SwitchRow label="Auto-save" trailing />
+          </div>
+          <RadioGroup
+            aria-label="Plan"
+            defaultValue="pro"
+            options={[
+              {
+                value: "free",
+                label: "Free",
+                description: "For trying things out.",
+              },
+              { value: "pro", label: "Pro", description: "For everyday work." },
+              { value: "team", label: "Team", disabled: true },
+            ]}
+          />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <SearchField
+            placeholder="Search projects"
+            aria-label="Search projects"
+          />
+          <SecretField
+            placeholder="API key"
+            aria-label="API key"
+            defaultValue="sk-demo-key"
+          />
+        </div>
+        <Textarea
+          placeholder="Write a short brief…"
+          aria-label="Brief"
+          rows={3}
+        />
+        <p className="flex items-center gap-2 text-[var(--pixoui-text-secondary)]">
+          Project name:{" "}
+          <InlineEdit
+            value={projectName}
+            onCommit={setProjectName}
+            editLabel="Edit project name"
+          />
+          <span className="text-[length:var(--pixoui-text-caption)] text-[var(--pixoui-text-muted)]">
+            Enter saves, <Kbd>Esc</Kbd> cancels
+          </span>
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-4 rounded-[var(--pixoui-radius-panel)] bg-[var(--pixoui-surface)] p-[var(--pixoui-card-padding)] shadow-[var(--pixoui-shadow-resting)]">
+        <h2 className="text-[length:var(--pixoui-text-title)] leading-[var(--pixoui-leading-title)] font-[var(--pixoui-weight-medium)]">
+          Feedback and display
+        </h2>
+        <Banner variant="accent" dismissible>
+          Batch 2 is live — controls, overlays and the data table.
+        </Banner>
+        <Alert
+          variant="success"
+          title="Saved"
+          description="Your changes are live."
+          dismissible
+        />
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            variant="secondary"
+            onClick={() =>
+              success("Project saved", { description: "All changes synced." })
+            }
+          >
+            Show toast
+          </Button>
+          <Badge tone="success" dot>
+            Active
+          </Badge>
+          <Badge tone="warning" variant="outline">
+            Pending
+          </Badge>
+          <Badge tone="accent">Pro</Badge>
+          <StatusDot tone="success" pulse label="Live" showLabel />
+          <span className="flex items-center gap-1 text-[length:var(--pixoui-text-caption)] text-[var(--pixoui-text-muted)]">
+            Search <Kbd keys={["⌘", "K"]} />
+          </span>
+        </div>
+        <Meter label="Storage" value={72} valueText="72%" />
+        <div className="flex flex-col">
+          <ListRow
+            leading={<Avatar name="Asha Rao" size="sm" />}
+            title="Asha Rao"
+            description="asha@example.com"
+            trailing={
+              <Badge tone="success" dot>
+                Active
+              </Badge>
+            }
+            onClick={() => undefined}
+          />
+          <ListRow
+            leading={<Avatar name="Kabir Singh" size="sm" />}
+            title="Kabir Singh"
+            description="kabir@example.com"
+            trailing={
+              <Badge tone="warning" variant="outline">
+                Invited
+              </Badge>
+            }
+          />
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <AvatarGroup max={3} aria-label="Project members">
+            <Avatar name="Asha Rao" />
+            <Avatar name="Kabir Singh" />
+            <Avatar name="Meera Nair" />
+            <Avatar name="Dev Patel" />
+            <Avatar name="Ira Bose" />
+          </AvatarGroup>
+          <KeyValueList
+            items={[
+              { key: "Plan", value: "Pro" },
+              { key: "Seats", value: "12" },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4 rounded-[var(--pixoui-radius-panel)] bg-[var(--pixoui-surface)] p-[var(--pixoui-card-padding)] shadow-[var(--pixoui-shadow-resting)]">
+        <h2 className="text-[length:var(--pixoui-text-title)] leading-[var(--pixoui-leading-title)] font-[var(--pixoui-weight-medium)]">
+          Overlays
+        </h2>
+        <div className="flex flex-wrap items-center gap-3">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="secondary">Project actions</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuLabel>Project</DropdownMenuLabel>
+              <DropdownMenuItem shortcut="⌘E">Rename</DropdownMenuItem>
+              <DropdownMenuItem shortcut="⌘D">Duplicate</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem destructive>Delete project</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="secondary">Open dialog</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Publish project?</DialogTitle>
+                <DialogDescription>
+                  Anyone with the link will be able to view it.
+                </DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose asChild>
+                  <Button variant="ghost">Cancel</Button>
+                </DialogClose>
+                <DialogClose asChild>
+                  <Button>Publish</Button>
+                </DialogClose>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+          <Drawer>
+            <DrawerTrigger asChild>
+              <Button variant="secondary">Open drawer</Button>
+            </DrawerTrigger>
+            <DrawerContent side="right">
+              <DrawerHeader>
+                <DrawerTitle>Settings</DrawerTitle>
+                <DrawerDescription>Workspace preferences.</DrawerDescription>
+              </DrawerHeader>
+              <div className="flex flex-col gap-3 px-5">
+                <SwitchRow label="Notifications" defaultChecked />
+                <SwitchRow label="Auto-save" />
+              </div>
+              <DrawerFooter>
+                <DrawerClose asChild>
+                  <Button>Done</Button>
+                </DrawerClose>
+              </DrawerFooter>
+            </DrawerContent>
+          </Drawer>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="secondary">Popover</Button>
+            </PopoverTrigger>
+            <PopoverContent>
+              <p className="text-[length:var(--pixoui-text-body)]">
+                Small floating panel for extra detail.
+              </p>
+            </PopoverContent>
+          </Popover>
+          <Tooltip label="Create a new project" shortcut="⌘N">
+            <IconButton aria-label="Create project" variant="primary">
+              <SparkIcon />
+            </IconButton>
+          </Tooltip>
+        </div>
+        <Tabs defaultValue="overview" variant="pill">
+          <TabsList
+            aria-label="Project sections"
+            options={[
+              { value: "overview", label: "Overview" },
+              { value: "activity", label: "Activity", count: 4 },
+              { value: "settings", label: "Settings" },
+            ]}
+          />
+          <TabsPanel value="overview">
+            <p className="pt-3 text-[var(--pixoui-text-secondary)]">
+              Overview panel — arrow keys move between tabs.
+            </p>
+          </TabsPanel>
+          <TabsPanel value="activity">
+            <p className="pt-3 text-[var(--pixoui-text-secondary)]">
+              Four new events this week.
+            </p>
+          </TabsPanel>
+          <TabsPanel value="settings">
+            <p className="pt-3 text-[var(--pixoui-text-secondary)]">
+              Settings panel.
+            </p>
+          </TabsPanel>
+        </Tabs>
+      </section>
+
+      <section className="flex flex-col gap-4 rounded-[var(--pixoui-radius-panel)] bg-[var(--pixoui-surface)] p-[var(--pixoui-card-padding)] shadow-[var(--pixoui-shadow-resting)]">
+        <h2 className="text-[length:var(--pixoui-text-title)] leading-[var(--pixoui-leading-title)] font-[var(--pixoui-weight-medium)]">
+          Data table
+        </h2>
+        <DataTable
+          caption="Team members"
+          selectable
+          pageSize={4}
+          columns={[
+            {
+              key: "name",
+              header: "Name",
+              accessor: (row) => row.name,
+              sortable: true,
+            },
+            {
+              key: "role",
+              header: "Role",
+              accessor: (row) => row.role,
+              sortable: true,
+            },
+            {
+              key: "projects",
+              header: "Projects",
+              accessor: (row) => row.projects,
+              sortable: true,
+              align: "end",
+            },
+            {
+              key: "status",
+              header: "Status",
+              render: (row) => (
+                <Badge
+                  tone={row.status === "Active" ? "success" : "warning"}
+                  dot
+                >
+                  {row.status}
+                </Badge>
+              ),
+            },
+          ]}
+          data={[
+            {
+              id: "m1",
+              name: "Asha Rao",
+              role: "Designer",
+              projects: 8,
+              status: "Active",
+            },
+            {
+              id: "m2",
+              name: "Rohan Mehta",
+              role: "Engineer",
+              projects: 12,
+              status: "Active",
+            },
+            {
+              id: "m3",
+              name: "Kavya Nair",
+              role: "Designer",
+              projects: 5,
+              status: "Invited",
+            },
+            {
+              id: "m4",
+              name: "Dev Patel",
+              role: "Product",
+              projects: 3,
+              status: "Active",
+            },
+            {
+              id: "m5",
+              name: "Meera Joshi",
+              role: "Engineer",
+              projects: 9,
+              status: "Active",
+            },
+            {
+              id: "m6",
+              name: "Arjun Rao",
+              role: "Designer",
+              projects: 7,
+              status: "Invited",
+            },
+          ]}
+          rowKey={(row) => row.id}
+          getRowLabel={(row) => `Select ${row.name}`}
+        />
       </section>
     </main>
   );
