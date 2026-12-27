@@ -75,8 +75,11 @@ export {
   Button,
   ButtonCheckIcon,
   type ButtonProps,
+  type ButtonSize,
   ButtonSpinner,
+  type ButtonVariant,
   buttonVariants,
+  resolveButtonVariant,
 } from "./button";
 export {
   ButtonGroup,

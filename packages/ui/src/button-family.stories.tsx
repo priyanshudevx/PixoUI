@@ -21,11 +21,16 @@ type Story = StoryObj<typeof meta>;
 export const Variants: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button>Primary</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="subtle">Subtle</Button>
-      <Button variant="ghost">Ghost</Button>
-      <Button variant="destructive">Delete</Button>
+      <Button variant="primary">Get started</Button>
+      <Button>Continue</Button>
+      <Button variant="secondary-2">Skip</Button>
+      <Button variant="danger">Delete project</Button>
+      <Button variant="danger-quiet">Delete</Button>
+      <Button variant="soft">Soft</Button>
+      <Button variant="link">Learn more</Button>
+      <Button variant="primary" disabled>
+        Disabled
+      </Button>
       <Button disabled>Disabled</Button>
     </div>
   ),
@@ -33,12 +38,31 @@ export const Variants: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button size="xs">Extra small</Button>
-      <Button size="sm">Small</Button>
-      <Button size="md">Medium</Button>
-      <Button size="lg">Large</Button>
-      <Button size="xl">Extra large</Button>
+    <div className="flex flex-col items-start gap-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="primary" size="xs">
+          Extra small
+        </Button>
+        <Button variant="primary" size="sm">
+          Small
+        </Button>
+        <Button variant="primary" size="md">
+          Medium
+        </Button>
+        <Button variant="primary" size="lg">
+          Large
+        </Button>
+        <Button variant="primary" size="xl">
+          Extra large
+        </Button>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="xs">Extra small</Button>
+        <Button size="sm">Small</Button>
+        <Button size="md">Medium</Button>
+        <Button size="lg">Large</Button>
+        <Button size="xl">Extra large</Button>
+      </div>
     </div>
   ),
 };
@@ -69,7 +93,7 @@ export const IconButtons: Story = {
       <IconButton aria-label="More actions">
         <DotsGlyph />
       </IconButton>
-      <IconButton aria-label="Remove" variant="destructive" size="sm">
+      <IconButton aria-label="Remove" variant="danger" size="sm">
         <PlusGlyph />
       </IconButton>
     </div>

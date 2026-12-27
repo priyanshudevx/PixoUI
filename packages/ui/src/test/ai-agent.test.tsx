@@ -111,8 +111,9 @@ describe("PermissionRequest", () => {
     );
     expect(screen.getByText("High risk")).toBeInTheDocument();
     expect(screen.getByText("rm -rf .cache/build")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Allow once" })).toHaveClass(
-      /pixoui-danger/,
+    expect(screen.getByRole("button", { name: "Allow once" })).toHaveAttribute(
+      "data-variant",
+      "danger",
     );
   });
 });

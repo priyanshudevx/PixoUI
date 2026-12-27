@@ -420,14 +420,30 @@ export const DEMOS: Record<ComponentSlug, ComponentType> = {
   button: () => (
     <Stack>
       <Row>
-        <Button>
-          Continue <ArrowRightIcon />
+        <Button variant="primary">Get started</Button>
+        <Button>Continue</Button>
+        <Button variant="secondary-2">Skip</Button>
+        <Button variant="danger">Delete project</Button>
+        <Button variant="danger-quiet">Delete</Button>
+        <Button variant="soft">Soft</Button>
+        <Button variant="link">Learn more</Button>
+      </Row>
+      <Row>
+        <Button variant="primary" size="xs">
+          Extra small
         </Button>
-        <Button variant="secondary">Secondary</Button>
-        <Button variant="subtle">Subtle</Button>
-        <Button variant="ghost">Ghost</Button>
-        <Button variant="destructive">Delete</Button>
-        <Button disabled>Disabled</Button>
+        <Button variant="primary" size="sm">
+          Small
+        </Button>
+        <Button variant="primary" size="md">
+          Medium
+        </Button>
+        <Button variant="primary" size="lg">
+          Large
+        </Button>
+        <Button variant="primary" size="xl">
+          Extra large
+        </Button>
       </Row>
       <Row>
         <Button size="xs">Extra small</Button>
@@ -435,10 +451,24 @@ export const DEMOS: Record<ComponentSlug, ComponentType> = {
         <Button size="md">Medium</Button>
         <Button size="lg">Large</Button>
         <Button size="xl">Extra large</Button>
+      </Row>
+      <Row>
+        <Button variant="primary" icon={<PlusIcon />}>
+          New project
+        </Button>
+        <Button iconEnd={<ArrowRightIcon />}>Next step</Button>
+        <Button variant="primary" badge={4}>
+          Review
+        </Button>
+        <Button shortcut={["⌘", "K"]}>Search</Button>
         <Button loading loadingLabel="Saving">
           Save
         </Button>
         <Button done>Saved</Button>
+        <Button variant="primary" disabled>
+          Unavailable
+        </Button>
+        <Button disabled>Disabled</Button>
       </Row>
     </Stack>
   ),

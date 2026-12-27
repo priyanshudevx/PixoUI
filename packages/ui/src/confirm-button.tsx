@@ -9,7 +9,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { type ButtonProps, buttonVariants } from "./button";
+import {
+  type ButtonProps,
+  buttonVariants,
+  resolveButtonVariant,
+} from "./button";
 import { cn } from "./lib/cn";
 
 export type ConfirmButtonMode = "two-step" | "hold";
@@ -49,7 +53,7 @@ export function ConfirmButton({
   confirmLabel,
   holdDuration = 1200,
   resetTimeout = 3000,
-  variant = "destructive",
+  variant = "danger",
   size,
   block,
   icon,
@@ -166,6 +170,10 @@ export function ConfirmButton({
       type={type}
       disabled={disabled}
       data-slot="confirm-button"
+      data-variant={resolveButtonVariant(variant)}
+      data-size={size ?? "md"}
+      data-block={block || undefined}
+      data-lead={icon ? true : undefined}
       data-mode={mode}
       data-state={active ? (mode === "hold" ? "holding" : "armed") : "idle"}
       aria-live="polite"
@@ -198,7 +206,7 @@ export function ConfirmButton({
         />
       )}
       {icon}
-      <span className="relative">{label}</span>
+      <span className="pixoui-btn-label relative">{label}</span>
     </button>
   );
 }

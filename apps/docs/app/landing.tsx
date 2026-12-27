@@ -135,7 +135,7 @@ function Hero() {
         on your root element.
       </p>
       <div className="flex flex-wrap items-center gap-3">
-        <Button asChild size="lg">
+        <Button asChild size="lg" variant="primary">
           <Link href="/docs">
             Browse components <IconArrowRight />
           </Link>
@@ -289,12 +289,12 @@ function CoreBento() {
           Buttons &amp; states
         </h3>
         <div className="flex flex-wrap items-center gap-2">
-          <Button>
+          <Button variant="primary">
             Continue <IconArrowRight />
           </Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="subtle">Subtle</Button>
-          <Button variant="ghost">Ghost</Button>
+          <Button>Secondary</Button>
+          <Button variant="soft">Soft</Button>
+          <Button variant="secondary-2">Skip</Button>
           <Button loading loadingLabel="Saving">
             Save
           </Button>
@@ -403,7 +403,7 @@ function CoreBento() {
                   <Button variant="ghost">Cancel</Button>
                 </DialogClose>
                 <DialogClose asChild>
-                  <Button>Publish</Button>
+                  <Button variant="primary">Publish</Button>
                 </DialogClose>
               </DialogFooter>
             </DialogContent>
@@ -748,9 +748,9 @@ function ThemeSection() {
         </Field>
         <Meter label="Usage" value={45} valueText="45%" />
         <div className="flex flex-wrap gap-2">
-          <Button>Primary action</Button>
+          <Button variant="primary">Primary action</Button>
           <Button variant="secondary">Secondary</Button>
-          <Button variant="subtle">Subtle</Button>
+          <Button variant="soft">Soft</Button>
         </div>
       </div>
     </section>
@@ -1037,7 +1037,7 @@ function Pricing() {
             </ul>
             <div className="mt-auto pt-2">
               {plan.available ? (
-                <Button asChild block>
+                <Button asChild block variant="primary">
                   <Link href="/docs/installation">Get started</Link>
                 </Button>
               ) : (
@@ -1069,7 +1069,7 @@ function FinalCta() {
           component — the docs walk through every step.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Button asChild size="lg">
+          <Button asChild size="lg" variant="primary">
             <Link href="/docs/installation">
               Get started <IconArrowRight />
             </Link>

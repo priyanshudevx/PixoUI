@@ -53,11 +53,15 @@ export const COMPONENTS = [
     name: "Button",
     category: "Buttons",
     description:
-      "The primary action control, with variants, sizes and press feedback.",
+      "Seven styles and five sizes, with icons, a count, a shortcut, loading and done.",
     usage: `import { Button } from "@/components/pixoui/button";
 
 export function Example() {
-  return <Button onClick={() => save()}>Save changes</Button>;
+  return (
+    <Button variant="primary" onClick={() => save()}>
+      Save changes
+    </Button>
+  );
 }`,
     props: [
       [
@@ -69,13 +73,15 @@ export function Example() {
       ["loading", "boolean", "false"],
       ["loadingLabel", "ReactNode"],
       ["done", "boolean", "false"],
+      ["badge", "ReactNode"],
+      ["shortcut", "string[]"],
       ["icon / iconEnd", "ReactNode"],
       ["block", "boolean", "false"],
       ["asChild", "boolean", "false"],
       ["reserveWidth", "boolean", "false"],
     ],
     notes:
-      'Loading shows a spinner, sets aria-busy and ignores clicks while keeping focus. Done swaps the leading slot for a check. asChild renders the button styles onto a single child element (for links). Native button attributes pass through; type defaults to "button".',
+      "Primary is one per surface; secondary (white with a border) is the default. Heights: xs 24, sm 28, md 32, lg 36, xl 44 — quiet is 2px less at each size. It dips slightly when pressed and brightens on hover. Loading shows a spinner, sets aria-busy and ignores clicks while keeping focus; done swaps the leading slot for a green check (the label colour on primary and danger). Old variant names still render: ghost/tertiary as secondary-2, subtle as soft, destructive as danger.",
   },
   {
     slug: "icon-button",

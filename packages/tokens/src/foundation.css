@@ -154,8 +154,8 @@
   --pixoui-shadow-resting:
     0 1px 2px oklch(0 0 0 / 0.04), 0 2px 8px -2px oklch(0 0 0 / 0.06);
   --pixoui-shadow-control:
-    inset 0 1px 0 oklch(1 0 0 / 0.22), 0 0 0 1px rgba(0, 0, 0, 0.045),
-    0 1px 1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+    0 0 0 1px rgba(0, 0, 0, 0.043), 0 1px 1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.05);
   --pixoui-shadow-raised:
     0 0 0 1px rgba(0, 0, 0, 0.045), 0 16px 32px -8px rgba(23, 23, 26, 0.07);
   --pixoui-shadow-floating:
@@ -232,7 +232,9 @@
   --pixoui-focus-offset: 1px;
   --pixoui-press-scale: 0.98;
   --pixoui-shadow-resting: none;
-  --pixoui-shadow-control: 0 0 0 0.5px var(--pixoui-border);
+  --pixoui-shadow-control:
+    0 0 0 0.5px rgba(20, 20, 22, 0.07), 0 1px 1px -1px rgba(20, 20, 22, 0.12),
+    0 1px 2px rgba(20, 20, 22, 0.05);
   --pixoui-shadow-raised:
     0 0 0 0.5px rgba(20, 20, 22, 0.07), 0 1px 1px -1px rgba(20, 20, 22, 0.1),
     0 1px 2px rgba(20, 20, 22, 0.04);
@@ -241,6 +243,14 @@
 }
 [data-theme="dark"][data-style="quiet"] {
   --pixoui-background: #0b0b0c;
+  --pixoui-shadow-control:
+    0 0 0 0.5px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 1px 2px rgba(0, 0, 0, 0.45);
+  --pixoui-shadow-raised:
+    0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --pixoui-shadow-floating:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 12px 28px -8px rgba(0, 0, 0, 0.6);
 }
 
 /* accents: fill / strong / subtle (light values; dark strong+subtle below) */
@@ -332,4 +342,879 @@
     /* spinners hold under reduced motion: components add motion-reduce:animate-none */
     --pixoui-press-scale: 1;
   }
+}
+
+/*
+ * Button visual system.
+ * One class (.pixoui-btn) + data-variant / data-size attributes, so Button,
+ * IconButton and the rest of the family share the exact same rendering.
+ * Lively: pill radius, layered glass shadows (rim, top highlight, fade,
+ * bottom glow, band) and a soft drop. Quiet: small per-size radius, flat
+ * fill, hairline ring and a 1px edge. Hover brightens; press dips.
+ */
+.pixoui-btn {
+  --btn-h: var(--pixoui-control-md);
+  --btn-px: 14px;
+  --btn-r: 999px;
+  --btn-fs: 14px;
+  --btn-gap: 6px;
+  --btn-ic: 16px;
+  --btn-weight: var(--pixoui-weight-regular);
+  --btn-under: var(--pixoui-background);
+  --btn-fill: oklch(from var(--btn-under) min(calc(l + 0.012), 0.982) c h);
+  --btn-fill-h: oklch(from var(--btn-under) min(calc(l + 0.03), 1) c h);
+  --btn-fill-a: oklch(
+    from var(--btn-under) calc(min(calc(l + 0.012), 0.982) - 0.012) c h
+  );
+  --btn-fill-x: color-mix(in srgb, var(--btn-under), #000 2%);
+  --btn-fg: var(--pixoui-foreground);
+  --btn-fg-x: color-mix(
+    in srgb,
+    var(--pixoui-foreground) 30%,
+    var(--btn-under)
+  );
+  --btn-ic-c: oklch(0.6483 0.0073 286.19);
+  --btn-rim: rgba(0, 0, 0, 0.075);
+  --btn-rim-h: rgba(0, 0, 0, 0.075);
+  --btn-rim-end: rgba(0, 0, 0, 0.13);
+  --btn-rim-end-h: rgba(0, 0, 0, 0.13);
+  --btn-above: rgba(255, 255, 255, 0.55);
+  --btn-top: #ffffff;
+  --btn-top-h: #ffffff;
+  --btn-top-a: transparent;
+  --btn-fade: rgba(255, 255, 255, 0.7);
+  --btn-fade-h: rgba(255, 255, 255, 0.7);
+  --btn-glow: #ffffff;
+  --btn-glow-h: #ffffff;
+  --btn-glow-a: transparent;
+  --btn-band: rgba(0, 0, 0, 0.024);
+  --btn-band-h: rgba(0, 0, 0, 0.012);
+  --btn-band-a: rgba(0, 0, 0, 0.035);
+  --btn-ty: 1.1px;
+  --btn-fy: 6.5px;
+  --btn-fb: 5px;
+  --btn-fsp: -3px;
+  --btn-gy: 2px;
+  --btn-gb: 1.5px;
+  --btn-gsp: -1px;
+  --btn-by: 17px;
+  --btn-bb: 12px;
+  --btn-bsp: -7px;
+  --btn-drop:
+    0 6px 12px -4px rgba(0, 0, 0, 0.016), 0 12px 24px -10px rgba(0, 0, 0, 0.016);
+  --btn-drop-h: var(--btn-drop);
+  --btn-drop-a: 0 2px 5px -3px rgba(0, 0, 0, 0.08);
+  --btn-sheen: none;
+  --btn-sheen-h: none;
+  --btn-focus-c: rgba(120, 120, 128, 0.28);
+  --btn-ok: #16a34a;
+  --btn-chip: color-mix(in srgb, var(--pixoui-foreground) 7%, transparent);
+  --btn-chip-fg: var(--pixoui-text-muted);
+  isolation: isolate;
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  height: var(--btn-h);
+  min-width: var(--btn-h);
+  padding: 0 var(--btn-px);
+  border: 0;
+  border-radius: var(--btn-r);
+  background-color: var(--btn-fill);
+  background-image: var(--btn-sheen);
+  box-shadow:
+    inset 0 0 0 0.5px var(--btn-rim),
+    inset 0.75px 0 0 0 var(--btn-rim-end),
+    inset -0.75px 0 0 0 var(--btn-rim-end),
+    0 -0.5px 0 var(--btn-above),
+    inset 0 var(--btn-ty) 0 var(--btn-top),
+    inset 0 var(--btn-fy) var(--btn-fb) var(--btn-fsp) var(--btn-fade),
+    inset 0 calc(var(--btn-gy) * -1) var(--btn-gb) var(--btn-gsp)
+    var(--btn-glow),
+    inset 0 var(--btn-by) var(--btn-bb) var(--btn-bsp) var(--btn-band),
+    var(--btn-drop);
+  color: var(--btn-fg);
+  font-family: var(--pixoui-font-sans);
+  font-size: var(--btn-fs);
+  font-weight: var(--btn-weight);
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.15s ease-out,
+    background-color 0.15s,
+    box-shadow 0.15s,
+    color 0.15s;
+}
+/* 44px touch area on small sizes without changing the visual height */
+.pixoui-btn::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((var(--btn-h) - 44px) / 2)) 0;
+}
+.pixoui-btn > * {
+  position: relative;
+  z-index: 2;
+}
+.pixoui-btn svg {
+  width: var(--btn-ic);
+  height: var(--btn-ic);
+  flex: none;
+  color: var(--btn-ic-c);
+  transition: color 0.15s;
+}
+.pixoui-btn[data-icon-only] svg,
+.pixoui-btn[data-done] svg {
+  color: currentColor;
+}
+.pixoui-btn[data-done] svg[data-slot="button-check"] {
+  color: var(--btn-ok);
+}
+.pixoui-btn[data-variant="primary"][data-done] svg[data-slot="button-check"],
+.pixoui-btn[data-variant="danger"][data-done] svg[data-slot="button-check"] {
+  color: currentColor;
+}
+
+/* sizes: height comes from the control scale (quiet is 2px less) */
+.pixoui-btn[data-size="xs"] {
+  --btn-h: var(--pixoui-control-xs);
+  --btn-px: 9px;
+  --btn-fs: 12px;
+  --btn-gap: 4px;
+  --btn-ic: 13px;
+  --btn-ty: 0.8px;
+  --btn-fy: 4.5px;
+  --btn-fb: 3.5px;
+  --btn-fsp: -2px;
+  --btn-gy: 1.5px;
+  --btn-gb: 1px;
+  --btn-gsp: -0.75px;
+  --btn-by: 13px;
+  --btn-bb: 9px;
+  --btn-bsp: -5px;
+  letter-spacing: 0.006em;
+}
+.pixoui-btn[data-size="sm"] {
+  --btn-h: var(--pixoui-control-sm);
+  --btn-px: 11px;
+  --btn-fs: 13px;
+  --btn-gap: 5px;
+  --btn-ic: 14px;
+  --btn-ty: 1px;
+  --btn-fy: 5.5px;
+  --btn-fb: 4.5px;
+  --btn-gy: 1.75px;
+  --btn-gb: 1.25px;
+  --btn-gsp: -0.75px;
+  --btn-by: 15px;
+  --btn-bb: 10px;
+  --btn-bsp: -6px;
+  letter-spacing: 0.002em;
+}
+.pixoui-btn[data-size="lg"] {
+  --btn-h: var(--pixoui-control-lg);
+  --btn-px: 16px;
+  --btn-gap: 7px;
+  --btn-ty: 1.2px;
+  --btn-fy: 7px;
+  --btn-fb: 5.5px;
+  --btn-gy: 2.2px;
+  --btn-gb: 1.75px;
+  --btn-by: 19px;
+  --btn-bb: 13px;
+  --btn-bsp: -7.5px;
+}
+.pixoui-btn[data-size="xl"] {
+  --btn-h: var(--pixoui-control-xl);
+  --btn-px: 19px;
+  --btn-fs: 16px;
+  --btn-gap: 8px;
+  --btn-ic: 18px;
+  --btn-ty: 1.4px;
+  --btn-fy: 9px;
+  --btn-fb: 7px;
+  --btn-fsp: -4px;
+  --btn-gy: 2.5px;
+  --btn-gb: 2px;
+  --btn-by: 24px;
+  --btn-bb: 16px;
+  --btn-bsp: -9px;
+  letter-spacing: -0.008em;
+}
+.pixoui-btn[data-icon-only] {
+  width: var(--btn-h);
+  padding: 0;
+}
+.pixoui-btn[data-lead] {
+  padding-inline-start: calc(var(--btn-px) - 2px);
+}
+.pixoui-btn[data-trail] {
+  padding-inline-end: calc(var(--btn-px) - 2px);
+}
+.pixoui-btn[data-block] {
+  width: 100%;
+}
+
+/* primary / danger: solid fill, white top light, gradient rim */
+.pixoui-btn[data-variant="primary"],
+.pixoui-btn[data-variant="danger"] {
+  --btn-p: var(--pixoui-accent);
+  --btn-p-fg: var(--pixoui-on-accent);
+  --btn-weight: var(--pixoui-weight-medium);
+  --btn-fill: var(--btn-p);
+  --btn-fill-h: color-mix(in srgb, var(--btn-p), #fff 7%);
+  --btn-fill-a: color-mix(in srgb, var(--btn-p), #000 4%);
+  --btn-fill-x: color-mix(in srgb, var(--btn-p) 45%, var(--btn-under));
+  --btn-fg: var(--btn-p-fg);
+  --btn-fg-x: color-mix(in srgb, var(--btn-p-fg) 80%, transparent);
+  --btn-ic-c: var(--btn-p-fg);
+  --btn-chip: color-mix(in srgb, var(--btn-p-fg) 22%, transparent);
+  --btn-chip-fg: color-mix(in srgb, var(--btn-p-fg) 85%, transparent);
+  --btn-rim: transparent;
+  --btn-rim-h: transparent;
+  --btn-rim-end: transparent;
+  --btn-rim-end-h: transparent;
+  --btn-above: rgba(255, 255, 255, 0.5);
+  --btn-top: rgba(255, 255, 255, 0.5);
+  --btn-top-h: rgba(255, 255, 255, 0.7);
+  --btn-top-a: rgba(255, 255, 255, 0.22);
+  --btn-fade: rgba(255, 255, 255, 0.16);
+  --btn-fade-h: rgba(255, 255, 255, 0.24);
+  --btn-glow: rgba(255, 255, 255, 0.38);
+  --btn-glow-h: rgba(255, 255, 255, 0.55);
+  --btn-glow-a: rgba(255, 255, 255, 0.18);
+  --btn-band: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--btn-p), #000 55%) 16%,
+    transparent
+  );
+  --btn-band-h: var(--btn-band);
+  --btn-band-a: var(--btn-band);
+  --btn-drop:
+    0 6px 12px -4px rgba(0, 0, 0, 0.05), 0 12px 24px -10px rgba(0, 0, 0, 0.04);
+  --btn-drop-h:
+    0 4px 14px -5px color-mix(in srgb, var(--btn-p) 45%, transparent),
+    0 10px 24px -12px color-mix(in srgb, var(--btn-p) 35%, transparent);
+  --btn-drop-a: 0 2px 5px -3px rgba(0, 0, 0, 0.1);
+  --btn-sheen-h:
+    radial-gradient(
+      110% 75% at 30% -15%,
+      rgba(255, 255, 255, 0.32),
+      transparent 62%
+    ),
+    radial-gradient(
+      60% 50% at 85% 120%,
+      rgba(255, 255, 255, 0.16),
+      transparent 70%
+    );
+}
+.pixoui-btn[data-variant="danger"] {
+  --btn-p: var(--pixoui-danger);
+  --btn-p-fg: var(--pixoui-on-danger);
+  --btn-top: rgba(255, 255, 255, 0.45);
+  --btn-fade: rgba(255, 255, 255, 0.14);
+  --btn-glow: rgba(255, 255, 255, 0.34);
+}
+.pixoui-btn[data-variant="primary"]::after,
+.pixoui-btn[data-variant="danger"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    color-mix(
+      in srgb,
+      color-mix(in srgb, var(--btn-p), #000 42%) 85%,
+      transparent
+    ),
+    color-mix(
+        in srgb,
+        color-mix(in srgb, var(--btn-p), #000 8%) 55%,
+        transparent
+      )
+      16%,
+    color-mix(
+        in srgb,
+        color-mix(in srgb, var(--btn-p), #fff 48%) 55%,
+        transparent
+      )
+      50%,
+    color-mix(
+        in srgb,
+        color-mix(in srgb, var(--btn-p), #000 8%) 55%,
+        transparent
+      )
+      84%,
+    color-mix(
+      in srgb,
+      color-mix(in srgb, var(--btn-p), #000 42%) 85%,
+      transparent
+    )
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.15s;
+}
+.pixoui-btn[data-variant="primary"]:hover::after,
+.pixoui-btn[data-variant="danger"]:hover::after {
+  opacity: 0.55;
+}
+
+/* danger-quiet: secondary surface, red label */
+.pixoui-btn[data-variant="danger-quiet"] {
+  --btn-fg: #c9332e;
+  --btn-ic-c: #c9332e;
+}
+
+/* flat variants: no glass layers */
+.pixoui-btn[data-variant="secondary-2"],
+.pixoui-btn[data-variant="soft"],
+.pixoui-btn[data-variant="link"] {
+  --btn-rim: transparent;
+  --btn-rim-h: transparent;
+  --btn-rim-end: transparent;
+  --btn-rim-end-h: transparent;
+  --btn-above: transparent;
+  --btn-top: transparent;
+  --btn-top-h: transparent;
+  --btn-fade: transparent;
+  --btn-fade-h: transparent;
+  --btn-glow: transparent;
+  --btn-glow-h: transparent;
+  --btn-band: transparent;
+  --btn-band-h: transparent;
+  --btn-band-a: transparent;
+  --btn-drop: 0 0 transparent;
+  --btn-drop-h: 0 0 transparent;
+  --btn-drop-a: 0 0 transparent;
+}
+.pixoui-btn[data-variant="secondary-2"] {
+  --btn-fill: transparent;
+  --btn-fill-h: color-mix(in srgb, var(--pixoui-foreground) 5%, transparent);
+  --btn-fill-a: color-mix(in srgb, var(--pixoui-foreground) 8%, transparent);
+  --btn-fill-x: transparent;
+}
+.pixoui-btn[data-variant="soft"] {
+  --btn-fill: color-mix(in srgb, var(--btn-under), #000 6%);
+  --btn-fill-h: color-mix(in srgb, var(--btn-under), #000 10%);
+  --btn-fill-a: color-mix(in srgb, var(--btn-under), #000 12%);
+  --btn-fill-x: color-mix(in srgb, var(--btn-under), #000 3%);
+  --btn-ic-c: #6c6c70;
+}
+.pixoui-btn[data-variant="link"] {
+  --btn-fill: transparent;
+  --btn-fill-h: transparent;
+  --btn-fill-a: transparent;
+  --btn-fill-x: transparent;
+  --btn-fg: color-mix(in srgb, var(--pixoui-accent), #000 8%);
+  --btn-ic-c: currentColor;
+  height: auto;
+  min-width: 0;
+  padding: 2px 0;
+  border-radius: 4px;
+  gap: 3px;
+}
+.pixoui-btn[data-variant="link"] .pixoui-btn-label {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.16s ease-out;
+}
+.pixoui-btn[data-variant="link"]:hover .pixoui-btn-label {
+  text-decoration-color: currentColor;
+}
+.pixoui-btn[data-variant="link"]:active:not(:disabled) {
+  opacity: 0.7;
+  transform: none;
+}
+
+/* badge / shortcut chips */
+.pixoui-btn .pixoui-btn-badge,
+.pixoui-btn .pixoui-btn-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  margin-inline-end: -4px;
+  border-radius: 999px;
+  background: var(--btn-chip);
+  color: var(--btn-chip-fg);
+}
+.pixoui-btn .pixoui-btn-badge {
+  min-width: 18px;
+  padding: 0 7px;
+  font-size: 13px;
+}
+.pixoui-btn .pixoui-btn-kbd {
+  gap: 1px;
+  margin-inline-start: 1px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.pixoui-btn[data-size="xs"] .pixoui-btn-badge,
+.pixoui-btn[data-size="sm"] .pixoui-btn-badge,
+.pixoui-btn[data-size="xs"] .pixoui-btn-kbd,
+.pixoui-btn[data-size="sm"] .pixoui-btn-kbd {
+  height: 16px;
+  padding: 0 5px;
+}
+
+/* states */
+.pixoui-btn:hover:not(:disabled) {
+  background-color: var(--btn-fill-h);
+  background-image: var(--btn-sheen-h);
+  box-shadow:
+    inset 0 0 0 0.5px var(--btn-rim-h),
+    inset 0.75px 0 0 0 var(--btn-rim-end-h),
+    inset -0.75px 0 0 0 var(--btn-rim-end-h),
+    0 -0.5px 0 var(--btn-above),
+    inset 0 var(--btn-ty) 0 var(--btn-top-h),
+    inset 0 var(--btn-fy) var(--btn-fb) var(--btn-fsp) var(--btn-fade-h),
+    inset 0 calc(var(--btn-gy) * -1) var(--btn-gb) var(--btn-gsp)
+    var(--btn-glow-h),
+    inset 0 var(--btn-by) var(--btn-bb) var(--btn-bsp) var(--btn-band-h),
+    var(--btn-drop-h);
+}
+.pixoui-btn:active:not(:disabled) {
+  background-color: var(--btn-fill-a);
+  background-image: none;
+  box-shadow:
+    inset 0 0 0 0.5px var(--btn-rim-h),
+    inset 0.75px 0 0 0 var(--btn-rim-end-h),
+    inset -0.75px 0 0 0 var(--btn-rim-end-h),
+    0 -0.5px 0 var(--btn-above),
+    inset 0 var(--btn-ty) 0 var(--btn-top-a),
+    inset 0 var(--btn-fy) var(--btn-fb) var(--btn-fsp) transparent,
+    inset 0 calc(var(--btn-gy) * -1) var(--btn-gb) var(--btn-gsp)
+    var(--btn-glow-a),
+    inset 0 var(--btn-by) var(--btn-bb) var(--btn-bsp) var(--btn-band-a),
+    var(--btn-drop-a);
+  transform: scale(var(--pixoui-press-scale));
+}
+/* biome-ignore lint/style/noDescendingSpecificity: state rules intentionally follow variant rules */
+.pixoui-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 0.5px var(--btn-rim),
+    inset 0.75px 0 0 0 var(--btn-rim-end),
+    inset -0.75px 0 0 0 var(--btn-rim-end),
+    0 -0.5px 0 var(--btn-above),
+    inset 0 var(--btn-ty) 0 var(--btn-top),
+    inset 0 var(--btn-fy) var(--btn-fb) var(--btn-fsp) var(--btn-fade),
+    inset 0 calc(var(--btn-gy) * -1) var(--btn-gb) var(--btn-gsp)
+    var(--btn-glow),
+    inset 0 var(--btn-by) var(--btn-bb) var(--btn-bsp) var(--btn-band),
+    var(--btn-drop),
+    0 0 0 2px var(--btn-focus-c);
+}
+/* biome-ignore lint/style/noDescendingSpecificity: state rules intentionally follow variant rules */
+.pixoui-btn:disabled,
+.pixoui-btn[aria-disabled="true"]:not([aria-busy="true"]) {
+  background-color: var(--btn-fill-x);
+  background-image: none;
+  color: var(--btn-fg-x);
+  box-shadow:
+    inset 0 0 0 0.5px var(--btn-rim),
+    var(--btn-drop-a);
+  cursor: default;
+}
+.pixoui-btn[aria-disabled="true"]:not(:disabled):not([aria-busy="true"]) {
+  cursor: not-allowed;
+}
+.pixoui-btn[data-loading] {
+  cursor: progress;
+}
+.pixoui-btn:disabled svg,
+.pixoui-btn[aria-disabled="true"]:not([aria-busy="true"]) svg {
+  color: currentColor;
+}
+.pixoui-btn[data-variant="primary"]:disabled::after,
+.pixoui-btn[data-variant="danger"]:disabled::after {
+  opacity: 0.3;
+}
+
+/* dark theme adjustments */
+/* biome-ignore lint/style/noDescendingSpecificity: state rules intentionally follow variant rules */
+[data-theme="dark"] .pixoui-btn,
+.pixoui-btn[data-theme="dark"] {
+  --btn-fill: color-mix(in srgb, var(--btn-under) 90%, #fff);
+  --btn-fill-h: color-mix(in srgb, var(--btn-under) 85%, #fff);
+  --btn-fill-a: color-mix(in srgb, var(--btn-under) 92%, #fff);
+  --btn-fill-x: var(--btn-fill);
+  --btn-ic-c: oklch(0.6819 0.0102 286.13);
+  --btn-rim: rgba(255, 255, 255, 0.075);
+  --btn-rim-h: rgba(255, 255, 255, 0.075);
+  --btn-rim-end: rgba(255, 255, 255, 0.14);
+  --btn-rim-end-h: rgba(255, 255, 255, 0.2);
+  --btn-above: rgba(0, 0, 0, 0.55);
+  --btn-top: rgba(255, 255, 255, 0.15);
+  --btn-top-h: rgba(255, 255, 255, 0.2);
+  --btn-top-a: rgba(255, 255, 255, 0.06);
+  --btn-fade: rgba(255, 255, 255, 0.043);
+  --btn-fade-h: rgba(255, 255, 255, 0.06);
+  --btn-glow: rgba(255, 255, 255, 0.07);
+  --btn-glow-h: rgba(255, 255, 255, 0.1);
+  --btn-glow-a: rgba(255, 255, 255, 0.04);
+  --btn-band: rgba(0, 0, 0, 0.2);
+  --btn-band-h: rgba(0, 0, 0, 0.2);
+  --btn-band-a: rgba(0, 0, 0, 0.22);
+  --btn-drop: 0 0 transparent;
+  --btn-drop-h: 0 0 transparent;
+  --btn-drop-a: 0 0 transparent;
+  --btn-sheen: linear-gradient(rgba(255, 255, 255, 0.035), transparent 55%);
+  --btn-focus-c: rgba(255, 255, 255, 0.22);
+  --btn-ok: #3ccf8e;
+}
+[data-theme="dark"] .pixoui-btn[data-variant="primary"],
+[data-theme="dark"] .pixoui-btn[data-variant="danger"] {
+  --btn-fill: var(--btn-p);
+  --btn-fill-h: color-mix(in srgb, var(--btn-p), #fff 7%);
+  --btn-fill-a: color-mix(in srgb, var(--btn-p), #000 4%);
+  --btn-fill-x: color-mix(in srgb, var(--btn-p) 35%, var(--btn-under));
+  --btn-fg-x: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--btn-p), #fff 45%) 55%,
+    transparent
+  );
+  --btn-rim: transparent;
+  --btn-rim-h: transparent;
+  --btn-rim-end: transparent;
+  --btn-rim-end-h: transparent;
+  --btn-above: rgba(0, 0, 0, 0.5);
+  --btn-top: rgba(255, 255, 255, 0.32);
+  --btn-top-h: rgba(255, 255, 255, 0.45);
+  --btn-fade: rgba(255, 255, 255, 0.1);
+  --btn-fade-h: rgba(255, 255, 255, 0.16);
+  --btn-glow: rgba(255, 255, 255, 0.2);
+  --btn-glow-h: rgba(255, 255, 255, 0.3);
+  --btn-band: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--btn-p), #000 60%) 26%,
+    transparent
+  );
+  --btn-band-h: var(--btn-band);
+  --btn-drop: 0 0 transparent;
+  --btn-drop-h: 0 0 calc(18px) -4px
+    color-mix(in srgb, var(--btn-p) 55%, transparent);
+  --btn-sheen: linear-gradient(rgba(255, 255, 255, 0.035), transparent 55%);
+  --btn-sheen-h: radial-gradient(
+    120% 70% at 50% -10%,
+    rgba(255, 255, 255, 0.18),
+    transparent 62%
+  );
+}
+[data-theme="dark"] .pixoui-btn[data-variant="primary"]::after,
+[data-theme="dark"] .pixoui-btn[data-variant="danger"]::after {
+  background: linear-gradient(
+    90deg,
+    color-mix(
+      in srgb,
+      color-mix(in srgb, var(--btn-p), #fff 55%) 60%,
+      transparent
+    ),
+    color-mix(
+        in srgb,
+        color-mix(in srgb, var(--btn-p), #fff 40%) 28%,
+        transparent
+      )
+      16%,
+    color-mix(
+        in srgb,
+        color-mix(in srgb, var(--btn-p), #fff 40%) 16%,
+        transparent
+      )
+      50%,
+    color-mix(
+        in srgb,
+        color-mix(in srgb, var(--btn-p), #fff 40%) 28%,
+        transparent
+      )
+      84%,
+    color-mix(
+      in srgb,
+      color-mix(in srgb, var(--btn-p), #fff 55%) 60%,
+      transparent
+    )
+  );
+}
+[data-theme="dark"] .pixoui-btn[data-variant="danger-quiet"] {
+  --btn-fg: #ff8a85;
+  --btn-ic-c: #ff8a85;
+}
+[data-theme="dark"] .pixoui-btn[data-variant="soft"] {
+  --btn-fill: color-mix(in srgb, var(--btn-under), #fff 12%);
+  --btn-fill-h: color-mix(in srgb, var(--btn-under), #fff 18%);
+  --btn-fill-a: color-mix(in srgb, var(--btn-under), #fff 20%);
+  --btn-fill-x: color-mix(in srgb, var(--btn-under), #fff 6%);
+  --btn-ic-c: #b1b1b6;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: state rules intentionally follow variant rules */
+[data-theme="dark"] .pixoui-btn[data-variant="link"] {
+  --btn-fg: color-mix(in srgb, var(--pixoui-accent), #fff 22%);
+}
+
+/* quiet style: flat fill, hairline ring, per-size radius, medium weight */
+/* biome-ignore lint/style/noDescendingSpecificity: state rules intentionally follow variant rules */
+[data-style="quiet"] .pixoui-btn,
+.pixoui-btn[data-style="quiet"] {
+  --btn-r: 7px;
+  --btn-weight: var(--pixoui-weight-medium);
+  --btn-fill: var(--pixoui-surface);
+  --btn-fill-h: var(--pixoui-surface);
+  --btn-fill-a: color-mix(
+    in srgb,
+    var(--pixoui-surface),
+    var(--pixoui-foreground) 4.5%
+  );
+  --btn-fill-x: color-mix(
+    in srgb,
+    var(--pixoui-surface),
+    var(--pixoui-foreground) 2%
+  );
+  --btn-rim: rgba(20, 20, 22, 0.13);
+  --btn-rim-h: rgba(20, 20, 22, 0.2);
+  --btn-rim-end: transparent;
+  --btn-rim-end-h: transparent;
+  --btn-above: transparent;
+  --btn-top: rgba(255, 255, 255, 0.04);
+  --btn-top-h: rgba(255, 255, 255, 0.06);
+  --btn-top-a: transparent;
+  --btn-fade: transparent;
+  --btn-fade-h: transparent;
+  --btn-glow: transparent;
+  --btn-glow-h: transparent;
+  --btn-glow-a: transparent;
+  --btn-band: transparent;
+  --btn-band-h: transparent;
+  --btn-band-a: transparent;
+  --btn-drop:
+    0 1px 1px -1px rgba(20, 20, 22, 0.14), 0 1px 2px rgba(20, 20, 22, 0.05);
+  --btn-drop-h:
+    0 1px 1px -1px rgba(20, 20, 22, 0.17), 0 1px 3px rgba(20, 20, 22, 0.08);
+  --btn-drop-a: 0 0 transparent;
+  --btn-sheen: none;
+  --btn-sheen-h: none;
+}
+[data-style="quiet"] .pixoui-btn[data-size="xs"],
+.pixoui-btn[data-style="quiet"][data-size="xs"] {
+  --btn-r: 6px;
+  --btn-px: 10px;
+}
+[data-style="quiet"] .pixoui-btn[data-size="sm"],
+.pixoui-btn[data-style="quiet"][data-size="sm"] {
+  --btn-r: 6px;
+  --btn-px: 12px;
+}
+[data-style="quiet"] .pixoui-btn[data-size="lg"],
+.pixoui-btn[data-style="quiet"][data-size="lg"] {
+  --btn-r: 8px;
+}
+[data-style="quiet"] .pixoui-btn[data-size="xl"],
+.pixoui-btn[data-style="quiet"][data-size="xl"] {
+  --btn-r: 10px;
+  --btn-px: 20px;
+}
+[data-style="quiet"] .pixoui-btn[data-variant="primary"],
+[data-style="quiet"] .pixoui-btn[data-variant="danger"] {
+  --btn-fill: var(--btn-p);
+  --btn-fill-x: color-mix(in srgb, var(--btn-p) 45%, var(--btn-under));
+  --btn-fill-h: color-mix(in srgb, var(--btn-p), #000 6%);
+  --btn-fill-a: color-mix(in srgb, var(--btn-p), #000 11%);
+  --btn-rim: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--btn-p), #000 25%) 85%,
+    transparent
+  );
+  --btn-rim-h: var(--btn-rim);
+  --btn-top: rgba(255, 255, 255, 0.18);
+  --btn-top-h: rgba(255, 255, 255, 0.2);
+  --btn-sheen: linear-gradient(rgba(255, 255, 255, 0.07), transparent 60%);
+  --btn-sheen-h: linear-gradient(rgba(255, 255, 255, 0.08), transparent 60%);
+  --btn-drop:
+    0 1px 1px -1px rgba(20, 20, 22, 0.3),
+    0 1px 3px color-mix(in srgb, var(--btn-p) 32%, transparent);
+  --btn-drop-h:
+    0 1px 1px -1px rgba(20, 20, 22, 0.32),
+    0 2px 5px -1px color-mix(in srgb, var(--btn-p) 38%, transparent);
+}
+[data-style="quiet"] .pixoui-btn[data-variant="primary"]::after,
+[data-style="quiet"] .pixoui-btn[data-variant="danger"]::after {
+  display: none;
+}
+[data-style="quiet"] .pixoui-btn[data-variant="secondary-2"],
+[data-style="quiet"] .pixoui-btn[data-variant="soft"],
+/* biome-ignore lint/style/noDescendingSpecificity: state rules intentionally follow variant rules */
+[data-style="quiet"] .pixoui-btn[data-variant="link"] {
+  --btn-rim: transparent;
+  --btn-rim-h: transparent;
+  --btn-top: transparent;
+  --btn-top-h: transparent;
+  --btn-drop: 0 0 transparent;
+  --btn-drop-h: 0 0 transparent;
+}
+[data-style="quiet"] .pixoui-btn[data-variant="secondary-2"] {
+  --btn-fill: transparent;
+  --btn-fill-h: color-mix(in srgb, var(--pixoui-foreground) 5%, transparent);
+  --btn-fill-a: color-mix(in srgb, var(--pixoui-foreground) 8%, transparent);
+}
+/* biome-ignore lint/style/noDescendingSpecificity: state rules intentionally follow variant rules */
+[data-style="quiet"] .pixoui-btn[data-variant="link"] {
+  --btn-fill: transparent;
+  --btn-fill-h: transparent;
+  --btn-fill-a: transparent;
+  border-radius: 4px;
+}
+
+/* quiet + dark */
+[data-theme="dark"][data-style="quiet"] .pixoui-btn,
+[data-style="quiet"] [data-theme="dark"] .pixoui-btn {
+  --btn-fill: var(--pixoui-surface);
+  --btn-fill-h: color-mix(in srgb, var(--pixoui-surface), #fff 4%);
+  --btn-fill-a: color-mix(in srgb, var(--pixoui-surface), #fff 7%);
+  --btn-fill-x: var(--pixoui-surface);
+  --btn-rim: rgba(255, 255, 255, 0.17);
+  --btn-rim-h: rgba(255, 255, 255, 0.24);
+  --btn-top: rgba(255, 255, 255, 0.04);
+  --btn-top-h: rgba(255, 255, 255, 0.06);
+  --btn-drop: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --btn-drop-h: 0 2px 4px -1px rgba(0, 0, 0, 0.55);
+  --btn-sheen: none;
+  --btn-sheen-h: none;
+}
+[data-theme="dark"][data-style="quiet"] .pixoui-btn[data-variant="primary"],
+[data-theme="dark"][data-style="quiet"] .pixoui-btn[data-variant="danger"],
+[data-style="quiet"] [data-theme="dark"] .pixoui-btn[data-variant="primary"],
+[data-style="quiet"] [data-theme="dark"] .pixoui-btn[data-variant="danger"] {
+  --btn-fill: var(--btn-p);
+  --btn-fill-h: color-mix(in srgb, var(--btn-p), #000 6%);
+  --btn-fill-a: color-mix(in srgb, var(--btn-p), #000 11%);
+  --btn-rim: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--btn-p), #fff 20%) 60%,
+    transparent
+  );
+  --btn-rim-h: var(--btn-rim);
+  --btn-top: rgba(255, 255, 255, 0.2);
+  --btn-top-h: rgba(255, 255, 255, 0.2);
+  --btn-sheen: linear-gradient(rgba(255, 255, 255, 0.07), transparent 60%);
+  --btn-sheen-h: radial-gradient(
+    120% 70% at 50% -10%,
+    rgba(255, 255, 255, 0.18),
+    transparent 62%
+  );
+  --btn-drop: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --btn-drop-h: 0 0 18px -4px color-mix(in srgb, var(--btn-p) 55%, transparent);
+}
+[data-theme="dark"][data-style="quiet"] .pixoui-btn[data-variant="secondary-2"],
+[data-theme="dark"][data-style="quiet"] .pixoui-btn[data-variant="soft"],
+[data-theme="dark"][data-style="quiet"] .pixoui-btn[data-variant="link"] {
+  --btn-rim: transparent;
+  --btn-rim-h: transparent;
+  --btn-top: transparent;
+  --btn-top-h: transparent;
+  --btn-drop: 0 0 transparent;
+  --btn-drop-h: 0 0 transparent;
+}
+[data-theme="dark"][data-style="quiet"]
+  .pixoui-btn[data-variant="secondary-2"] {
+  --btn-fill: transparent;
+  --btn-fill-h: color-mix(in srgb, var(--pixoui-foreground) 5%, transparent);
+  --btn-fill-a: color-mix(in srgb, var(--pixoui-foreground) 8%, transparent);
+}
+[data-theme="dark"][data-style="quiet"] .pixoui-btn[data-variant="soft"] {
+  --btn-fill: color-mix(in srgb, var(--btn-under), #fff 12%);
+  --btn-fill-h: color-mix(in srgb, var(--btn-under), #fff 18%);
+  --btn-fill-a: color-mix(in srgb, var(--btn-under), #fff 20%);
+}
+[data-theme="dark"][data-style="quiet"] .pixoui-btn[data-variant="link"] {
+  --btn-fill: transparent;
+  --btn-fill-h: transparent;
+  --btn-fill-a: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixoui-btn {
+    transition: none;
+  }
+  .pixoui-btn:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* flat variants keep their fill in every theme/style combination */
+/* biome-ignore lint/style/noDescendingSpecificity: flat-variant overrides intentionally come last */
+[data-theme="dark"] .pixoui-btn[data-variant="secondary-2"],
+[data-style="quiet"] .pixoui-btn[data-variant="secondary-2"] {
+  --btn-fill: transparent;
+  --btn-fill-h: color-mix(in srgb, var(--pixoui-foreground) 5%, transparent);
+  --btn-fill-a: color-mix(in srgb, var(--pixoui-foreground) 8%, transparent);
+  --btn-fill-x: transparent;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: flat-variant overrides intentionally come last */
+[data-theme="dark"] .pixoui-btn[data-variant="link"],
+[data-style="quiet"] .pixoui-btn[data-variant="link"] {
+  --btn-fill: transparent;
+  --btn-fill-h: transparent;
+  --btn-fill-a: transparent;
+  --btn-fill-x: transparent;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: flat-variant overrides intentionally come last */
+[data-style="quiet"] .pixoui-btn[data-variant="soft"] {
+  --btn-fill: color-mix(in srgb, var(--btn-under), #000 6%);
+  --btn-fill-h: color-mix(in srgb, var(--btn-under), #000 10%);
+  --btn-fill-a: color-mix(in srgb, var(--btn-under), #000 12%);
+  --btn-fill-x: color-mix(in srgb, var(--btn-under), #000 3%);
+}
+/* biome-ignore lint/style/noDescendingSpecificity: flat-variant overrides intentionally come last */
+[data-theme="dark"] .pixoui-btn[data-variant="soft"],
+[data-theme="dark"][data-style="quiet"] .pixoui-btn[data-variant="soft"] {
+  --btn-fill: color-mix(in srgb, var(--btn-under), #fff 12%);
+  --btn-fill-h: color-mix(in srgb, var(--btn-under), #fff 18%);
+  --btn-fill-a: color-mix(in srgb, var(--btn-under), #fff 20%);
+  --btn-fill-x: color-mix(in srgb, var(--btn-under), #fff 6%);
+}
+/* biome-ignore lint/style/noDescendingSpecificity: flat-variant overrides intentionally come last */
+[data-theme="dark"] .pixoui-btn[data-variant="secondary-2"],
+[data-theme="dark"] .pixoui-btn[data-variant="soft"],
+[data-theme="dark"] .pixoui-btn[data-variant="link"],
+[data-style="quiet"] .pixoui-btn[data-variant="secondary-2"],
+[data-style="quiet"] .pixoui-btn[data-variant="soft"],
+[data-style="quiet"] .pixoui-btn[data-variant="link"] {
+  --btn-rim: transparent;
+  --btn-rim-h: transparent;
+  --btn-rim-end: transparent;
+  --btn-rim-end-h: transparent;
+  --btn-above: transparent;
+  --btn-top: transparent;
+  --btn-top-h: transparent;
+  --btn-fade: transparent;
+  --btn-fade-h: transparent;
+  --btn-glow: transparent;
+  --btn-glow-h: transparent;
+  --btn-band: transparent;
+  --btn-band-h: transparent;
+  --btn-band-a: transparent;
+  --btn-drop: 0 0 transparent;
+  --btn-drop-h: 0 0 transparent;
+  --btn-drop-a: 0 0 transparent;
+  --btn-sheen: none;
+  --btn-sheen-h: none;
 }

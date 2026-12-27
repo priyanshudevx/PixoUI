@@ -143,6 +143,7 @@ export function SiteHeader({
           <Button
             asChild
             size="lg"
+            variant="primary"
             className="hidden h-11 px-5 min-[380px]:inline-flex sm:h-9"
           >
             <Link href="/docs/installation">Get started</Link>
@@ -172,7 +173,12 @@ export function SiteHeader({
             {links}
           </nav>
           <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button asChild size="lg" className="h-11 px-5 sm:h-9">
+            <Button
+              asChild
+              size="lg"
+              variant="primary"
+              className="h-11 px-5 sm:h-9"
+            >
               <Link href="/docs/installation">Get started</Link>
             </Button>
             <div className="flex items-center gap-3">
@@ -311,7 +317,12 @@ export function SiteFooter() {
               1,709 icons, installed as source into your app through a
               shadcn-compatible registry.
             </p>
-            <Button asChild size="lg" className="h-11 px-5 sm:h-9">
+            <Button
+              asChild
+              size="lg"
+              variant="primary"
+              className="h-11 px-5 sm:h-9"
+            >
               <Link href="/docs/installation">Get started</Link>
             </Button>
           </div>

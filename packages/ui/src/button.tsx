@@ -5,47 +5,69 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
 import { cn } from "./lib/cn";
 
-const buttonVariants = cva(
-  [
-    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap select-none",
-    "rounded-[var(--pixoui-radius-button)] font-[family-name:var(--pixoui-font-sans)]",
-    "text-[length:var(--pixoui-text-body)] leading-[var(--pixoui-leading-body)] font-[var(--pixoui-weight-medium)]",
-    "transition-[background-color,color,box-shadow,transform] duration-[var(--pixoui-duration-hover-in)] ease-[var(--pixoui-ease-out)]",
-    "active:scale-[var(--pixoui-press-scale)] active:duration-[var(--pixoui-duration-press)]",
-    "focus-visible:outline-[length:var(--pixoui-focus-width)] focus-visible:outline-offset-[var(--pixoui-focus-offset)] focus-visible:outline-[var(--pixoui-focus-ring)]",
-    "disabled:pointer-events-none disabled:opacity-[var(--pixoui-disabled-opacity)]",
-    "aria-disabled:cursor-progress",
-    "[&_svg]:size-[var(--pixoui-icon-md)] [&_svg]:shrink-0",
-  ],
-  {
-    variants: {
-      variant: {
-        primary:
-          "bg-[var(--pixoui-accent)] text-[var(--pixoui-on-accent)] shadow-[var(--pixoui-shadow-control)] hover:bg-[color-mix(in_oklch,var(--pixoui-accent),black_8%)]",
-        secondary:
-          "bg-[var(--pixoui-surface)] text-[var(--pixoui-foreground)] shadow-[var(--pixoui-shadow-control)] hover:bg-[var(--pixoui-control-hover)]",
-        subtle:
-          "bg-[var(--pixoui-accent-subtle)] text-[var(--pixoui-accent-strong)] hover:bg-[color-mix(in_oklch,var(--pixoui-accent-subtle),var(--pixoui-accent)_10%)]",
-        ghost:
-          "bg-transparent text-[var(--pixoui-text-secondary)] hover:bg-[var(--pixoui-fill-soft)] hover:text-[var(--pixoui-foreground)]",
-        destructive:
-          "bg-[var(--pixoui-danger)] text-[var(--pixoui-on-danger)] shadow-[var(--pixoui-shadow-control)] hover:bg-[color-mix(in_oklch,var(--pixoui-danger),black_8%)]",
-      },
-      size: {
-        xs: "h-[var(--pixoui-control-xs)] px-2.5 text-[length:var(--pixoui-text-caption)] [&_svg]:size-[var(--pixoui-icon-sm)]",
-        sm: "h-[var(--pixoui-control-sm)] px-3",
-        md: "h-[var(--pixoui-control-md)] px-3.5",
-        lg: "h-[var(--pixoui-control-lg)] px-4",
-        xl: "h-[var(--pixoui-control-xl)] px-5 [&_svg]:size-[var(--pixoui-icon-lg)]",
-      },
-      block: {
-        true: "w-full",
-        false: "",
-      },
+/**
+ * Visuals live in the foundation stylesheet (.pixoui-btn + data-variant /
+ * data-size), so every member of the button family renders identically.
+ * Variants: primary (one per surface), secondary (white with a border, the
+ * default), secondary-2 (no fill until hover), danger, danger-quiet, soft
+ * and link. The old names still work: ghost/tertiary render secondary-2,
+ * subtle renders soft, destructive renders danger.
+ */
+const buttonVariants = cva("pixoui-btn", {
+  variants: {
+    variant: {
+      primary: "",
+      secondary: "",
+      "secondary-2": "",
+      danger: "",
+      "danger-quiet": "",
+      soft: "",
+      link: "",
+      ghost: "",
+      tertiary: "",
+      subtle: "",
+      destructive: "",
     },
-    defaultVariants: { variant: "primary", size: "md", block: false },
+    size: { xs: "", sm: "", md: "", lg: "", xl: "" },
+    block: { true: "", false: "" },
   },
-);
+  defaultVariants: { variant: "secondary", size: "md", block: false },
+});
+
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "secondary-2"
+  | "danger"
+  | "danger-quiet"
+  | "soft"
+  | "link"
+  | "ghost"
+  | "tertiary"
+  | "subtle"
+  | "destructive";
+
+export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
+
+/** Resolve legacy variant names to the canonical seven. */
+export function resolveButtonVariant(
+  variant: ButtonVariant | null | undefined,
+): Exclude<ButtonVariant, "ghost" | "tertiary" | "subtle" | "destructive"> {
+  switch (variant) {
+    case "ghost":
+    case "tertiary":
+      return "secondary-2";
+    case "subtle":
+      return "soft";
+    case "destructive":
+      return "danger";
+    case null:
+    case undefined:
+      return "secondary";
+    default:
+      return variant;
+  }
+}
 
 /** Original spinner glyph (own drawing, currentColor). Holds still under reduced motion. */
 export function ButtonSpinner({ className }: { className?: string }) {
@@ -100,8 +122,10 @@ export function ButtonCheckIcon({ className }: { className?: string }) {
 }
 
 export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">,
+    Omit<VariantProps<typeof buttonVariants>, "variant" | "size"> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   asChild?: boolean;
   /** Shows a spinner, sets aria-busy and ignores clicks (focus is kept). */
   loading?: boolean;
@@ -113,8 +137,12 @@ export interface ButtonProps
   iconEnd?: ReactNode;
   /** Full-width button. */
   block?: boolean;
-  /** Success state: leading slot becomes a check. */
+  /** Success state: leading slot becomes a check that draws in green. */
   done?: boolean;
+  /** Count shown at the end of the label, e.g. badge={4}. */
+  badge?: ReactNode;
+  /** Keyboard shortcut keys shown at the end, e.g. shortcut={["⌘", "K"]}. */
+  shortcut?: string[];
   /**
    * Reserve the leading-slot width even when no icon is given, so switching
    * to loading/done does not shift the label.
@@ -125,8 +153,8 @@ export interface ButtonProps
 export function Button({
   className,
   variant,
-  size,
-  block,
+  size = "md",
+  block = false,
   asChild = false,
   type = "button",
   loading = false,
@@ -134,12 +162,15 @@ export function Button({
   icon,
   iconEnd,
   done = false,
+  badge,
+  shortcut,
   reserveWidth = false,
   disabled,
   onClick,
   children,
   ...props
 }: ButtonProps) {
+  const resolvedVariant = resolveButtonVariant(variant);
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     if (loading) {
       event.preventDefault();
@@ -150,11 +181,19 @@ export function Button({
 
   const shared = {
     "data-slot": "button",
+    "data-variant": resolvedVariant,
+    "data-size": size,
+    "data-block": block || undefined,
+    "data-lead": icon || loading || done ? true : undefined,
+    "data-trail": iconEnd ? true : undefined,
     "data-loading": loading || undefined,
     "data-done": done || undefined,
     "aria-busy": loading || undefined,
     "aria-disabled": loading || undefined,
-    className: cn(buttonVariants({ variant, size, block }), className),
+    className: cn(
+      buttonVariants({ variant: resolvedVariant, size, block }),
+      className,
+    ),
   } as const;
 
   if (asChild) {
@@ -184,13 +223,22 @@ export function Button({
     >
       {leading ??
         (reserveWidth ? (
-          <span
-            aria-hidden="true"
-            className="size-[var(--pixoui-icon-md)] shrink-0"
-          />
+          <span aria-hidden="true" className="size-[var(--btn-ic)] shrink-0" />
         ) : null)}
-      {loading && loadingLabel !== undefined ? loadingLabel : children}
+      <span className="pixoui-btn-label">
+        {loading && loadingLabel !== undefined ? loadingLabel : children}
+      </span>
       {iconEnd}
+      {badge !== undefined && badge !== null ? (
+        <span className="pixoui-btn-badge">{badge}</span>
+      ) : null}
+      {shortcut && shortcut.length > 0 ? (
+        <span className="pixoui-btn-kbd" aria-hidden="true">
+          {shortcut.map((key) => (
+            <span key={key}>{key}</span>
+          ))}
+        </span>
+      ) : null}
     </button>
   );
 }
