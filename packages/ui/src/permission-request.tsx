@@ -6,7 +6,9 @@ import { Badge, type BadgeTone } from "./badge";
 import { Button, ButtonCheckIcon, ButtonSpinner } from "./button";
 import { cn } from "./lib/cn";
 
-export type PermissionDecision = "allow-once" | "allow-always" | "deny";
+/** Deliberately only two decisions: allow this once, or deny. There is
+ * no persistent grant option. */
+export type PermissionDecision = "allow-once" | "deny";
 export type PermissionRiskLevel = "low" | "medium" | "high";
 
 export interface PermissionRequestProps {
@@ -21,8 +23,8 @@ export interface PermissionRequestProps {
   details?: ReactNode;
   riskLevel?: PermissionRiskLevel;
   /**
-   * Destructive request: allow buttons turn red and, inside a stack,
-   * it is excluded from Allow all.
+   * Destructive request: the allow button turns red and, inside a
+   * stack, it is excluded from Allow all.
    */
   destructive?: boolean;
   onDecision?: (decision: PermissionDecision) => void;
@@ -39,7 +41,6 @@ export interface PermissionRequestProps {
   keyboardScope?: boolean;
   disabled?: boolean;
   allowOnceLabel?: ReactNode;
-  allowAlwaysLabel?: ReactNode;
   denyLabel?: ReactNode;
   className?: string;
 }
@@ -55,7 +56,6 @@ const riskBadge: Record<
 
 const resolvedText: Record<PermissionDecision, string> = {
   "allow-once": "Allowed once",
-  "allow-always": "Allowed always",
   deny: "Denied",
 };
 
@@ -146,7 +146,6 @@ export function PermissionRequest({
   keyboardScope = false,
   disabled = false,
   allowOnceLabel = "Allow once",
-  allowAlwaysLabel = "Allow always",
   denyLabel = "Deny",
   className,
 }: PermissionRequestProps) {
@@ -346,20 +345,13 @@ export function PermissionRequest({
           {denyLabel}
         </Button>
         <Button
-          variant={destructive ? "destructive" : "secondary"}
-          disabled={disabled}
-          onClick={() => decide("allow-once")}
-        >
-          {allowOnceLabel}
-        </Button>
-        <Button
           variant={
             destructive || riskLevel === "high" ? "destructive" : "primary"
           }
           disabled={disabled}
-          onClick={() => decide("allow-always")}
+          onClick={() => decide("allow-once")}
         >
-          {allowAlwaysLabel}
+          {allowOnceLabel}
         </Button>
       </div>
     </div>
@@ -374,7 +366,7 @@ export interface PermissionStackRequest {
   command?: string;
   details?: ReactNode;
   riskLevel?: PermissionRiskLevel;
-  /** Red allow buttons; excluded from Allow all. */
+  /** Red allow button; excluded from Allow all. */
   destructive?: boolean;
 }
 

@@ -8,46 +8,6 @@
   --pixoui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-/*
- * Docs-only: foundation.css declares light roles on :root and dark roles
- * under [data-theme="dark"], so a nested light preview inside a dark page
- * would inherit the dark values. Re-declaring the light semantic roles
- * (values mirror foundation.css :root) lets the foundation page show
- * light and dark swatches side by side.
- */
-body [data-theme="light"] {
-  --pixoui-background: #f7f7f7;
-  --pixoui-surface: #ffffff;
-  --pixoui-surface-raised: #ffffff;
-  --pixoui-surface-muted: #f5f5f6;
-  --pixoui-surface-soft: #f8f8f9;
-  --pixoui-field: #fafafa;
-  --pixoui-surface-inverted: #1c1d21;
-  --pixoui-foreground: #141416;
-  --pixoui-text-secondary: #4d4d54;
-  --pixoui-text-muted: #6e6e74;
-  --pixoui-text-faint: #c7c7cc;
-  --pixoui-border-subtle: rgba(20, 20, 22, 0.06);
-  --pixoui-border: rgba(20, 20, 22, 0.1);
-  --pixoui-border-strong: oklch(0 0 0 / 0.14);
-  --pixoui-fill-soft: rgba(20, 20, 22, 0.028);
-  --pixoui-control-hover: #ebebed;
-  --pixoui-accent-strong: oklch(0.53 0.1749 259.58);
-  --pixoui-accent-subtle: oklch(0.9525 0.0212 259.19);
-  --pixoui-success: oklch(0.53 0.13 150);
-  --pixoui-success-subtle: oklch(0.962 0.032 150);
-  --pixoui-warning: oklch(0.53 0.14 58);
-  --pixoui-warning-subtle: oklch(0.966 0.04 80);
-  --pixoui-danger: #dc2f33;
-  --pixoui-danger-subtle: oklch(0.962 0.025 25);
-  --pixoui-info: oklch(0.55 0.16 250);
-  --pixoui-info-subtle: oklch(0.962 0.025 250);
-  --pixoui-success-strong: oklch(0.44 0.12 150);
-  --pixoui-warning-strong: oklch(0.45 0.13 55);
-  --pixoui-danger-strong: #b4232a;
-  --pixoui-info-strong: oklch(0.47 0.15 250);
-}
-
 body {
   background: var(--pixoui-background);
   color: var(--pixoui-foreground);

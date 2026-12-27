@@ -93,6 +93,13 @@ export const AvatarsAndStatus: Story = {
         <StatusDot tone="warning" label="Degraded" showLabel />
         <StatusDot tone="danger" label="Down" showLabel />
       </div>
+      <div className="flex items-center gap-4">
+        <StatusDot tone="idle" label="Idle" showLabel />
+        <StatusDot tone="working" pulse label="Working" showLabel />
+        <StatusDot tone="waiting" label="Waiting" showLabel />
+        <StatusDot tone="done" label="Done" showLabel />
+        <StatusDot tone="error" label="Error" showLabel />
+      </div>
     </div>
   ),
 };

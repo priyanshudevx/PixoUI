@@ -10,7 +10,7 @@ import { cn } from "./lib/cn";
 const inputVariants = cva(
   [
     "flex w-full min-w-0 items-center gap-2 ps-3.5 pe-3.5",
-    "rounded-[var(--pixoui-radius-field)] bg-[var(--pixoui-field)]",
+    "bg-[var(--pixoui-field)]",
     "font-[family-name:var(--pixoui-font-sans)] text-[length:var(--pixoui-text-body)]",
     "leading-[var(--pixoui-leading-body)] font-[var(--pixoui-weight-regular)] text-[var(--pixoui-foreground)]",
     "motion-safe:transition-[box-shadow,background-color] motion-safe:duration-[var(--pixoui-duration-hover-in)] motion-safe:ease-[var(--pixoui-ease-out)]",
@@ -19,10 +19,10 @@ const inputVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-[var(--pixoui-control-sm)]",
-        md: "h-[var(--pixoui-control-md)]",
-        lg: "h-[var(--pixoui-control-lg)]",
-        xl: "h-[var(--pixoui-control-xl)]",
+        sm: "h-[var(--pixoui-control-sm)] rounded-[var(--pixoui-radius-field-sm)]",
+        md: "h-[var(--pixoui-control-md)] rounded-[var(--pixoui-radius-field-md)]",
+        lg: "h-[var(--pixoui-control-lg)] rounded-[var(--pixoui-radius-field-lg)]",
+        xl: "h-[var(--pixoui-control-xl)] rounded-[var(--pixoui-radius-field-xl)]",
       },
       state: {
         default: [

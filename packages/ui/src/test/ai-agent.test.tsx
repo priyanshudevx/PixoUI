@@ -85,7 +85,6 @@ describe("ApprovalCard", () => {
 describe("PermissionRequest", () => {
   it.each([
     ["Allow once", "allow-once", "Allowed once"],
-    ["Allow always", "allow-always", "Allowed always"],
     ["Deny", "deny", "Denied"],
   ] as const)("reports %s", async (label, decision, receipt) => {
     const onDecision = vi.fn();
@@ -101,7 +100,14 @@ describe("PermissionRequest", () => {
     expect(screen.getByText(receipt)).toBeInTheDocument();
   });
 
-  it("shows risk badge and red allow buttons when destructive", () => {
+  it("offers only allow-once and deny, with no persistent grant", () => {
+    render(<PermissionRequest title="Read your calendar?" />);
+    expect(
+      screen.getAllByRole("button").map((button) => button.textContent),
+    ).toEqual(["Deny", "Allow once"]);
+  });
+
+  it("shows risk badge and a red allow button when destructive", () => {
     render(
       <PermissionRequest
         title="Delete the build cache?"

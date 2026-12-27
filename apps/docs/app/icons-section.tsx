@@ -19,6 +19,9 @@ const PAGE_SIZE = 96;
 const focusClasses =
   "focus-visible:outline-[length:var(--pixoui-focus-width)] focus-visible:outline-offset-[var(--pixoui-focus-offset)] focus-visible:outline-[var(--pixoui-focus-ring)]";
 
+/** Copy buttons: small label, but a 44px touch height below lg. */
+const copyButtonClasses = `inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--pixoui-radius-control)] border border-[var(--pixoui-border)] px-2.5 py-1 text-[11px] text-[var(--pixoui-text-secondary)] hover:bg-[var(--pixoui-fill-soft)] hover:text-[var(--pixoui-foreground)] lg:min-h-8 ${focusClasses}`;
+
 function normalize(value: string): string {
   return value.toLowerCase().replace(/[-_]+/g, " ");
 }
@@ -201,7 +204,7 @@ export function IconsSection() {
               setVisibleCount(PAGE_SIZE);
             }}
             placeholder="Search icons…"
-            className={`w-64 rounded-[var(--pixoui-radius-panel)] border border-[var(--pixoui-border)] bg-[var(--pixoui-background)] px-3 py-2 text-[length:var(--pixoui-text-body)] text-[var(--pixoui-foreground)] outline-none placeholder:text-[var(--pixoui-text-muted)] ${focusClasses}`}
+            className={`min-h-11 w-64 max-w-full rounded-[var(--pixoui-radius-panel)] border border-[var(--pixoui-border)] bg-[var(--pixoui-background)] px-3 py-2 text-[length:var(--pixoui-text-body)] text-[var(--pixoui-foreground)] outline-none placeholder:text-[var(--pixoui-text-muted)] ${focusClasses}`}
           />
         </div>
         <div className="flex flex-col gap-1">
@@ -218,7 +221,7 @@ export function IconsSection() {
               setGroupSlug(event.target.value);
               setVisibleCount(PAGE_SIZE);
             }}
-            className={`rounded-[var(--pixoui-radius-panel)] border border-[var(--pixoui-border)] bg-[var(--pixoui-background)] px-3 py-2 text-[length:var(--pixoui-text-body)] text-[var(--pixoui-foreground)] outline-none ${focusClasses}`}
+            className={`min-h-11 rounded-[var(--pixoui-radius-panel)] border border-[var(--pixoui-border)] bg-[var(--pixoui-background)] px-3 py-2 text-[length:var(--pixoui-text-body)] text-[var(--pixoui-foreground)] outline-none ${focusClasses}`}
           >
             <option value="all">
               All groups ({iconCatalog.length.toLocaleString("en-US")})
@@ -281,13 +284,13 @@ export function IconsSection() {
                 {entry.group}
                 {entry.brand ? " · Brand logo" : ""}
               </span>
-              <div className="mt-auto flex flex-wrap justify-center gap-1">
+              <div className="mt-auto flex flex-wrap justify-center gap-1.5">
                 {entry.source === "animated" ? (
                   <button
                     type="button"
                     aria-label={`Copy SVG for ${entry.title}`}
                     onClick={() => void copySvg(entry)}
-                    className={`rounded-[var(--pixoui-radius-control)] border border-[var(--pixoui-border)] px-2 py-1 text-[11px] text-[var(--pixoui-text-secondary)] hover:bg-[var(--pixoui-fill-soft)] hover:text-[var(--pixoui-foreground)] ${focusClasses}`}
+                    className={copyButtonClasses}
                   >
                     Copy SVG
                   </button>
@@ -297,7 +300,7 @@ export function IconsSection() {
                     disabled
                     title="SVG copy is only available for animated icons"
                     aria-label={`Copy SVG for ${entry.title} (not available for PixoUI originals)`}
-                    className="rounded-[var(--pixoui-radius-control)] border border-[var(--pixoui-border)] px-2 py-1 text-[11px] text-[var(--pixoui-text-muted)] opacity-[var(--pixoui-disabled-opacity)]"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--pixoui-radius-control)] border border-[var(--pixoui-border)] px-2.5 py-1 text-[11px] text-[var(--pixoui-text-muted)] opacity-[var(--pixoui-disabled-opacity)] lg:min-h-8"
                   >
                     Copy SVG
                   </button>
@@ -311,7 +314,7 @@ export function IconsSection() {
                       `Import for ${entry.title}`,
                     )
                   }
-                  className={`rounded-[var(--pixoui-radius-control)] border border-[var(--pixoui-border)] px-2 py-1 text-[11px] text-[var(--pixoui-text-secondary)] hover:bg-[var(--pixoui-fill-soft)] hover:text-[var(--pixoui-foreground)] ${focusClasses}`}
+                  className={copyButtonClasses}
                 >
                   Copy import
                 </button>
@@ -325,7 +328,7 @@ export function IconsSection() {
                         `Install command for ${entry.title}`,
                       )
                     }
-                    className={`rounded-[var(--pixoui-radius-control)] border border-[var(--pixoui-border)] px-2 py-1 text-[11px] text-[var(--pixoui-text-secondary)] hover:bg-[var(--pixoui-fill-soft)] hover:text-[var(--pixoui-foreground)] ${focusClasses}`}
+                    className={copyButtonClasses}
                   >
                     Copy install
                   </button>
@@ -348,7 +351,7 @@ export function IconsSection() {
             type="button"
             aria-label="Show more icons"
             onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
-            className={`rounded-[var(--pixoui-radius-panel)] border border-[var(--pixoui-border)] bg-[var(--pixoui-background)] px-4 py-2 text-[length:var(--pixoui-text-body)] text-[var(--pixoui-foreground)] hover:bg-[var(--pixoui-fill-soft)] ${focusClasses}`}
+            className={`inline-flex min-h-11 items-center rounded-[var(--pixoui-radius-panel)] border border-[var(--pixoui-border)] bg-[var(--pixoui-background)] px-4 py-2 text-[length:var(--pixoui-text-body)] text-[var(--pixoui-foreground)] hover:bg-[var(--pixoui-fill-soft)] ${focusClasses}`}
           >
             Show more
           </button>

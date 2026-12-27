@@ -18,9 +18,9 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        underline:
-          "gap-1 border-b border-solid border-[var(--pixoui-border-subtle)]",
-        pill: "gap-1 rounded-[var(--pixoui-radius-button)] bg-[var(--pixoui-surface-muted)] p-1",
+        // The only variant: a pill container. At the default size the
+        // container is 32px tall (28px trigger + 2px padding each side).
+        pill: "gap-0.5 rounded-[var(--pixoui-radius-button)] bg-[var(--pixoui-surface-muted)] p-0.5",
       },
       size: {
         sm: "text-[length:var(--pixoui-text-caption)]",
@@ -28,7 +28,7 @@ const tabsListVariants = cva(
         lg: "text-[length:var(--pixoui-text-title)]",
       },
     },
-    defaultVariants: { variant: "underline", size: "md" },
+    defaultVariants: { variant: "pill", size: "md" },
   },
 );
 
@@ -45,24 +45,23 @@ const tabsTriggerVariants = cva(
   {
     variants: {
       variant: {
-        underline: [
-          "rounded-t-[var(--pixoui-radius-row)] px-3",
-          // Active underline sits on the list's bottom border.
-          "after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:bg-transparent",
-          "data-[state=active]:text-[var(--pixoui-foreground)] data-[state=active]:after:bg-[var(--pixoui-accent)]",
-        ],
         pill: [
-          "rounded-[var(--pixoui-radius-button)] px-3",
+          "rounded-[calc(var(--pixoui-radius-button)-2px)] px-3",
+          // ::before extends the touch area to 44px tall without
+          // changing the visual height (per-size inset below).
+          "before:absolute before:inset-x-0 before:content-['']",
           "data-[state=active]:bg-[var(--pixoui-surface)] data-[state=active]:text-[var(--pixoui-foreground)] data-[state=active]:shadow-[var(--pixoui-shadow-control)]",
         ],
       },
       size: {
-        sm: "h-[var(--pixoui-control-sm)]",
-        md: "h-[var(--pixoui-control-md)]",
-        lg: "h-[var(--pixoui-control-lg)] px-4",
+        // Trigger = container control height minus the 2px list padding
+        // on each side, so md renders a 32px pill container.
+        sm: "h-[calc(var(--pixoui-control-sm)-4px)] before:-inset-y-2.5",
+        md: "h-[calc(var(--pixoui-control-md)-4px)] before:-inset-y-2",
+        lg: "h-[calc(var(--pixoui-control-lg)-4px)] px-4 before:-inset-y-1.5",
       },
     },
-    defaultVariants: { variant: "underline", size: "md" },
+    defaultVariants: { variant: "pill", size: "md" },
   },
 );
 
@@ -77,7 +76,7 @@ interface TabsContextValue {
 }
 
 const TabsContext = createContext<TabsContextValue>({
-  variant: "underline",
+  variant: "pill",
   size: "md",
 });
 
@@ -88,17 +87,18 @@ export interface TabsProps
 /**
  * Tabs root. Arrow-key navigation, Home/End and activation follow Radix
  * defaults (automatic activation unless `activationMode="manual"`).
- * `variant`/`size` cascade to TabsList and TabsTrigger.
+ * `variant`/`size` cascade to TabsList and TabsTrigger. The pill is
+ * the only variant (there is no underline style).
  */
 export function Tabs({
   className,
-  variant = "underline",
+  variant = "pill",
   size = "md",
   ...props
 }: TabsProps) {
   return (
     <TabsContext.Provider
-      value={{ variant: variant ?? "underline", size: size ?? "md" }}
+      value={{ variant: variant ?? "pill", size: size ?? "md" }}
     >
       <TabsPrimitive.Root
         data-slot="tabs"

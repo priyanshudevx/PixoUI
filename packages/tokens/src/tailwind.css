@@ -1,5 +1,24 @@
-/* Tailwind v4 mapping: semantic roles as utilities (bg-surface, text-muted…). */
+/*
+ * Tailwind v4 mapping: semantic roles as utilities (bg-surface,
+ * text-text-muted, rounded-field-md, text-reading, ease-spring...).
+ *
+ * Naming note: --color-accent / --color-secondary / --color-muted clash
+ * with shadcn conventions (there accent/muted/secondary are background
+ * fills; here secondary/muted were text colors and accent the fill).
+ * The canonical names are now --color-accent-fill, --color-text-secondary
+ * and --color-text-muted. The old names stay as deprecated aliases
+ * because they are used across apps/packages (text-muted 139 and
+ * text-secondary 122 occurrences, plus bg/text/border-accent 9); remove them only after a
+ * codemod migrates those utilities.
+ *
+ * Spacing: the numeric --spacing-* scale is intentionally NOT remapped
+ * to --pixoui-space-* (our space-2 is 4px, Tailwind's p-2 is 8px);
+ * remapping would silently halve existing padding/gap utilities.
+ * Durations have no Tailwind v4 theme namespace; use arbitrary values
+ * such as duration-(--pixoui-duration-hover-in).
+ */
 @theme inline {
+  /* surfaces and text */
   --color-background: var(--pixoui-background);
   --color-surface: var(--pixoui-surface);
   --color-surface-raised: var(--pixoui-surface-raised);
@@ -8,6 +27,11 @@
   --color-surface-inverted: var(--pixoui-surface-inverted);
   --color-field: var(--pixoui-field);
   --color-foreground: var(--pixoui-foreground);
+  --color-text-secondary: var(--pixoui-text-secondary);
+  --color-text-muted: var(--pixoui-text-muted);
+  --color-text-faint: var(--pixoui-text-faint);
+  --color-text-inverted: var(--pixoui-text-inverted);
+  /* deprecated aliases, see header */
   --color-secondary: var(--pixoui-text-secondary);
   --color-muted: var(--pixoui-text-muted);
   --color-faint: var(--pixoui-text-faint);
@@ -16,11 +40,19 @@
   --color-line-strong: var(--pixoui-border-strong);
   --color-fill-soft: var(--pixoui-fill-soft);
   --color-control-hover: var(--pixoui-control-hover);
-  --color-accent: var(--pixoui-accent);
+  --color-control-track: var(--pixoui-control-track);
+
+  /* accent */
+  --color-accent-fill: var(--pixoui-accent);
+  --color-accent: var(--pixoui-accent); /* deprecated alias, see header */
   --color-accent-strong: var(--pixoui-accent-strong);
   --color-accent-subtle: var(--pixoui-accent-subtle);
+  --color-accent-tint: var(--pixoui-accent-tint);
+  --color-accent-deep: var(--pixoui-accent-deep);
   --color-on-accent: var(--pixoui-on-accent);
   --color-focus-ring: var(--pixoui-focus-ring);
+
+  /* status */
   --color-disabled: var(--pixoui-disabled-bg);
   --color-disabled-foreground: var(--pixoui-disabled-text);
   --color-scrim: var(--pixoui-scrim);
@@ -41,17 +73,167 @@
   --color-info-strong: var(--pixoui-info-strong);
   --color-info-subtle: var(--pixoui-info-subtle);
   --color-on-info: var(--pixoui-on-info);
+
+  /* agent states + shimmer */
+  --color-agent-thinking: var(--pixoui-agent-thinking);
+  --color-agent-thinking-subtle: var(--pixoui-agent-thinking-subtle);
+  --color-agent-working: var(--pixoui-agent-working);
+  --color-agent-working-subtle: var(--pixoui-agent-working-subtle);
+  --color-agent-waiting: var(--pixoui-agent-waiting);
+  --color-agent-waiting-subtle: var(--pixoui-agent-waiting-subtle);
+  --color-agent-done: var(--pixoui-agent-done);
+  --color-agent-done-subtle: var(--pixoui-agent-done-subtle);
+  --color-agent-error: var(--pixoui-agent-error);
+  --color-agent-error-subtle: var(--pixoui-agent-error-subtle);
+  --color-agent-idle: var(--pixoui-agent-idle);
+  --color-agent-idle-subtle: var(--pixoui-agent-idle-subtle);
+  --color-shimmer-base: var(--pixoui-shimmer-base);
+  --color-shimmer-highlight: var(--pixoui-shimmer-highlight);
+  --background-image-shimmer: var(--pixoui-shimmer);
+
+  /* type: text-<role> carries size + leading + tracking */
   --font-sans: var(--pixoui-font-sans);
   --font-mono: var(--pixoui-font-mono);
+  --font-weight-regular: var(--pixoui-weight-regular);
+  --font-weight-medium: var(--pixoui-weight-medium);
+  --font-weight-code: var(--pixoui-weight-mono);
+  --text-display: var(--pixoui-text-display);
+  --text-display--line-height: var(--pixoui-leading-display);
+  --text-display--letter-spacing: var(--pixoui-tracking-display);
+  --text-heading: var(--pixoui-text-heading);
+  --text-heading--line-height: var(--pixoui-leading-heading);
+  --text-heading--letter-spacing: var(--pixoui-tracking-heading);
+  --text-subheading: var(--pixoui-text-subheading);
+  --text-subheading--line-height: var(--pixoui-leading-subheading);
+  --text-subheading--letter-spacing: var(--pixoui-tracking-subheading);
+  --text-title: var(--pixoui-text-title);
+  --text-title--line-height: var(--pixoui-leading-title);
+  --text-title--letter-spacing: var(--pixoui-tracking-title);
+  --text-body: var(--pixoui-text-body);
+  --text-body--line-height: var(--pixoui-leading-body);
+  --text-body--letter-spacing: var(--pixoui-tracking-body);
+  --text-caption: var(--pixoui-text-caption);
+  --text-caption--line-height: var(--pixoui-leading-caption);
+  --text-caption--letter-spacing: var(--pixoui-tracking-caption);
+  --text-reading: var(--pixoui-text-reading);
+  --text-reading--line-height: var(--pixoui-leading-reading);
+  --text-reading--letter-spacing: var(--pixoui-tracking-reading);
+  --text-answer: var(--pixoui-text-answer);
+  --text-answer--line-height: var(--pixoui-leading-answer);
+  --text-answer--letter-spacing: var(--pixoui-tracking-answer);
+  --text-label: var(--pixoui-text-label);
+  --text-label--line-height: var(--pixoui-leading-label);
+  --text-label--letter-spacing: var(--pixoui-tracking-label);
+  --text-mono: var(--pixoui-text-mono);
+  --text-mono--line-height: var(--pixoui-leading-mono);
+  --text-mono--letter-spacing: var(--pixoui-tracking-mono);
+  --leading-display: var(--pixoui-leading-display);
+  --leading-heading: var(--pixoui-leading-heading);
+  --leading-subheading: var(--pixoui-leading-subheading);
+  --leading-title: var(--pixoui-leading-title);
+  --leading-body: var(--pixoui-leading-body);
+  --leading-caption: var(--pixoui-leading-caption);
+  --leading-reading: var(--pixoui-leading-reading);
+  --leading-answer: var(--pixoui-leading-answer);
+  --leading-label: var(--pixoui-leading-label);
+  --leading-mono: var(--pixoui-leading-mono);
+  --tracking-display: var(--pixoui-tracking-display);
+  --tracking-heading: var(--pixoui-tracking-heading);
+  --tracking-subheading: var(--pixoui-tracking-subheading);
+  --tracking-title: var(--pixoui-tracking-title);
+  --tracking-body: var(--pixoui-tracking-body);
+  --tracking-caption: var(--pixoui-tracking-caption);
+  --tracking-reading: var(--pixoui-tracking-reading);
+  --tracking-answer: var(--pixoui-tracking-answer);
+  --tracking-label: var(--pixoui-tracking-label);
+  --tracking-mono: var(--pixoui-tracking-mono);
+
+  /* named spacing only (numeric scale untouched, see header) */
+  --spacing-card: var(--pixoui-card-padding);
+  --spacing-chip: var(--pixoui-chip-padding-x);
+
+  /* radius + shadow */
   --radius-control: var(--pixoui-radius-control);
   --radius-panel: var(--pixoui-radius-panel);
   --radius-surface: var(--pixoui-radius-surface);
   --radius-button: var(--pixoui-radius-button);
   --radius-field: var(--pixoui-radius-field);
+  --radius-field-sm: var(--pixoui-radius-field-sm);
+  --radius-field-md: var(--pixoui-radius-field-md);
+  --radius-field-lg: var(--pixoui-radius-field-lg);
+  --radius-field-xl: var(--pixoui-radius-field-xl);
   --radius-floating: var(--pixoui-radius-floating);
   --radius-row: var(--pixoui-radius-row);
   --shadow-resting: var(--pixoui-shadow-resting);
   --shadow-control: var(--pixoui-shadow-control);
   --shadow-raised: var(--pixoui-shadow-raised);
   --shadow-floating: var(--pixoui-shadow-floating);
+
+  /* motion: ease-<name> utilities; springs overshoot */
+  --ease-arrive: var(--pixoui-ease-arrive);
+  --ease-depart: var(--pixoui-ease-depart);
+  --ease-surface: var(--pixoui-ease-surface);
+  --ease-out: var(--pixoui-ease-out);
+  --ease-tap: var(--pixoui-ease-tap);
+  --ease-spring: var(--pixoui-ease-spring);
+  --ease-spring-soft: var(--pixoui-ease-spring-soft);
+  --ease-spring-pop: var(--pixoui-ease-spring-pop);
+  --ease-emphasized: var(--pixoui-ease-emphasized);
+  --ease-in-out: var(--pixoui-ease-in-out);
+  --animate-shimmer: pixoui-shimmer var(--pixoui-duration-shimmer) linear
+    infinite;
+  --animate-pop: pixoui-pop var(--pixoui-duration-spring)
+    var(--pixoui-ease-spring);
+  --animate-fade-in: pixoui-fade-in var(--pixoui-duration-fade)
+    var(--pixoui-ease-out);
+  --animate-arrive: pixoui-arrive var(--pixoui-duration-arrive)
+    var(--pixoui-ease-arrive);
+}
+
+@keyframes pixoui-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes pixoui-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pixoui-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pixoui-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--pixoui-distance-md));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer,
+  .animate-pop,
+  .animate-arrive {
+    animation: none;
+  }
 }

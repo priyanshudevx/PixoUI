@@ -904,7 +904,7 @@ export const DEMOS: Record<ComponentSlug, ComponentType> = {
           ]}
         />
         <TabsPanel value="code">
-          <p className="pt-3 text-secondary">Underline variant.</p>
+          <p className="pt-3 text-secondary">Pill tabs, 32px.</p>
         </TabsPanel>
         <TabsPanel value="preview">
           <p className="pt-3 text-secondary">Preview panel.</p>

@@ -61,8 +61,8 @@ function NavList({
                   aria-current={active ? "page" : undefined}
                   className={
                     active
-                      ? "flex min-h-11 items-center rounded-row bg-accent-subtle px-2 py-1.5 text-accent-strong sm:min-h-0"
-                      : "flex min-h-11 items-center rounded-row px-2 py-1.5 text-secondary hover:bg-fill-soft hover:text-foreground sm:min-h-0"
+                      ? "flex min-h-11 items-center rounded-row bg-accent-subtle px-2 py-1.5 text-accent-strong lg:min-h-0"
+                      : "flex min-h-11 items-center rounded-row px-2 py-1.5 text-secondary hover:bg-fill-soft hover:text-foreground lg:min-h-0"
                   }
                 >
                   {item.name}
@@ -109,7 +109,7 @@ function SidebarBody({
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Filter pages…"
         aria-label="Filter documentation pages"
-        className="min-h-11 w-full rounded-field border border-line bg-field px-3 py-2 sm:min-h-0 text-[length:var(--pixoui-text-body)] text-foreground outline-none placeholder:text-muted focus:border-accent"
+        className="min-h-11 w-full rounded-field border border-line bg-field px-3 py-2 lg:min-h-0 text-[length:var(--pixoui-text-body)] text-foreground outline-none placeholder:text-muted focus:border-accent"
       />
       <NavList groups={groups} query={query} onNavigate={onNavigate} />
     </div>

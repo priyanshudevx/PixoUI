@@ -10,12 +10,13 @@ export interface KeyValueListProps {
   items: KeyValueItem[];
   /** Hairline between rows. Defaults to true. */
   divider?: boolean;
-  /** Key column width class. Defaults to a 10rem column. */
+  /** Extra class for the key label. */
   keyClassName?: string;
   className?: string;
 }
 
-/** Definition-list style key/value rows. */
+/** Definition-list style key/value pairs, stacked: the muted key label
+ * sits above its value. */
 export function KeyValueList({
   items,
   divider = true,
@@ -36,7 +37,7 @@ export function KeyValueList({
           key={index}
           data-slot="key-value-row"
           className={cn(
-            "flex items-baseline gap-4 py-2",
+            "flex flex-col gap-0.5 py-2.5",
             divider &&
               index > 0 &&
               "border-t border-[var(--pixoui-border-subtle)]",
@@ -44,13 +45,13 @@ export function KeyValueList({
         >
           <dt
             className={cn(
-              "w-40 shrink-0 text-[length:var(--pixoui-text-caption)] leading-[var(--pixoui-leading-caption)] text-[var(--pixoui-text-muted)]",
+              "text-[length:var(--pixoui-text-caption)] leading-[var(--pixoui-leading-caption)] text-[var(--pixoui-text-muted)]",
               keyClassName,
             )}
           >
             {item.key}
           </dt>
-          <dd className="min-w-0 flex-1 text-[length:var(--pixoui-text-body)] leading-[var(--pixoui-leading-body)] text-[var(--pixoui-foreground)]">
+          <dd className="min-w-0 text-[length:var(--pixoui-text-body)] leading-[var(--pixoui-leading-body)] text-[var(--pixoui-foreground)]">
             {item.value}
           </dd>
         </div>

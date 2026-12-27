@@ -128,6 +128,29 @@ describe("Tabs", () => {
     );
   }
 
+  it("defaults to the pill variant in a 32px container", () => {
+    const { container } = render(
+      <Tabs defaultValue="overview">
+        <TabsList options={[{ value: "overview", label: "Overview" }]} />
+        <TabsPanel value="overview">Overview panel</TabsPanel>
+      </Tabs>,
+    );
+    expect(container.querySelector('[data-slot="tabs"]')).toHaveAttribute(
+      "data-variant",
+      "pill",
+    );
+    // 28px trigger + 2px list padding each side = 32px container, and
+    // ::before extends the trigger touch area to 44px.
+    const trigger = screen.getByRole("tab", { name: "Overview" });
+    expect(trigger.className).toContain(
+      "h-[calc(var(--pixoui-control-md)-4px)]",
+    );
+    expect(trigger.className).toContain("before:-inset-y-2");
+    expect(
+      container.querySelector('[data-slot="tabs-list"]')?.className,
+    ).toContain("p-0.5");
+  });
+
   it("switches panels on click", async () => {
     const user = userEvent.setup();
     renderTabs();

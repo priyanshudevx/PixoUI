@@ -146,6 +146,13 @@ describe("ChipGroup", () => {
     );
     const code = screen.getByRole("button", { name: "Code" });
     expect(code).toHaveAttribute("aria-pressed", "false");
+    // Selected chips use the accent tint, not a solid fill, and the
+    // touch area is extended to 44px via ::before.
+    const design = screen.getByRole("button", { name: "Design" });
+    expect(design.className).toContain("bg-[var(--pixoui-accent-subtle)]");
+    expect(design.className).toContain("text-[var(--pixoui-accent-strong)]");
+    expect(design.className).not.toContain("bg-[var(--pixoui-accent)]");
+    expect(design.className).toContain("before:-inset-y-[7px]");
     await userEvent.click(code);
     expect(onValueChange).toHaveBeenLastCalledWith(["design", "code"]);
     expect(code).toHaveAttribute("aria-pressed", "true");

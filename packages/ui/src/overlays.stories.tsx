@@ -140,7 +140,7 @@ export const TabsVariants: Story = {
         <TabsPanel value="settings">Settings panel.</TabsPanel>
         <TabsPanel value="billing">Billing panel.</TabsPanel>
       </Tabs>
-      <Tabs defaultValue="day" variant="pill" size="sm">
+      <Tabs defaultValue="day" size="sm">
         <TabsList
           options={[
             { value: "day", label: "Day" },

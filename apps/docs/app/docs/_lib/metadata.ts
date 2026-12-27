@@ -532,7 +532,7 @@ export function Example() {
       ["disabled", "boolean", "false"],
     ],
     notes:
-      "Each option is { value, label, disabled?, icon? }. Chips toggle independently and report the full selected set on every change.",
+      "Each option is { value, label, disabled?, icon? }. Chips toggle independently and report the full selected set on every change. Selected chips use an accent tint with an accent hairline, matching Chip.",
   },
   {
     slug: "toast",
@@ -612,7 +612,7 @@ export function Example() {
     slug: "banner",
     name: "Banner",
     category: "Alerts",
-    description: "A full-width announcement bar for page-level messages.",
+    description: "A tinted announcement frame for page-level messages.",
     usage: `import { Banner } from "@/components/pixoui/banner";
 
 export function Example() {
@@ -628,14 +628,14 @@ export function Example() {
         '"neutral" | "accent" | "info" | "success" | "warning" | "danger"',
         '"neutral"',
       ],
-      ["icon", "ReactNode"],
+      ["icon", "ReactNode (null hides the default tone glyph)"],
       ["action", "ReactNode"],
       ["dismissible", "boolean", "false"],
       ["onDismiss", "() => void"],
       ["children", "ReactNode (required)"],
     ],
     notes:
-      "Solid-fill variants pair with their on-solid text tokens, so contrast holds in both themes. Keep banners for one message at a time; use Alert for in-flow messages.",
+      "Alert-frame style: a subtle tinted background with a hairline border and tone icon, not a solid strip. Keep banners for one message at a time; use Alert for in-flow messages.",
   },
   {
     slug: "badge",
@@ -664,7 +664,7 @@ export function Example() {
       ["children", "ReactNode (required)"],
     ],
     notes:
-      'BadgeCount renders a numeric count (capped at max, default 99, shown as "99+"), or a plain dot with the count announced to screen readers.',
+      'Sizes sit on the control scale (sm 28px, md 36px). BadgeCount renders a numeric count (capped at max, default 99, shown as "99+"), or a plain dot with the count announced to screen readers.',
   },
   {
     slug: "chip",
@@ -707,7 +707,7 @@ export function Example() {
     props: [
       [
         "tone",
-        '"neutral" | "success" | "danger" | "warning" | "info" | "accent"',
+        '"neutral" | "success" | "danger" | "warning" | "info" | "accent" | "idle" | "working" | "waiting" | "done" | "error"',
         '"neutral"',
       ],
       ["size", '"sm" | "md" | "lg"', '"md"'],
@@ -716,7 +716,7 @@ export function Example() {
       ["showLabel", "boolean", "false"],
     ],
     notes:
-      "The label is announced to screen readers even when showLabel is off, so a dot never carries meaning by colour alone. Pulse stops under prefers-reduced-motion.",
+      "Sizes are 12/16/20px. The idle/working/waiting/done/error tones carry agent-state hues on the status tokens. The label is announced to screen readers even when showLabel is off, so a dot never carries meaning by colour alone. Pulse stops under prefers-reduced-motion.",
   },
   {
     slug: "meter",
@@ -807,7 +807,7 @@ export function Example() {
     slug: "key-value-list",
     name: "Key-value list",
     category: "Data display",
-    description: "A definition list for metadata pairs.",
+    description: "A stacked definition list for metadata pairs.",
     usage: `import { KeyValueList } from "@/components/pixoui/key-value-list";
 
 export function Example() {
@@ -827,7 +827,7 @@ export function Example() {
       ["keyClassName", "string"],
     ],
     notes:
-      "Each item is { key, value }, both ReactNode, rendered as a real dl/dt/dd structure.",
+      "Each item is { key, value }, both ReactNode, rendered as a real dl/dt/dd structure with the muted key label stacked above its value.",
   },
   {
     slug: "kbd",
@@ -899,8 +899,7 @@ export function Example() {
     slug: "tabs",
     name: "Tabs",
     category: "Overlays & data",
-    description:
-      "Underline or pill tabs with counts and full keyboard support.",
+    description: "Pill tabs with counts and full keyboard support.",
     usage: `import { Tabs, TabsList, TabsPanel } from "@/components/pixoui/tabs";
 
 export function Example() {
@@ -921,7 +920,7 @@ export function Example() {
   );
 }`,
     props: [
-      ["variant", '"underline" | "pill"', '"underline"'],
+      ["variant", '"pill"', '"pill"'],
       ["size", '"sm" | "md" | "lg"', '"md"'],
       ["value / defaultValue", "string"],
       ["onValueChange", "(value: string) => void"],
@@ -929,7 +928,7 @@ export function Example() {
       ["count (trigger)", "number"],
     ],
     notes:
-      "TabsList takes options ({ value, label, count?, disabled? }) or composed TabsTrigger children. Arrow keys move between tabs; TabsPanel (alias TabsContent) holds each panel.",
+      "The pill is the only variant; at the default size its container is 32px tall. TabsList takes options ({ value, label, count?, disabled? }) or composed TabsTrigger children. Arrow keys move between tabs; TabsPanel (alias TabsContent) holds each panel.",
   },
   {
     slug: "tooltip",
@@ -1924,15 +1923,12 @@ export function Example() {
       ["details", "ReactNode"],
       ["riskLevel", '"low" | "medium" | "high"', '"low"'],
       ["destructive", "boolean", "false"],
-      [
-        "onDecision",
-        '(decision: "allow-once" | "allow-always" | "deny") => void',
-      ],
+      ["onDecision", '(decision: "allow-once" | "deny") => void'],
       ["resolved", "PermissionDecision | null"],
       ["keyboardScope", "boolean", "false"],
     ],
     notes:
-      "Decisions are allow-once, allow-always and deny; resolved renders the settled state. PermissionRequestStack queues several requests, adds allow-all, and folds into a summary after the last decision (phase waiting, working, done). keyboardScope enables number-key shortcuts while the card is present.",
+      "Decisions are allow-once and deny only — there is no persistent grant; resolved renders the settled state. PermissionRequestStack queues several requests, adds allow-all (allow-once for each waiting non-destructive request), and folds into a summary after the last decision (phase waiting, working, done). keyboardScope enables Enter to allow once and Escape to deny while the card is present.",
   },
   {
     slug: "usage-meter",

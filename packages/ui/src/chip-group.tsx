@@ -24,7 +24,10 @@ export interface ChipGroupProps {
   className?: string;
 }
 
-/** Multi-select toggle chips; each chip is a button with aria-pressed. */
+/** Multi-select toggle chips; each chip is a button with aria-pressed.
+ * Selected chips use the accent tint (same treatment as Chip), not a
+ * solid fill. The ::before layer extends the touch area to 44px tall
+ * without changing the visual height. */
 export function ChipGroup({
   options,
   value,
@@ -73,11 +76,12 @@ export function ChipGroup({
             disabled={isDisabled}
             onClick={() => toggle(option.value)}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap select-none",
+              "relative inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap select-none",
+              "before:absolute before:inset-x-0 before:content-['']",
               "rounded-[var(--pixoui-radius-button)] px-[var(--pixoui-chip-padding-x)]",
               size === "sm"
-                ? "h-[var(--pixoui-control-sm)] text-[length:var(--pixoui-text-caption)]"
-                : "h-[var(--pixoui-chip-height)] text-[length:var(--pixoui-text-body)]",
+                ? "h-[var(--pixoui-control-sm)] text-[length:var(--pixoui-text-caption)] before:-inset-y-2"
+                : "h-[var(--pixoui-chip-height)] text-[length:var(--pixoui-text-body)] before:-inset-y-[7px]",
               "leading-[var(--pixoui-leading-body)] font-[var(--pixoui-weight-medium)]",
               "motion-safe:transition-[background-color,color,box-shadow] motion-safe:duration-[var(--pixoui-duration-hover-in)] motion-safe:ease-[var(--pixoui-ease-out)]",
               "active:scale-[var(--pixoui-press-scale)] motion-reduce:active:scale-100",
@@ -85,7 +89,7 @@ export function ChipGroup({
               "disabled:cursor-not-allowed disabled:opacity-[var(--pixoui-disabled-opacity)]",
               "[&_svg]:size-[var(--pixoui-icon-sm)] [&_svg]:shrink-0",
               isSelected
-                ? "bg-[var(--pixoui-accent)] text-[var(--pixoui-on-accent)] shadow-[var(--pixoui-shadow-control)] hover:bg-[color-mix(in_oklch,var(--pixoui-accent),black_8%)]"
+                ? "bg-[var(--pixoui-accent-subtle)] text-[var(--pixoui-accent-strong)] shadow-[inset_0_0_0_1px_var(--pixoui-accent)] hover:bg-[color-mix(in_oklch,var(--pixoui-accent-subtle),var(--pixoui-accent)_12%)]"
                 : "bg-[var(--pixoui-surface)] text-[var(--pixoui-text-secondary)] shadow-[inset_0_0_0_1px_var(--pixoui-border)] hover:bg-[var(--pixoui-control-hover)] hover:text-[var(--pixoui-foreground)]",
             )}
           >

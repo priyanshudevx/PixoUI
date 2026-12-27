@@ -88,6 +88,13 @@ import {
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { SiteFooter, SiteHeader } from "./site-chrome";
+import {
+  ACCENT_STORAGE_KEY,
+  ACCENTS,
+  type Accent,
+  isAccent,
+  persistPreference,
+} from "./theme-preferences";
 import { ThemeStyleSwitch } from "./theme-switch";
 
 const INSTALL_COMMAND = "npx shadcn@latest add @pixoui/foundation";
@@ -154,7 +161,7 @@ function Hero() {
           value={INSTALL_COMMAND}
           size="sm"
           variant="subtle"
-          className="self-start sm:self-auto"
+          className="min-h-11 self-start sm:self-auto lg:min-h-0"
         >
           Copy install command
         </CopyButton>
@@ -642,35 +649,38 @@ function IconsSection() {
   );
 }
 
-const ACCENTS = [
-  "blue",
-  "indigo",
-  "purple",
-  "pink",
-  "orange",
-  "yellow",
-  "green",
-  "teal",
-  "ink",
-] as const;
-
 function AccentSwitch() {
-  const [accent, setAccent] = useState<string>("blue");
+  const [accent, setAccent] = useState<Accent>("blue");
 
+  // The pre-paint init script already restored the stored accent onto
+  // <html>; read it on mount and observe it so cross-tab changes (the
+  // theme hook mirrors storage events onto data-accent) stay in sync.
   useEffect(() => {
-    const current = document.documentElement.dataset.accent;
-    if (current) setAccent(current);
+    const root = document.documentElement;
+    function sync() {
+      if (isAccent(root.dataset.accent ?? null)) {
+        setAccent(root.dataset.accent as Accent);
+      }
+    }
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ["data-accent"],
+    });
+    return () => observer.disconnect();
   }, []);
 
-  function apply(next: string) {
+  function apply(next: Accent) {
     document.documentElement.dataset.accent = next;
+    persistPreference(ACCENT_STORAGE_KEY, next);
     setAccent(next);
   }
 
   return (
     <fieldset
       aria-label="Accent colour"
-      className="flex flex-wrap items-center gap-2"
+      className="flex flex-wrap items-center gap-1 lg:gap-2"
     >
       {ACCENTS.map((name) => (
         <button
@@ -679,22 +689,27 @@ function AccentSwitch() {
           aria-label={`Accent: ${name}`}
           aria-pressed={accent === name}
           onClick={() => apply(name)}
-          className={`flex size-9 items-center justify-center rounded-full ring-1 ring-[var(--pixoui-border)] ${focusClasses} ${
-            accent === name
-              ? "outline-[length:var(--pixoui-focus-width)] outline-offset-2 outline-[var(--pixoui-foreground)]"
-              : ""
-          }`}
+          className={`flex size-11 items-center justify-center rounded-full lg:size-9 ${focusClasses}`}
         >
           <span
             aria-hidden="true"
-            data-accent={name === "blue" ? undefined : name}
-            style={
-              name === "ink"
-                ? { background: "var(--pixoui-foreground)" }
-                : undefined
-            }
-            className="size-5 rounded-full bg-[var(--pixoui-accent)]"
-          />
+            className={`flex size-9 items-center justify-center rounded-full ring-1 ring-[var(--pixoui-border)] ${
+              accent === name
+                ? "outline-[length:var(--pixoui-focus-width)] outline-offset-2 outline-[var(--pixoui-foreground)]"
+                : ""
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              data-accent={name === "blue" ? undefined : name}
+              style={
+                name === "ink"
+                  ? { background: "var(--pixoui-foreground)" }
+                  : undefined
+              }
+              className="size-5 rounded-full bg-[var(--pixoui-accent)]"
+            />
+          </span>
         </button>
       ))}
       <span className="ml-1 text-[length:var(--pixoui-text-caption)] text-[var(--pixoui-text-secondary)] capitalize">

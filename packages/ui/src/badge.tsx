@@ -26,8 +26,9 @@ const badgeVariants = cva(
         plain: "bg-transparent px-0",
       },
       size: {
-        sm: "h-6 px-2 text-[length:var(--pixoui-text-caption)] leading-[var(--pixoui-leading-caption)]",
-        md: "h-[var(--pixoui-chip-height)] px-2.5 text-[length:var(--pixoui-text-body)] leading-[var(--pixoui-leading-body)]",
+        // Heights follow the control scale: sm 28px, md 36px.
+        sm: "h-[var(--pixoui-control-sm)] px-2.5 text-[length:var(--pixoui-text-caption)] leading-[var(--pixoui-leading-caption)]",
+        md: "h-[var(--pixoui-control-lg)] px-3 text-[length:var(--pixoui-text-body)] leading-[var(--pixoui-leading-body)]",
       },
     },
     compoundVariants: [

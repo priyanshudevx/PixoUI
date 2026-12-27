@@ -144,7 +144,7 @@ export default async function ComponentPage({
         {previous ? (
           <Link
             href={`/docs/components/${previous.slug}`}
-            className="text-secondary hover:text-foreground"
+            className="inline-flex min-h-11 items-center rounded-row px-2 text-secondary hover:bg-fill-soft hover:text-foreground lg:min-h-0"
           >
             ← {previous.name}
           </Link>
@@ -154,7 +154,7 @@ export default async function ComponentPage({
         {next ? (
           <Link
             href={`/docs/components/${next.slug}`}
-            className="text-secondary hover:text-foreground"
+            className="inline-flex min-h-11 items-center rounded-row px-2 text-secondary hover:bg-fill-soft hover:text-foreground lg:min-h-0"
           >
             {next.name} →
           </Link>

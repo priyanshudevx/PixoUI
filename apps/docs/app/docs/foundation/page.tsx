@@ -63,6 +63,46 @@ function SwatchPanel({ theme }: { theme: "light" | "dark" }) {
   );
 }
 
+/**
+ * Nested-scope demo: the outer panel pins one theme, the card inside
+ * pins the opposite. Both read the same token utilities — only the
+ * data-theme attribute on each wrapper differs.
+ */
+function NestedScopeDemo({
+  outer,
+  inner,
+}: {
+  outer: "light" | "dark";
+  inner: "light" | "dark";
+}) {
+  return (
+    <div
+      data-theme={outer}
+      className="flex flex-col gap-3 rounded-panel bg-background p-4 text-foreground shadow-resting"
+    >
+      <p className="text-[length:var(--pixoui-text-caption)] font-[var(--pixoui-weight-medium)] tracking-wide text-muted uppercase">
+        {outer} page
+      </p>
+      <div
+        data-theme={inner}
+        className="flex flex-col items-start gap-2 rounded-panel bg-surface p-4 text-foreground shadow-resting"
+      >
+        <h3 className="font-[var(--pixoui-weight-medium)] capitalize">
+          {inner} preview
+        </h3>
+        <p className="text-[length:var(--pixoui-text-caption)] leading-[var(--pixoui-leading-caption)] text-secondary">
+          Surface, text and accent inside this card resolve against the {inner}{" "}
+          theme, whatever the page around it is set to.
+        </p>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-subtle px-2.5 py-1 text-[length:var(--pixoui-text-caption)] font-[var(--pixoui-weight-medium)] text-accent-strong">
+          <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
+          Accent
+        </span>
+      </div>
+    </div>
+  );
+}
+
 const TYPE_SCALE: { token: string; label: string }[] = [
   { token: "display", label: "Display · 36/40" },
   { token: "heading", label: "Heading · 24/30" },
@@ -136,6 +176,24 @@ export default function FoundationPage() {
         <div className="grid gap-4 lg:grid-cols-2">
           <SwatchPanel theme="light" />
           <SwatchPanel theme="dark" />
+        </div>
+      </Section>
+
+      <Section title="Nested theme scopes">
+        <Prose>
+          The attributes work on any subtree, not just the root: pin{" "}
+          <InlineCode>data-theme</InlineCode> on a wrapper and everything inside
+          re-resolves against that theme — a light preview inside a dark page,
+          or the reverse. <InlineCode>data-style</InlineCode> and{" "}
+          <InlineCode>data-accent</InlineCode> nest the same way.
+        </Prose>
+        <CodeSnippet
+          language="html"
+          code={`<div data-theme="dark">\n  <div data-theme="light">\n    Light preview on a dark page\n  </div>\n</div>`}
+        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <NestedScopeDemo outer="dark" inner="light" />
+          <NestedScopeDemo outer="light" inner="dark" />
         </div>
       </Section>
 

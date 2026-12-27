@@ -3,9 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Alert } from "../alert";
 import { Avatar, AvatarGroup } from "../avatar";
-import { BadgeCount } from "../badge";
+import { Badge, BadgeCount } from "../badge";
 import { Banner } from "../banner";
+import { KeyValueList } from "../key-value-list";
 import { Meter } from "../meter";
+import { StatusDot } from "../status-dot";
 import { ToastProvider, useToast } from "../toast";
 
 function ToastHarness({ duration }: { duration?: number }) {
@@ -102,6 +104,24 @@ describe("Alert and Banner", () => {
     expect(onDismiss).toHaveBeenCalledTimes(1);
   });
 
+  it("renders a banner as a tinted alert frame with a tone icon", () => {
+    const { container } = render(
+      <Banner variant="accent" dismissible>
+        A new version is available
+      </Banner>,
+    );
+    const banner = container.querySelector('[data-slot="banner"]');
+    expect(banner?.className).toContain("bg-[var(--pixoui-accent-subtle)]");
+    expect(banner?.className).not.toContain("bg-[var(--pixoui-accent)]");
+    expect(
+      container.querySelector('[data-slot="banner-icon"] svg'),
+    ).not.toBeNull();
+    // Dismiss touch area reaches 44px via ::before.
+    expect(
+      screen.getByRole("button", { name: "Dismiss banner" }).className,
+    ).toContain("before:-inset-2.5");
+  });
+
   it("dismisses a banner", async () => {
     render(<Banner dismissible>Winter sale is on</Banner>);
     expect(screen.getByText("Winter sale is on")).toBeInTheDocument();
@@ -113,6 +133,36 @@ describe("Alert and Banner", () => {
 });
 
 describe("Display primitives", () => {
+  it("stacks key-value pairs with the label above the value", () => {
+    const { container } = render(
+      <KeyValueList items={[{ key: "Plan", value: "Pro" }]} />,
+    );
+    const row = container.querySelector('[data-slot="key-value-row"]');
+    expect(row?.className).toContain("flex-col");
+    expect(container.querySelector("dt")).toHaveTextContent("Plan");
+    expect(container.querySelector("dd")).toHaveTextContent("Pro");
+  });
+
+  it("sizes badges on the control scale and dots at 12/16/20px", () => {
+    const { container } = render(
+      <div>
+        <Badge>Small</Badge>
+        <Badge size="md">Medium</Badge>
+        <StatusDot size="sm" label="Idle" />
+        <StatusDot tone="working" label="Working" />
+        <StatusDot size="lg" tone="error" label="Error" />
+      </div>,
+    );
+    const badges = container.querySelectorAll('[data-slot="badge"]');
+    expect(badges[0]?.className).toContain("h-[var(--pixoui-control-sm)]");
+    expect(badges[1]?.className).toContain("h-[var(--pixoui-control-lg)]");
+    const dots = container.querySelectorAll('[data-slot="status-dot"]');
+    expect(dots[0]?.className).toContain("size-3");
+    expect(dots[1]?.className).toContain("size-4");
+    expect(dots[1]).toHaveAttribute("data-tone", "working");
+    expect(dots[2]?.className).toContain("size-5");
+  });
+
   it("caps BadgeCount at max+ and labels dot mode", () => {
     render(
       <div>

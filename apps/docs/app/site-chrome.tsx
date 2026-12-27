@@ -62,6 +62,9 @@ function isNavActive(label: string, pathname: string): boolean {
  * centred nav, and on the right a pill theme toggle, a muted tagline
  * and the blue Get started pill. Below lg the nav collapses into a
  * menu panel (which can carry extra content, e.g. the docs sidebar).
+ * The header CTA only appears from 480px: logo + theme pill + CTA +
+ * hamburger need ~430px, so in the 360–430px band the CTA lives in the
+ * menu panel instead of overflowing the bar.
  */
 export function SiteHeader({
   suffix,
@@ -120,7 +123,7 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--pixoui-border-subtle)] bg-[var(--pixoui-background)]/90 backdrop-blur">
-      <div className="grid h-16 w-full grid-cols-[auto_1fr_auto] items-center gap-3 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
+      <div className="grid h-16 w-full min-w-0 grid-cols-[auto_1fr_auto] items-center gap-2 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:gap-3 lg:px-8">
         <Link
           href="/"
           className={`flex min-h-11 items-center justify-self-start rounded-full py-1 pr-2 ${focusClasses}`}
@@ -135,29 +138,38 @@ export function SiteHeader({
           {links}
         </nav>
 
-        <div className="flex items-center gap-3 justify-self-end sm:gap-4">
+        <div className="flex min-w-0 items-center gap-2 justify-self-end sm:gap-3 lg:gap-4">
           <ThemePillToggle />
           <span className="hidden text-[length:var(--pixoui-text-caption)] whitespace-nowrap text-[var(--pixoui-text-secondary)] xl:block">
             Components for AI products
           </span>
-          <Button
-            asChild
-            size="lg"
-            variant="primary"
-            className="hidden h-11 px-5 min-[380px]:inline-flex sm:h-9"
-          >
-            <Link href="/docs/installation">Get started</Link>
-          </Button>
-          <IconButton
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls={menuId}
-            variant="ghost"
-            className="size-11 lg:hidden"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <IconClose /> : <IconMenu />}
-          </IconButton>
+          {/* Wrapper carries the breakpoint: the Button's own
+              inline-flex would win over a base `hidden` utility. */}
+          <span className="hidden min-[480px]:flex">
+            <Button
+              asChild
+              size="lg"
+              variant="primary"
+              className="min-h-11 px-5 lg:min-h-9"
+            >
+              <Link href="/docs/installation">Get started</Link>
+            </Button>
+          </span>
+          {/* Wrapper carries lg:hidden and the button an important
+              min-width: IconButton's own display/min-width utilities
+              otherwise win over plain overrides in the cascade. */}
+          <span className="flex shrink-0 lg:hidden">
+            <IconButton
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls={menuId}
+              variant="ghost"
+              className="min-h-11 min-w-11!"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <IconClose /> : <IconMenu />}
+            </IconButton>
+          </span>
         </div>
       </div>
 
@@ -177,7 +189,7 @@ export function SiteHeader({
               asChild
               size="lg"
               variant="primary"
-              className="h-11 px-5 sm:h-9"
+              className="min-h-11 px-5 lg:min-h-9"
             >
               <Link href="/docs/installation">Get started</Link>
             </Button>
@@ -242,7 +254,7 @@ const ICON_GROUP_LINKS: FooterLink[] = [
   { label: "All icons", href: "/docs/icons" },
 ];
 
-const footerLinkClasses = `inline-flex min-h-11 items-center rounded-[var(--pixoui-radius-control)] sm:min-h-0 text-[length:var(--pixoui-text-body)] leading-[var(--pixoui-leading-body)] text-[var(--pixoui-text-secondary)] transition-colors duration-[var(--pixoui-duration-hover-in)] hover:text-[var(--pixoui-foreground)] ${focusClasses}`;
+const footerLinkClasses = `inline-flex min-h-11 items-center rounded-[var(--pixoui-radius-control)] lg:min-h-0 text-[length:var(--pixoui-text-body)] leading-[var(--pixoui-leading-body)] text-[var(--pixoui-text-secondary)] transition-colors duration-[var(--pixoui-duration-hover-in)] hover:text-[var(--pixoui-foreground)] ${focusClasses}`;
 
 function FooterLinkItem({ link }: { link: FooterLink }) {
   if (link.external || link.href.endsWith(".txt")) {
@@ -321,7 +333,7 @@ export function SiteFooter() {
               asChild
               size="lg"
               variant="primary"
-              className="h-11 px-5 sm:h-9"
+              className="min-h-11 px-5 lg:min-h-9"
             >
               <Link href="/docs/installation">Get started</Link>
             </Button>

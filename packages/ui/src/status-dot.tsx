@@ -10,11 +10,17 @@ const statusDotVariants = cva("relative inline-flex shrink-0 rounded-full", {
       warning: "bg-[var(--pixoui-warning)]",
       info: "bg-[var(--pixoui-info)]",
       accent: "bg-[var(--pixoui-accent)]",
+      // Agent-state hues from the foundation agent tokens.
+      idle: "bg-[var(--pixoui-agent-idle)]",
+      working: "bg-[var(--pixoui-agent-working)]",
+      waiting: "bg-[var(--pixoui-agent-waiting)]",
+      done: "bg-[var(--pixoui-agent-done)]",
+      error: "bg-[var(--pixoui-agent-error)]",
     },
     size: {
-      sm: "size-1.5",
-      md: "size-2",
-      lg: "size-2.5",
+      sm: "size-3",
+      md: "size-4",
+      lg: "size-5",
     },
   },
   defaultVariants: { tone: "neutral", size: "md" },
@@ -65,7 +71,7 @@ export function StatusDot({
     <span
       data-slot="status-dot-labelled"
       className={cn(
-        "inline-flex items-center gap-1.5 font-[family-name:var(--pixoui-font-sans)]",
+        "inline-flex items-center gap-2 font-[family-name:var(--pixoui-font-sans)]",
         "text-[length:var(--pixoui-text-caption)] leading-[var(--pixoui-leading-caption)] text-[var(--pixoui-text-secondary)]",
         className,
       )}
